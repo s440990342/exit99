@@ -205,7 +205,7 @@
 
     .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
       gap: 16px;
     }
 
@@ -228,12 +228,32 @@
 
     .card h3 {
       font-size: 1.06rem;
-      margin-bottom: 8px;
+      margin-bottom: 10px;
     }
 
     .card p {
       font-size: 0.93rem;
       color: var(--muted);
+    }
+
+    .card ol.card-steps {
+      padding-left: 1.25rem;
+      font-size: 0.93rem;
+      color: var(--muted);
+      display: grid;
+      gap: 8px;
+    }
+
+    .card ol.card-steps li {
+      padding-left: 2px;
+    }
+
+    .sub-points {
+      margin-top: 6px;
+      padding-left: 1rem;
+      display: grid;
+      gap: 4px;
+      font-size: 0.89rem;
     }
 
     .faq-list {
@@ -382,8 +402,12 @@
       <div class="grid" id="guideGrid">
         <article class="card" data-category="checkup">
           <span class="card-label">健檢怎麼看</span>
-          <h3>拿到紅字先別慌：複檢流程三步驟</h3>
-          <p>單次健檢數值偏高或偏低，可能受前晚熬夜、空腹時間或緊張影響。先保留通知單，依建議科別複檢並帶上原報告給醫師判讀。</p>
+          <h3>健檢123</h3>
+          <ol class="card-steps">
+            <li>在士商進修部，拿到報告先不慌張，馬上會安排一對一諮詢。（有問題的同學歡迎隨時找我）</li>
+            <li>諮詢了解狀況後，適度飲食控制以及作息調整，三個月到六個月以後進行複檢。</li>
+            <li>疾病源自於生活中 70% 的不良習慣，因此健康的生活源自於良好的生活習慣與態度。</li>
+          </ol>
         </article>
 
         <article class="card" data-category="checkup">
@@ -394,8 +418,12 @@
 
         <article class="card" data-category="sleep">
           <span class="card-label">作息與護眼</span>
-          <h3>晚上十點放學後，怎麼比較快睡著</h3>
-          <p>回家先洗溫水澡、把手機螢幕調成暖色並離床遠一點。固定起床時間比硬逼自己提早躺床更容易把生理時鐘拉回來。</p>
+          <h3>膽固醇過高怎麼辦？</h3>
+          <ol class="card-steps">
+            <li><strong>成因：</strong>家族遺傳性、經常外食吃得較為油膩，大魚大肉等飲食習慣不良造成。</li>
+            <li><strong>飲食控制方法：</strong>改用清蒸、水煮、滷烤取代油炸；減少含糖手搖飲、蛋糕、餅乾與加工肉品；增加蔬菜、水果與全穀雜糧等膳食纖維。</li>
+            <li><strong>動起來、少久坐：</strong>安排慢跑、游泳、騎車或球類等有氧運動，久坐也可時常起來走動，也很棒喔。</li>
+          </ol>
         </article>
 
         <article class="card" data-category="sleep">
@@ -406,8 +434,20 @@
 
         <article class="card" data-category="diet">
           <span class="card-label">外食營養</span>
-          <h3>下班趕上課，超商晚餐怎麼搭</h3>
-          <p>主食搭一份優質蛋白質（茶葉蛋、無糖豆漿、雞胸肉）和一份蔬菜盒或沙拉，減少含糖手搖飲，晚自習比較不會昏沉。</p>
+          <h3>尿液檢查有尿蛋白，是怎麼回事呢？</h3>
+          <ol class="card-steps">
+            <li>
+              <strong>常見的原因有：</strong>
+              <div class="sub-points">
+                <div>(1) 姿勢性（直立性）蛋白尿：瘦高型青少年較常見，可能與姿勢改變使腎臟血流分布不同、或左腎靜脈受壓有關。</div>
+                <div>(2) 暫時性／功能性蛋白尿：常見誘因包括發燒、劇烈運動後、水分攝取不足或脫水、熬夜或情緒壓力大、寒冷環境、泌尿道感染等。</div>
+                <div>(3) 飲食與生活型態影響：高糖含糖飲料、少喝水、久坐少運動，或合併血脂／代謝異常時，有時會增加檢查異常或負擔。</div>
+                <div>(4) 腎臟或系統性疾病。</div>
+              </div>
+            </li>
+            <li>同學最有可能就是：水分攝取太少。</li>
+            <li>依照上述的可能原因：調整自己的飲食及作息！</li>
+          </ol>
         </article>
 
         <article class="card" data-category="diet">
