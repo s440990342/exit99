@@ -745,14 +745,25 @@
     }
 
     async function fetchSheetRows(sheetName) {
-      const url = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:json&sheet=${encodeURIComponent(sheetName)}&t=${Date.now()}`;
+      // 加上 headers=1 確保第一列固定被當作標題，不會把前三筆資料誤吃進欄位標頭導致只剩第四筆
+      const url = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:json&headers=1&sheet=${encodeURIComponent(sheetName)}&t=${Date.now()}`;
       const res = await fetch(url);
       if (!res.ok) throw new Error("HTTP " + res.status);
       const raw = await res.text();
       const json = parseGvizResponse(raw);
       if (json.status === "error") throw new Error("Sheet error");
+      const cols = (json.table && json.table.cols) || [];
       const rows = (json.table && json.table.rows) || [];
-      return rows.map((r) => (r.c || []).map(getCellValue));
+      const parsedRows = rows.map((r) => (r.c || []).map(getCellValue));
+
+      // 萬一工作表第一列不是標題而是直接寫資料，也一併檢查補回，避免漏掉第一筆
+      const colLabels = cols.map((c) => (c && c.label ? String(c.label).trim() : ""));
+      const knownHeaders = ["分類", "標題", "內容", "類型", "日期", "公告內容", "問題", "回答", "標籤", "項目", ""];
+      const hasDataInHeader = colLabels.some((lbl) => lbl && !knownHeaders.includes(lbl));
+      if (hasDataInHeader) {
+        parsedRows.unshift(colLabels);
+      }
+      return parsedRows;
     }
 
     async function loadSettings() {
@@ -818,7 +829,7 @@
         });
 
         applyBulletinFilter();
-        if (statusEl) statusEl.textContent = "已與 Google 試算表即時同步。";
+        if (statusEl) statusEl.textContent = `已與 Google 試算表即時同步（共 ${validRows.length} 則公告）。`;
       } catch (err) {
         if (statusEl) statusEl.textContent = "目前顯示內建公告（若已更新試算表，請確認共用權限設為「知道連結的任何人均可檢視」）。";
       }
@@ -938,7 +949,7 @@
           gridEl.appendChild(article);
         });
 
-        if (statusEl) statusEl.textContent = "已與 Google 試算表即時同步。";
+        if (statusEl) statusEl.textContent = `已與 Google 試算表即時同步（共 ${validRows.length} 筆衛教資料）。`;
       } catch (err) {
         if (statusEl) statusEl.textContent = "目前顯示內建衛教資料（若已更新試算表，請確認共用權限設為「知道連結的任何人均可檢視」）。";
       }
@@ -970,7 +981,7 @@
           listEl.appendChild(details);
         });
 
-        if (statusEl) statusEl.textContent = "已與 Google 試算表「常見問答」分頁即時同步。";
+        if (statusEl) statusEl.textContent = `已與 Google 試算表「常見問答」分頁即時同步（共 ${validRows.length} 題）。`;
       } catch (err) {
         if (statusEl) statusEl.textContent = "目前顯示內建常見問答（在試算表新增「常見問答」分頁即可隨時修改）。";
       }
@@ -1007,7 +1018,7 @@
           gridEl.appendChild(card);
         });
 
-        if (statusEl) statusEl.textContent = "已與 Google 試算表「求助資源」分頁即時同步。";
+        if (statusEl) statusEl.textContent = `已與 Google 試算表「求助資源」分頁即時同步（共 ${validRows.length} 張卡片）。`;
       } catch (err) {
         if (statusEl) statusEl.textContent = "目前顯示內建求助資源（在試算表新增「求助資源」分頁即可隨時修改）。";
       }
