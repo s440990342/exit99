@@ -92,7 +92,78 @@
     main {
       max-width: 1040px;
       margin: 0 auto;
-      padding: 24px 20px 64px;
+      padding: 28px 20px 64px;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, #dfe7ed 0%, #e9eff4 100%);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 40px 32px;
+      margin-bottom: 36px;
+    }
+
+    .hero-tag {
+      display: inline-block;
+      font-size: 0.85rem;
+      color: var(--primary-dark);
+      background: rgba(107, 132, 153, 0.14);
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+
+    .hero h1 {
+      font-size: clamp(1.7rem, 3.4vw, 2.35rem);
+      line-height: 1.3;
+      margin-bottom: 12px;
+    }
+
+    .hero p {
+      color: var(--muted);
+      max-width: 620px;
+      margin-bottom: 24px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 11px 22px;
+      border-radius: 999px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: background 0.2s ease, transform 0.15s ease;
+    }
+
+    .btn:active {
+      transform: translateY(1px);
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-dark);
+    }
+
+    .btn-secondary {
+      background: var(--surface);
+      border-color: var(--border);
+      color: var(--ink);
+    }
+
+    section {
+      margin-bottom: 48px;
+      scroll-margin-top: 76px;
     }
 
     .bulletin {
@@ -101,7 +172,7 @@
       border-left: 5px solid var(--primary);
       border-radius: var(--radius);
       padding: 20px 24px;
-      margin-bottom: 24px;
+      margin-bottom: 44px;
       box-shadow: 0 2px 10px rgba(47, 58, 68, 0.04);
     }
 
@@ -205,77 +276,6 @@
       margin-top: 10px;
       font-size: 0.8rem;
       color: var(--muted);
-    }
-
-    .hero {
-      background: linear-gradient(135deg, #dfe7ed 0%, #e9eff4 100%);
-      border: 1px solid var(--border);
-      border-radius: 24px;
-      padding: 40px 32px;
-      margin-bottom: 40px;
-    }
-
-    .hero-tag {
-      display: inline-block;
-      font-size: 0.85rem;
-      color: var(--primary-dark);
-      background: rgba(107, 132, 153, 0.14);
-      padding: 4px 12px;
-      border-radius: 999px;
-      margin-bottom: 14px;
-    }
-
-    .hero h1 {
-      font-size: clamp(1.7rem, 3.4vw, 2.35rem);
-      line-height: 1.3;
-      margin-bottom: 12px;
-    }
-
-    .hero p {
-      color: var(--muted);
-      max-width: 620px;
-      margin-bottom: 24px;
-    }
-
-    .hero-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-    }
-
-    .btn {
-      display: inline-block;
-      padding: 11px 22px;
-      border-radius: 999px;
-      font-size: 0.95rem;
-      font-weight: 600;
-      border: 1px solid transparent;
-      cursor: pointer;
-      transition: background 0.2s ease, transform 0.15s ease;
-    }
-
-    .btn:active {
-      transform: translateY(1px);
-    }
-
-    .btn-primary {
-      background: var(--primary);
-      color: #fff;
-    }
-
-    .btn-primary:hover {
-      background: var(--primary-dark);
-    }
-
-    .btn-secondary {
-      background: var(--surface);
-      border-color: var(--border);
-      color: var(--ink);
-    }
-
-    section {
-      margin-bottom: 48px;
-      scroll-margin-top: 76px;
     }
 
     .section-head {
@@ -497,6 +497,18 @@
   </header>
 
   <main id="top">
+    <section class="hero">
+      <span class="hero-tag" id="heroTag">進修部高一至高三專屬健康補給站</span>
+      <h1 id="heroTitle">放學前的健康出口，健檢疑問不用自己猜</h1>
+      <p id="heroSubtitle">
+        白天上班、實習或準備檢定，晚上接著上課，身體很容易累。這裡整理了進修部同學最常遇到的健檢紅字、作息飲食與視力保健重點，也提供一對一私密提問管道。
+      </p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" id="heroPrimaryBtn" href="#ask">私密問健檢問題</a>
+        <a class="btn btn-secondary" id="heroSecondaryBtn" href="#guides">先看衛教新知</a>
+      </div>
+    </section>
+
     <section class="bulletin" id="bulletin" aria-label="即時布告欄">
       <div class="bulletin-head">
         <div class="bulletin-title">
@@ -528,18 +540,6 @@
         </li>
       </ul>
       <p class="sync-status" id="bulletinStatus">正在同步 Google 試算表最新公告…</p>
-    </section>
-
-    <section class="hero">
-      <span class="hero-tag">進修部高一至高三專屬健康補給站</span>
-      <h1>放學前的健康出口，健檢疑問不用自己猜</h1>
-      <p>
-        白天上班、實習或準備檢定，晚上接著上課，身體很容易累。這裡整理了進修部同學最常遇到的健檢紅字、作息飲食與視力保健重點，也提供一對一私密提問管道。
-      </p>
-      <div class="hero-actions">
-        <a class="btn btn-primary" href="#ask">私密問健檢問題</a>
-        <a class="btn btn-secondary" href="#guides">先看衛教新知</a>
-      </div>
     </section>
 
     <section id="guides">
@@ -602,7 +602,7 @@
         <p>同學問過的共通問題會拿掉姓名、班級與精確數值後整理在這裡，方便大家查詢。</p>
       </div>
 
-      <div class="faq-list">
+      <div class="faq-list" id="faqList">
         <details>
           <summary>Q：尿液檢查出現異常記號，一定要馬上去大醫院嗎？</summary>
           <p>不一定。水分攝取較少、劇烈運動或生理期前後都可能影響結果。建議先依健康中心發放的複檢通知說明安排診所或醫院複查，由醫師確認是否需要進一步檢查。</p>
@@ -620,6 +620,7 @@
           <p>不會直接公開。個人健檢數值與聯絡方式只供管理者一對一回覆；若問題對其他同學也有幫助，會改寫成不含任何個人資訊的一般問答才放上這一區。</p>
         </details>
       </div>
+      <p class="sync-status" id="faqStatus">若試算表有建立「常見問答」分頁將自動同步。</p>
     </section>
 
     <section id="ask">
@@ -631,11 +632,11 @@
       <div class="ask-box">
         <div>
           <h3>提問前小提醒</h3>
-          <p style="font-size:0.93rem; color:var(--muted); margin-top:6px;">
+          <p id="askDesc" style="font-size:0.93rem; color:var(--muted); margin-top:6px;">
             右側表單填寫送出後，資料會直接傳送至管理者私密後台，不會公開顯示在網頁上。若想收到個別回覆，記得在表單中留下學校信箱或約定暱稱。
           </p>
           <div class="privacy-note">
-            <strong>隱私保護：</strong>請勿填寫身分證字號或上傳含姓名條碼的完整病歷照片。本網站提供衛教資訊與就醫方向參考，無法取代醫師診斷。
+            <strong>隱私保護：</strong><span id="privacyText">請勿填寫身分證字號或上傳含姓名條碼的完整病歷照片。本網站提供衛教資訊與就醫方向參考，無法取代醫師診斷。</span>
           </div>
         </div>
 
@@ -651,7 +652,7 @@
         <h2>校內外求助與諮詢資源</h2>
         <p>遇到急迫不適或情緒低落時，請直接聯繫專業人員。</p>
       </div>
-      <div class="grid">
+      <div class="grid" id="resourcesGrid">
         <div class="card">
           <span class="card-label">校內窗口</span>
           <h3>士林高商健康中心（進修部）</h3>
@@ -668,17 +669,23 @@
           <p>若出現胸悶胸痛、呼吸困難、高燒不退或意識模糊等狀況，請立即撥打 119 或請家人師長陪同就醫。</p>
         </div>
       </div>
+      <p class="sync-status" id="resourceStatus">若試算表有建立「求助資源」分頁將自動同步。</p>
     </section>
   </main>
 
-  <footer>
+  <footer id="footerText">
     士商99號出口｜進修部學生衛教整理平台・內容僅供健康教育參考，不取代醫療診斷
   </footer>
 
   <script>
     const SHEET_ID = "1KyYemQ1GDQHIKiFIaSubxH-O4e28N_OUYtFz8mSsdfA";
-    const BULLETIN_SHEET = "即時布告欄";
-    const GUIDE_SHEET = "衛教資料";
+    const SHEETS = {
+      bulletin: "即時布告欄",
+      guide: "衛教資料",
+      faq: "常見問答",
+      resource: "求助資源",
+      settings: "網站設定"
+    };
 
     let currentBulletinFilter = "all";
     let currentGuideFilter = "all";
@@ -743,14 +750,39 @@
       if (!res.ok) throw new Error("HTTP " + res.status);
       const raw = await res.text();
       const json = parseGvizResponse(raw);
+      if (json.status === "error") throw new Error("Sheet error");
       const rows = (json.table && json.table.rows) || [];
       return rows.map((r) => (r.c || []).map(getCellValue));
+    }
+
+    async function loadSettings() {
+      try {
+        const rows = await fetchSheetRows(SHEETS.settings);
+        const validRows = rows.filter((r) => r.length >= 2 && r[0] && r[1] && r[0] !== "項目");
+        if (validRows.length === 0) return;
+
+        const map = {};
+        validRows.forEach((r) => {
+          map[r[0]] = r[1];
+        });
+
+        if (map["小標籤"]) document.getElementById("heroTag").textContent = map["小標籤"];
+        if (map["主標題"]) document.getElementById("heroTitle").textContent = map["主標題"];
+        if (map["副標說明"]) document.getElementById("heroSubtitle").textContent = map["副標說明"];
+        if (map["主按鈕文字"]) document.getElementById("heroPrimaryBtn").textContent = map["主按鈕文字"];
+        if (map["次按鈕文字"]) document.getElementById("heroSecondaryBtn").textContent = map["次按鈕文字"];
+        if (map["提問箱說明"]) document.getElementById("askDesc").textContent = map["提問箱說明"];
+        if (map["隱私提醒"]) document.getElementById("privacyText").textContent = map["隱私提醒"];
+        if (map["頁尾文字"]) document.getElementById("footerText").textContent = map["頁尾文字"];
+      } catch (err) {
+        // 尚未建立「網站設定」分頁時自動沿用預設文字
+      }
     }
 
     async function loadBulletin() {
       const statusEl = document.getElementById("bulletinStatus");
       try {
-        const rows = await fetchSheetRows(BULLETIN_SHEET);
+        const rows = await fetchSheetRows(SHEETS.bulletin);
         const validRows = rows.filter((r) => r.length >= 3 && r[2] && r[2] !== "公告內容");
         if (validRows.length === 0) throw new Error("Empty bulletin");
 
@@ -851,7 +883,7 @@
     async function loadGuides() {
       const statusEl = document.getElementById("guideStatus");
       try {
-        const rows = await fetchSheetRows(GUIDE_SHEET);
+        const rows = await fetchSheetRows(SHEETS.guide);
         const validRows = rows.filter((r) => r.length >= 3 && r[1] && r[2] && r[1] !== "標題");
         if (validRows.length === 0) throw new Error("Empty guides");
 
@@ -912,8 +944,80 @@
       }
     }
 
+    async function loadFaq() {
+      const statusEl = document.getElementById("faqStatus");
+      try {
+        const rows = await fetchSheetRows(SHEETS.faq);
+        const validRows = rows.filter((r) => r.length >= 2 && r[0] && r[1] && r[0] !== "問題");
+        if (validRows.length === 0) throw new Error("Empty faq");
+
+        const listEl = document.getElementById("faqList");
+        listEl.innerHTML = "";
+
+        validRows.forEach((r) => {
+          const qText = r[0].startsWith("Q") ? r[0] : "Q：" + r[0];
+          const aText = r[1];
+
+          const details = document.createElement("details");
+          const summary = document.createElement("summary");
+          summary.textContent = qText;
+
+          const p = document.createElement("p");
+          p.textContent = aText;
+
+          details.appendChild(summary);
+          details.appendChild(p);
+          listEl.appendChild(details);
+        });
+
+        if (statusEl) statusEl.textContent = "已與 Google 試算表「常見問答」分頁即時同步。";
+      } catch (err) {
+        if (statusEl) statusEl.textContent = "目前顯示內建常見問答（在試算表新增「常見問答」分頁即可隨時修改）。";
+      }
+    }
+
+    async function loadResources() {
+      const statusEl = document.getElementById("resourceStatus");
+      try {
+        const rows = await fetchSheetRows(SHEETS.resource);
+        const validRows = rows.filter((r) => r.length >= 3 && r[1] && r[2] && r[1] !== "標題");
+        if (validRows.length === 0) throw new Error("Empty resources");
+
+        const gridEl = document.getElementById("resourcesGrid");
+        gridEl.innerHTML = "";
+
+        validRows.forEach((r) => {
+          const tag = r[0] || "資源窗口";
+          const title = r[1];
+          const content = r[2];
+
+          const card = document.createElement("div");
+          card.className = "card";
+
+          const label = document.createElement("span");
+          label.className = "card-label";
+          label.textContent = tag;
+
+          const h3 = document.createElement("h3");
+          h3.textContent = title;
+
+          card.appendChild(label);
+          card.appendChild(h3);
+          renderCardBody(card, content);
+          gridEl.appendChild(card);
+        });
+
+        if (statusEl) statusEl.textContent = "已與 Google 試算表「求助資源」分頁即時同步。";
+      } catch (err) {
+        if (statusEl) statusEl.textContent = "目前顯示內建求助資源（在試算表新增「求助資源」分頁即可隨時修改）。";
+      }
+    }
+
+    loadSettings();
     loadBulletin();
     loadGuides();
+    loadFaq();
+    loadResources();
   </script>
 </body>
 </html>
