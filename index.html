@@ -92,7 +92,119 @@
     main {
       max-width: 1040px;
       margin: 0 auto;
-      padding: 28px 20px 64px;
+      padding: 24px 20px 64px;
+    }
+
+    .bulletin {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 5px solid var(--primary);
+      border-radius: var(--radius);
+      padding: 20px 24px;
+      margin-bottom: 24px;
+      box-shadow: 0 2px 10px rgba(47, 58, 68, 0.04);
+    }
+
+    .bulletin-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-bottom: 12px;
+      margin-bottom: 12px;
+      border-bottom: 1px solid var(--surface-alt);
+    }
+
+    .bulletin-title {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .bulletin-title h2 {
+      font-size: 1.15rem;
+      color: var(--ink);
+    }
+
+    .live-badge {
+      background: var(--primary);
+      color: #fff;
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 2px 10px;
+      border-radius: 999px;
+      letter-spacing: 0.04em;
+    }
+
+    .bulletin-tabs {
+      display: flex;
+      gap: 6px;
+    }
+
+    .b-tab {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      cursor: pointer;
+    }
+
+    .b-tab.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+
+    .bulletin-list {
+      list-style: none;
+      display: grid;
+      gap: 10px;
+    }
+
+    .bulletin-item {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 8px 12px;
+      padding: 8px 12px;
+      background: var(--bg);
+      border-radius: 10px;
+      font-size: 0.93rem;
+    }
+
+    .b-tag {
+      font-size: 0.76rem;
+      font-weight: 600;
+      padding: 2px 9px;
+      border-radius: 999px;
+      background: var(--surface-alt);
+      color: var(--primary-dark);
+      white-space: nowrap;
+    }
+
+    .b-tag.class-tag {
+      background: #dce6ee;
+      color: #3f586b;
+    }
+
+    .b-date {
+      font-size: 0.82rem;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+
+    .b-text {
+      color: var(--ink);
+      flex: 1 1 260px;
+    }
+
+    .sync-status {
+      margin-top: 10px;
+      font-size: 0.8rem;
+      color: var(--muted);
     }
 
     .hero {
@@ -236,6 +348,13 @@
       color: var(--muted);
     }
 
+    .card-body-lines {
+      font-size: 0.93rem;
+      color: var(--muted);
+      display: grid;
+      gap: 6px;
+    }
+
     .card ol.card-steps {
       padding-left: 1.25rem;
       font-size: 0.93rem;
@@ -344,6 +463,9 @@
       .nav-links {
         display: none;
       }
+      .bulletin {
+        padding: 16px 18px;
+      }
       .hero {
         padding: 28px 20px;
       }
@@ -365,6 +487,7 @@
         <span>士商99號出口</span>
       </a>
       <nav class="nav-links">
+        <a href="#bulletin">最新公告</a>
         <a href="#guides">衛教新知</a>
         <a href="#faq">匿名問答</a>
         <a href="#ask">私密提問箱</a>
@@ -374,6 +497,39 @@
   </header>
 
   <main id="top">
+    <section class="bulletin" id="bulletin" aria-label="即時布告欄">
+      <div class="bulletin-head">
+        <div class="bulletin-title">
+          <span class="live-badge">即時布告欄</span>
+          <h2>最新消息 / 最新各班公告</h2>
+        </div>
+        <div class="bulletin-tabs" role="tablist" aria-label="公告篩選">
+          <button class="b-tab active" data-bfilter="all">全部公告</button>
+          <button class="b-tab" data-bfilter="news">最新消息</button>
+          <button class="b-tab" data-bfilter="class">各班公告</button>
+        </div>
+      </div>
+
+      <ul class="bulletin-list" id="bulletinList">
+        <li class="bulletin-item" data-btype="news">
+          <span class="b-tag">最新消息</span>
+          <span class="b-date">12/21</span>
+          <span class="b-text">「士商99號出口」進修部健康諮詢站上線！健檢報告疑問或作息保健問題，歡迎使用下方一對一私密提問箱。</span>
+        </li>
+        <li class="bulletin-item" data-btype="class">
+          <span class="b-tag class-tag">各班公告</span>
+          <span class="b-date">12/21</span>
+          <span class="b-text">【進修部高一至高三】健康檢查複檢通知單已發放，請收到複檢建議的同學依單據說明完成複查並交回回條至行政大樓 4 樓健康中心。</span>
+        </li>
+        <li class="bulletin-item" data-btype="class">
+          <span class="b-tag class-tag">各班公告</span>
+          <span class="b-date">12/21</span>
+          <span class="b-text">【全體班級】進修部健康中心開放時間為週一至週五 14:00–22:00，若晚間上課身體不適或需一對一報告諮詢，歡迎隨時前往。</span>
+        </li>
+      </ul>
+      <p class="sync-status" id="bulletinStatus">正在同步 Google 試算表最新公告…</p>
+    </section>
+
     <section class="hero">
       <span class="hero-tag">進修部高一至高三專屬健康補給站</span>
       <h1>放學前的健康出口，健檢疑問不用自己猜</h1>
@@ -391,15 +547,15 @@
         <h2>健康新知與衛教資料</h2>
       </div>
 
-      <div class="filter-bar" role="tablist" aria-label="衛教分類">
+      <div class="filter-bar" id="guideFilterBar" role="tablist" aria-label="衛教分類">
         <button class="chip active" data-filter="all">全部</button>
-        <button class="chip" data-filter="checkup">健檢123</button>
-        <button class="chip" data-filter="cholesterol">膽固醇保健</button>
-        <button class="chip" data-filter="urine">尿液檢查異常</button>
+        <button class="chip" data-filter="健檢123">健檢123</button>
+        <button class="chip" data-filter="膽固醇保健">膽固醇保健</button>
+        <button class="chip" data-filter="尿液檢查異常">尿液檢查異常</button>
       </div>
 
       <div class="grid" id="guideGrid">
-        <article class="card" data-category="checkup">
+        <article class="card" data-category="健檢123">
           <span class="card-label">健檢123</span>
           <h3>健檢123</h3>
           <ol class="card-steps">
@@ -409,7 +565,7 @@
           </ol>
         </article>
 
-        <article class="card" data-category="cholesterol">
+        <article class="card" data-category="膽固醇保健">
           <span class="card-label">膽固醇保健</span>
           <h3>膽固醇過高怎麼辦？</h3>
           <ol class="card-steps">
@@ -419,7 +575,7 @@
           </ol>
         </article>
 
-        <article class="card" data-category="urine">
+        <article class="card" data-category="尿液檢查異常">
           <span class="card-label">尿液檢查異常</span>
           <h3>尿液檢查有尿蛋白，是怎麼回事呢？</h3>
           <ol class="card-steps">
@@ -437,6 +593,7 @@
           </ol>
         </article>
       </div>
+      <p class="sync-status" id="guideStatus">正在同步 Google 試算表衛教資料…</p>
     </section>
 
     <section id="faq">
@@ -519,20 +676,244 @@
   </footer>
 
   <script>
-    const chips = document.querySelectorAll(".chip");
-    const cards = document.querySelectorAll("#guideGrid .card");
+    const SHEET_ID = "1KyYemQ1GDQHIKiFIaSubxH-O4e28N_OUYtFz8mSsdfA";
+    const BULLETIN_SHEET = "即時布告欄";
+    const GUIDE_SHEET = "衛教資料";
 
-    chips.forEach((chip) => {
-      chip.addEventListener("click", () => {
-        chips.forEach((c) => c.classList.remove("active"));
-        chip.classList.add("active");
-        const target = chip.dataset.filter;
-        cards.forEach((card) => {
-          const match = target === "all" || card.dataset.category === target;
-          card.style.display = match ? "block" : "none";
-        });
+    let currentBulletinFilter = "all";
+    let currentGuideFilter = "all";
+
+    function applyBulletinFilter() {
+      const items = document.querySelectorAll("#bulletinList .bulletin-item");
+      items.forEach((item) => {
+        const match = currentBulletinFilter === "all" || item.dataset.btype === currentBulletinFilter;
+        item.style.display = match ? "flex" : "none";
+      });
+    }
+
+    const bTabs = document.querySelectorAll(".b-tab");
+    bTabs.forEach((tab) => {
+      tab.addEventListener("click", () => {
+        bTabs.forEach((t) => t.classList.remove("active"));
+        tab.classList.add("active");
+        currentBulletinFilter = tab.dataset.bfilter;
+        applyBulletinFilter();
       });
     });
+
+    function applyGuideFilter() {
+      const cards = document.querySelectorAll("#guideGrid .card");
+      cards.forEach((card) => {
+        const match = currentGuideFilter === "all" || card.dataset.category === currentGuideFilter;
+        card.style.display = match ? "block" : "none";
+      });
+    }
+
+    function bindGuideChips() {
+      const chips = document.querySelectorAll("#guideFilterBar .chip");
+      chips.forEach((chip) => {
+        chip.addEventListener("click", () => {
+          chips.forEach((c) => c.classList.remove("active"));
+          chip.classList.add("active");
+          currentGuideFilter = chip.dataset.filter;
+          applyGuideFilter();
+        });
+      });
+    }
+
+    bindGuideChips();
+
+    function parseGvizResponse(text) {
+      const start = text.indexOf("{");
+      const end = text.lastIndexOf("}");
+      if (start === -1 || end === -1) throw new Error("Invalid gviz response");
+      return JSON.parse(text.slice(start, end + 1));
+    }
+
+    function getCellValue(cell) {
+      if (!cell) return "";
+      if (cell.f !== undefined && cell.f !== null) return String(cell.f).trim();
+      if (cell.v !== undefined && cell.v !== null) return String(cell.v).trim();
+      return "";
+    }
+
+    async function fetchSheetRows(sheetName) {
+      const url = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:json&sheet=${encodeURIComponent(sheetName)}&t=${Date.now()}`;
+      const res = await fetch(url);
+      if (!res.ok) throw new Error("HTTP " + res.status);
+      const raw = await res.text();
+      const json = parseGvizResponse(raw);
+      const rows = (json.table && json.table.rows) || [];
+      return rows.map((r) => (r.c || []).map(getCellValue));
+    }
+
+    async function loadBulletin() {
+      const statusEl = document.getElementById("bulletinStatus");
+      try {
+        const rows = await fetchSheetRows(BULLETIN_SHEET);
+        const validRows = rows.filter((r) => r.length >= 3 && r[2] && r[2] !== "公告內容");
+        if (validRows.length === 0) throw new Error("Empty bulletin");
+
+        const listEl = document.getElementById("bulletinList");
+        listEl.innerHTML = "";
+
+        validRows.forEach((r) => {
+          const typeStr = r[0] || "最新消息";
+          const dateStr = r[1] || "";
+          const contentStr = r[2] || "";
+          const isClass = typeStr.includes("各班") || typeStr.includes("班級");
+
+          const li = document.createElement("li");
+          li.className = "bulletin-item";
+          li.dataset.btype = isClass ? "class" : "news";
+
+          const tagSpan = document.createElement("span");
+          tagSpan.className = isClass ? "b-tag class-tag" : "b-tag";
+          tagSpan.textContent = isClass ? "各班公告" : "最新消息";
+
+          const dateSpan = document.createElement("span");
+          dateSpan.className = "b-date";
+          dateSpan.textContent = dateStr;
+
+          const textSpan = document.createElement("span");
+          textSpan.className = "b-text";
+          textSpan.textContent = contentStr;
+
+          li.appendChild(tagSpan);
+          li.appendChild(dateSpan);
+          li.appendChild(textSpan);
+          listEl.appendChild(li);
+        });
+
+        applyBulletinFilter();
+        if (statusEl) statusEl.textContent = "已與 Google 試算表即時同步。";
+      } catch (err) {
+        if (statusEl) statusEl.textContent = "目前顯示內建公告（若已更新試算表，請確認共用權限設為「知道連結的任何人均可檢視」）。";
+      }
+    }
+
+    function renderCardBody(container, rawText) {
+      const lines = rawText.split(/\r?\n/).map((l) => l.trim()).filter(Boolean);
+      const isNumbered = lines.length > 1 && lines.some((l) => /^\d+[\.、\)]/.test(l));
+
+      if (!isNumbered) {
+        const wrap = document.createElement("div");
+        wrap.className = "card-body-lines";
+        lines.forEach((line) => {
+          const p = document.createElement("p");
+          p.textContent = line;
+          wrap.appendChild(p);
+        });
+        container.appendChild(wrap);
+        return;
+      }
+
+      const ol = document.createElement("ol");
+      ol.className = "card-steps";
+      let currentLi = null;
+      let subBox = null;
+
+      lines.forEach((line) => {
+        const mainMatch = line.match(/^(\d+)[\.、\)]\s*(.+)$/);
+        if (mainMatch) {
+          currentLi = document.createElement("li");
+          const bodyText = mainMatch[2];
+          const colonIdx = bodyText.indexOf("：");
+          if (colonIdx > 0 && colonIdx <= 12) {
+            const strong = document.createElement("strong");
+            strong.textContent = bodyText.slice(0, colonIdx + 1);
+            currentLi.appendChild(strong);
+            currentLi.appendChild(document.createTextNode(bodyText.slice(colonIdx + 1)));
+          } else {
+            currentLi.textContent = bodyText;
+          }
+          ol.appendChild(currentLi);
+          subBox = null;
+        } else if (currentLi) {
+          if (!subBox) {
+            subBox = document.createElement("div");
+            subBox.className = "sub-points";
+            currentLi.appendChild(subBox);
+          }
+          const subLine = document.createElement("div");
+          subLine.textContent = line;
+          subBox.appendChild(subLine);
+        } else {
+          const li = document.createElement("li");
+          li.textContent = line;
+          ol.appendChild(li);
+        }
+      });
+
+      container.appendChild(ol);
+    }
+
+    async function loadGuides() {
+      const statusEl = document.getElementById("guideStatus");
+      try {
+        const rows = await fetchSheetRows(GUIDE_SHEET);
+        const validRows = rows.filter((r) => r.length >= 3 && r[1] && r[2] && r[1] !== "標題");
+        if (validRows.length === 0) throw new Error("Empty guides");
+
+        const categories = [];
+        validRows.forEach((r) => {
+          const cat = r[0] || "一般衛教";
+          if (!categories.includes(cat)) categories.push(cat);
+        });
+
+        const filterBar = document.getElementById("guideFilterBar");
+        filterBar.innerHTML = "";
+
+        const allBtn = document.createElement("button");
+        allBtn.className = "chip active";
+        allBtn.dataset.filter = "all";
+        allBtn.textContent = "全部";
+        filterBar.appendChild(allBtn);
+
+        categories.forEach((cat) => {
+          const btn = document.createElement("button");
+          btn.className = "chip";
+          btn.dataset.filter = cat;
+          btn.textContent = cat;
+          filterBar.appendChild(btn);
+        });
+
+        currentGuideFilter = "all";
+        bindGuideChips();
+
+        const gridEl = document.getElementById("guideGrid");
+        gridEl.innerHTML = "";
+
+        validRows.forEach((r) => {
+          const cat = r[0] || "一般衛教";
+          const title = r[1];
+          const content = r[2];
+
+          const article = document.createElement("article");
+          article.className = "card";
+          article.dataset.category = cat;
+
+          const label = document.createElement("span");
+          label.className = "card-label";
+          label.textContent = cat;
+
+          const h3 = document.createElement("h3");
+          h3.textContent = title;
+
+          article.appendChild(label);
+          article.appendChild(h3);
+          renderCardBody(article, content);
+          gridEl.appendChild(article);
+        });
+
+        if (statusEl) statusEl.textContent = "已與 Google 試算表即時同步。";
+      } catch (err) {
+        if (statusEl) statusEl.textContent = "目前顯示內建衛教資料（若已更新試算表，請確認共用權限設為「知道連結的任何人均可檢視」）。";
+      }
+    }
+
+    loadBulletin();
+    loadGuides();
   </script>
 </body>
 </html>
