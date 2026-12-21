@@ -237,13 +237,25 @@
 
     .bulletin-item {
       display: flex;
-      flex-wrap: wrap;
-      align-items: baseline;
-      gap: 8px 12px;
-      padding: 8px 12px;
+      align-items: center;
+      gap: 10px 12px;
+      padding: 11px 14px;
       background: var(--bg);
+      border: 1px solid transparent;
       border-radius: 10px;
-      font-size: 0.93rem;
+      font-size: 0.94rem;
+      cursor: pointer;
+      transition: background 0.18s ease, border-color 0.18s ease, transform 0.12s ease;
+    }
+
+    .bulletin-item:hover {
+      background: #e5ecf1;
+      border-color: var(--border);
+    }
+
+    .bulletin-item:focus-visible {
+      outline: 2px solid var(--primary);
+      outline-offset: 2px;
     }
 
     .b-tag {
@@ -254,6 +266,7 @@
       background: var(--surface-alt);
       color: var(--primary-dark);
       white-space: nowrap;
+      flex-shrink: 0;
     }
 
     .b-tag.class-tag {
@@ -265,11 +278,147 @@
       font-size: 0.82rem;
       color: var(--muted);
       white-space: nowrap;
+      flex-shrink: 0;
     }
 
     .b-text {
       color: var(--ink);
-      flex: 1 1 260px;
+      font-weight: 600;
+      flex: 1 1 auto;
+      min-width: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .b-arrow {
+      font-size: 0.82rem;
+      color: var(--primary-dark);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    /* 共用閱讀內頁彈窗（公告與衛教文章皆使用） */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background: rgba(31, 41, 51, 0.48);
+      backdrop-filter: blur(3px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      width: 100%;
+      max-width: 640px;
+      max-height: 85vh;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 18px 40px rgba(31, 41, 51, 0.18);
+      overflow: hidden;
+      animation: modalIn 0.18s ease-out;
+    }
+
+    @keyframes modalIn {
+      from {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .modal-header {
+      padding: 18px 22px;
+      background: #e6edf2;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .modal-meta {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .modal-title {
+      font-size: 1.18rem;
+      line-height: 1.4;
+      color: var(--ink);
+    }
+
+    .modal-close {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      width: 32px;
+      height: 32px;
+      border-radius: 999px;
+      font-size: 1.1rem;
+      line-height: 1;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .modal-close:hover {
+      color: var(--ink);
+      background: var(--bg);
+    }
+
+    .modal-body {
+      padding: 22px;
+      overflow-y: auto;
+      font-size: 0.96rem;
+      color: var(--ink);
+      line-height: 1.85;
+    }
+
+    .modal-body .card-body-lines {
+      font-size: 0.96rem;
+      color: var(--ink);
+      display: grid;
+      gap: 10px;
+    }
+
+    .modal-body ol.card-steps {
+      padding-left: 1.35rem;
+      font-size: 0.96rem;
+      color: var(--ink);
+      display: grid;
+      gap: 10px;
+    }
+
+    .modal-body .sub-points {
+      margin-top: 8px;
+      padding-left: 1rem;
+      display: grid;
+      gap: 6px;
+      font-size: 0.92rem;
+      color: var(--muted);
+    }
+
+    .modal-footer {
+      padding: 12px 22px;
+      border-top: 1px solid var(--surface-alt);
+      display: flex;
+      justify-content: flex-end;
+      background: var(--surface);
     }
 
     .sync-status {
@@ -317,7 +466,7 @@
 
     .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
       gap: 16px;
     }
 
@@ -326,6 +475,48 @@
       border: 1px solid var(--border);
       border-radius: var(--radius);
       padding: 20px;
+    }
+
+    .guide-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 14px;
+      cursor: pointer;
+      transition: background 0.18s ease, border-color 0.18s ease, transform 0.14s ease, box-shadow 0.18s ease;
+    }
+
+    .guide-card:hover {
+      background: #f1f6fa;
+      border-color: var(--primary);
+      transform: translateY(-2px);
+      box-shadow: 0 6px 18px rgba(47, 58, 68, 0.07);
+    }
+
+    .guide-card:focus-visible {
+      outline: 2px solid var(--primary);
+      outline-offset: 2px;
+    }
+
+    .guide-card-top {
+      width: 100%;
+    }
+
+    .guide-card-title {
+      font-size: 1.08rem;
+      line-height: 1.45;
+      color: var(--ink);
+      margin: 0;
+    }
+
+    .guide-card-action {
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--primary-dark);
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
     }
 
     .card-label {
@@ -466,6 +657,13 @@
       .bulletin {
         padding: 16px 18px;
       }
+      .bulletin-item {
+        flex-wrap: wrap;
+      }
+      .b-text {
+        flex-basis: 100%;
+        white-space: normal;
+      }
       .hero {
         padding: 28px 20px;
       }
@@ -522,23 +720,7 @@
         </div>
       </div>
 
-      <ul class="bulletin-list" id="bulletinList">
-        <li class="bulletin-item" data-btype="news">
-          <span class="b-tag">最新消息</span>
-          <span class="b-date">12/21</span>
-          <span class="b-text">「士商99號出口」進修部健康諮詢站上線！健檢報告疑問或作息保健問題，歡迎使用下方一對一私密提問箱。</span>
-        </li>
-        <li class="bulletin-item" data-btype="class">
-          <span class="b-tag class-tag">各班公告</span>
-          <span class="b-date">12/21</span>
-          <span class="b-text">【進修部高一至高三】健康檢查複檢通知單已發放，請收到複檢建議的同學依單據說明完成複查並交回回條至行政大樓 4 樓健康中心。</span>
-        </li>
-        <li class="bulletin-item" data-btype="class">
-          <span class="b-tag class-tag">各班公告</span>
-          <span class="b-date">12/21</span>
-          <span class="b-text">【全體班級】進修部健康中心開放時間為週一至週五 14:00–22:00，若晚間上課身體不適或需一對一報告諮詢，歡迎隨時前往。</span>
-        </li>
-      </ul>
+      <ul class="bulletin-list" id="bulletinList"></ul>
       <p class="sync-status" id="bulletinStatus">正在同步 Google 試算表最新公告…</p>
     </section>
 
@@ -549,50 +731,9 @@
 
       <div class="filter-bar" id="guideFilterBar" role="tablist" aria-label="衛教分類">
         <button class="chip active" data-filter="all">全部</button>
-        <button class="chip" data-filter="健檢123">健檢123</button>
-        <button class="chip" data-filter="膽固醇保健">膽固醇保健</button>
-        <button class="chip" data-filter="尿液檢查異常">尿液檢查異常</button>
       </div>
 
-      <div class="grid" id="guideGrid">
-        <article class="card" data-category="健檢123">
-          <span class="card-label">健檢123</span>
-          <h3>健檢123</h3>
-          <ol class="card-steps">
-            <li>在士商進修部，拿到報告先不慌張，馬上會安排一對一諮詢。（有問題的同學歡迎隨時找我）</li>
-            <li>諮詢了解狀況後，適度飲食控制以及作息調整，三個月到六個以後進行複檢。</li>
-            <li>疾病源自於生活中 70% 的不良習慣，因此健康的生活源自於良好的生活習慣與態度。</li>
-          </ol>
-        </article>
-
-        <article class="card" data-category="膽固醇保健">
-          <span class="card-label">膽固醇保健</span>
-          <h3>膽固醇過高怎麼辦？</h3>
-          <ol class="card-steps">
-            <li><strong>成因：</strong>家族遺傳性、經常外食吃得較為油膩，大魚大肉等飲食習慣不良造成。</li>
-            <li><strong>飲食控制方法：</strong>改用清蒸、水煮、滷烤取代油炸；減少含糖手搖飲、蛋糕、餅乾與加工肉品；增加蔬菜、水果與全穀雜糧等膳食纖維。</li>
-            <li><strong>動起來、少久坐：</strong>安排慢跑、游泳、騎車或球類等有氧運動、久坐也可時常起來走動，也很棒喔。</li>
-          </ol>
-        </article>
-
-        <article class="card" data-category="尿液檢查異常">
-          <span class="card-label">尿液檢查異常</span>
-          <h3>尿液檢查有尿蛋白，是怎麼回事呢？</h3>
-          <ol class="card-steps">
-            <li>
-              <strong>常見的原因有：</strong>
-              <div class="sub-points">
-                <div>(1) 姿勢性（直立性）蛋白尿：瘦高型青少年較常見，可能與姿勢改變使腎臟血流分布不同、或左腎靜脈受壓有關。</div>
-                <div>(2) 暫時性／功能性蛋白尿：常見誘因包括：發燒、劇烈運動後、水分攝取不足或脫水、熬夜或情緒壓力大、寒冷環境、泌尿道感染等。</div>
-                <div>(3) 飲食與生活型態影響：高糖含糖飲料、少喝水、久坐少運動，或合併血脂／代謝異常時，有時會增加檢查異常或負擔。</div>
-                <div>(4) 腎臟或系統性疾病。</div>
-              </div>
-            </li>
-            <li>同學最有可能就是：水分攝取太少。</li>
-            <li>依照上述的可能原因：調整自己的飲食及作息！</li>
-          </ol>
-        </article>
-      </div>
+      <div class="grid" id="guideGrid"></div>
       <p class="sync-status" id="guideStatus">正在同步 Google 試算表衛教資料…</p>
     </section>
 
@@ -673,6 +814,26 @@
     </section>
   </main>
 
+  <!-- 共用閱讀內頁彈窗（公告與衛教文章皆可開啟） -->
+  <div class="modal-backdrop" id="readerModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div>
+          <div class="modal-meta">
+            <span class="b-tag" id="modalTag">最新消息</span>
+            <span class="b-date" id="modalDate">12/21</span>
+          </div>
+          <h3 class="modal-title" id="modalTitle">標題</h3>
+        </div>
+        <button class="modal-close" id="modalCloseBtn" type="button" aria-label="關閉視窗">✕</button>
+      </div>
+      <div class="modal-body" id="modalBody"></div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary" id="modalDoneBtn" type="button">返回列表</button>
+      </div>
+    </div>
+  </div>
+
   <footer id="footerText">
     士商99號出口｜進修部學生衛教整理平台・內容僅供健康教育參考，不取代醫療診斷
   </footer>
@@ -687,155 +848,56 @@
       settings: "網站設定"
     };
 
+    const DEFAULT_BULLETINS = [
+      {
+        type: "最新消息",
+        date: "12/21",
+        title: "「士商99號出口」進修部健康諮詢站正式上線！",
+        detail: "「士商99號出口」進修部健康諮詢站正式上線！\n\n這裡整理了進修部同學最常遇到的健檢紅字說明、飲食與作息調整建議，以及匿名常見問答。\n若有個人健檢報告疑問或身體保健問題，歡迎隨時使用下方「一對一私密提問箱」，或於開放時段至行政大樓 4 樓健康中心諮詢。"
+      },
+      {
+        type: "各班公告",
+        date: "12/21",
+        title: "【進修部高一至高三】健康檢查複檢通知單發放與回條繳交提醒",
+        detail: "【進修部高一至高三】健康檢查複檢通知單已發放。\n\n請收到複檢建議的同學，依通知單上的建議科別前往醫療院所完成複查，並將醫師填寫完成的「複檢回條」交回行政大樓 4 樓健康中心。\n若不確定該掛哪一科或看不懂報告數值，歡迎先到健康中心進行一對一諮詢。"
+      },
+      {
+        type: "各班公告",
+        date: "12/21",
+        title: "【全體班級】進修部健康中心服務時間與聯絡窗口公告",
+        detail: "【全體班級】進修部健康中心服務資訊：\n\n・地點：行政大樓 4 樓\n・開放時間：週一至週五 14:00–22:00\n・校內分機：總機 (02) 2831-3114 轉進修部護理師分機 815、學生事務組分機 805\n\n若晚間上課身體不適、需傷病處理或一對一報告諮詢，歡迎隨時前往。"
+      }
+    ];
+
+    const DEFAULT_GUIDES = [
+      {
+        category: "健檢123",
+        title: "健檢123",
+        content: "1. 在士商進修部，拿到報告先不慌張，馬上會安排一對一諮詢。（有問題的同學歡迎隨時找我）\n2. 諮詢了解狀況後，適度飲食控制以及作息調整，三個月到六個以後進行複檢。\n3. 疾病源自於生活中 70% 的不良習慣，因此健康的生活源自於良好的生活習慣與態度。"
+      },
+      {
+        category: "膽固醇保健",
+        title: "膽固醇過高怎麼辦？",
+        content: "1. 成因：家族遺傳性、經常外食吃得較為油膩，大魚大肉等飲食習慣不良造成。\n2. 飲食控制方法：改用清蒸、水煮、滷烤取代油炸；減少含糖手搖飲、蛋糕、餅乾與加工肉品；增加蔬菜、水果與全穀雜糧等膳食纖維。\n3. 動起來、少久坐：安排慢跑、游泳、騎車或球類等有氧運動、久坐也可時常起來走動，也很棒喔。"
+      },
+      {
+        category: "尿液檢查異常",
+        title: "尿液檢查有尿蛋白，是怎麼回事呢？",
+        content: "1. 常見的原因有：\n(1) 姿勢性（直立性）蛋白尿：瘦高型青少年較常見，可能與姿勢改變使腎臟血流分布不同、或左腎靜脈受壓有關。\n(2) 暫時性／功能性蛋白尿：常見誘因包括：發燒、劇烈運動後、水分攝取不足或脫水、熬夜或情緒壓力大、寒冷環境、泌尿道感染等。\n(3) 飲食與生活型態影響：高糖含糖飲料、少喝水、久坐少運動，或合併血脂／代謝異常時，有時會增加檢查異常或負擔。\n(4) 腎臟或系統性疾病。\n2. 同學最有可能就是：水分攝取太少。\n3. 依照上述的可能原因：調整自己的飲食及作息！"
+      }
+    ];
+
     let currentBulletinFilter = "all";
     let currentGuideFilter = "all";
 
-    function applyBulletinFilter() {
-      const items = document.querySelectorAll("#bulletinList .bulletin-item");
-      items.forEach((item) => {
-        const match = currentBulletinFilter === "all" || item.dataset.btype === currentBulletinFilter;
-        item.style.display = match ? "flex" : "none";
-      });
-    }
+    const modalEl = document.getElementById("readerModal");
+    const modalTagEl = document.getElementById("modalTag");
+    const modalDateEl = document.getElementById("modalDate");
+    const modalTitleEl = document.getElementById("modalTitle");
+    const modalBodyEl = document.getElementById("modalBody");
 
-    const bTabs = document.querySelectorAll(".b-tab");
-    bTabs.forEach((tab) => {
-      tab.addEventListener("click", () => {
-        bTabs.forEach((t) => t.classList.remove("active"));
-        tab.classList.add("active");
-        currentBulletinFilter = tab.dataset.bfilter;
-        applyBulletinFilter();
-      });
-    });
-
-    function applyGuideFilter() {
-      const cards = document.querySelectorAll("#guideGrid .card");
-      cards.forEach((card) => {
-        const match = currentGuideFilter === "all" || card.dataset.category === currentGuideFilter;
-        card.style.display = match ? "block" : "none";
-      });
-    }
-
-    function bindGuideChips() {
-      const chips = document.querySelectorAll("#guideFilterBar .chip");
-      chips.forEach((chip) => {
-        chip.addEventListener("click", () => {
-          chips.forEach((c) => c.classList.remove("active"));
-          chip.classList.add("active");
-          currentGuideFilter = chip.dataset.filter;
-          applyGuideFilter();
-        });
-      });
-    }
-
-    bindGuideChips();
-
-    function parseGvizResponse(text) {
-      const start = text.indexOf("{");
-      const end = text.lastIndexOf("}");
-      if (start === -1 || end === -1) throw new Error("Invalid gviz response");
-      return JSON.parse(text.slice(start, end + 1));
-    }
-
-    function getCellValue(cell) {
-      if (!cell) return "";
-      if (cell.f !== undefined && cell.f !== null) return String(cell.f).trim();
-      if (cell.v !== undefined && cell.v !== null) return String(cell.v).trim();
-      return "";
-    }
-
-    async function fetchSheetRows(sheetName) {
-      // 加上 headers=1 確保第一列固定被當作標題，不會把前三筆資料誤吃進欄位標頭導致只剩第四筆
-      const url = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:json&headers=1&sheet=${encodeURIComponent(sheetName)}&t=${Date.now()}`;
-      const res = await fetch(url);
-      if (!res.ok) throw new Error("HTTP " + res.status);
-      const raw = await res.text();
-      const json = parseGvizResponse(raw);
-      if (json.status === "error") throw new Error("Sheet error");
-      const cols = (json.table && json.table.cols) || [];
-      const rows = (json.table && json.table.rows) || [];
-      const parsedRows = rows.map((r) => (r.c || []).map(getCellValue));
-
-      // 萬一工作表第一列不是標題而是直接寫資料，也一併檢查補回，避免漏掉第一筆
-      const colLabels = cols.map((c) => (c && c.label ? String(c.label).trim() : ""));
-      const knownHeaders = ["分類", "標題", "內容", "類型", "日期", "公告內容", "問題", "回答", "標籤", "項目", ""];
-      const hasDataInHeader = colLabels.some((lbl) => lbl && !knownHeaders.includes(lbl));
-      if (hasDataInHeader) {
-        parsedRows.unshift(colLabels);
-      }
-      return parsedRows;
-    }
-
-    async function loadSettings() {
-      try {
-        const rows = await fetchSheetRows(SHEETS.settings);
-        const validRows = rows.filter((r) => r.length >= 2 && r[0] && r[1] && r[0] !== "項目");
-        if (validRows.length === 0) return;
-
-        const map = {};
-        validRows.forEach((r) => {
-          map[r[0]] = r[1];
-        });
-
-        if (map["小標籤"]) document.getElementById("heroTag").textContent = map["小標籤"];
-        if (map["主標題"]) document.getElementById("heroTitle").textContent = map["主標題"];
-        if (map["副標說明"]) document.getElementById("heroSubtitle").textContent = map["副標說明"];
-        if (map["主按鈕文字"]) document.getElementById("heroPrimaryBtn").textContent = map["主按鈕文字"];
-        if (map["次按鈕文字"]) document.getElementById("heroSecondaryBtn").textContent = map["次按鈕文字"];
-        if (map["提問箱說明"]) document.getElementById("askDesc").textContent = map["提問箱說明"];
-        if (map["隱私提醒"]) document.getElementById("privacyText").textContent = map["隱私提醒"];
-        if (map["頁尾文字"]) document.getElementById("footerText").textContent = map["頁尾文字"];
-      } catch (err) {
-        // 尚未建立「網站設定」分頁時自動沿用預設文字
-      }
-    }
-
-    async function loadBulletin() {
-      const statusEl = document.getElementById("bulletinStatus");
-      try {
-        const rows = await fetchSheetRows(SHEETS.bulletin);
-        const validRows = rows.filter((r) => r.length >= 3 && r[2] && r[2] !== "公告內容");
-        if (validRows.length === 0) throw new Error("Empty bulletin");
-
-        const listEl = document.getElementById("bulletinList");
-        listEl.innerHTML = "";
-
-        validRows.forEach((r) => {
-          const typeStr = r[0] || "最新消息";
-          const dateStr = r[1] || "";
-          const contentStr = r[2] || "";
-          const isClass = typeStr.includes("各班") || typeStr.includes("班級");
-
-          const li = document.createElement("li");
-          li.className = "bulletin-item";
-          li.dataset.btype = isClass ? "class" : "news";
-
-          const tagSpan = document.createElement("span");
-          tagSpan.className = isClass ? "b-tag class-tag" : "b-tag";
-          tagSpan.textContent = isClass ? "各班公告" : "最新消息";
-
-          const dateSpan = document.createElement("span");
-          dateSpan.className = "b-date";
-          dateSpan.textContent = dateStr;
-
-          const textSpan = document.createElement("span");
-          textSpan.className = "b-text";
-          textSpan.textContent = contentStr;
-
-          li.appendChild(tagSpan);
-          li.appendChild(dateSpan);
-          li.appendChild(textSpan);
-          listEl.appendChild(li);
-        });
-
-        applyBulletinFilter();
-        if (statusEl) statusEl.textContent = `已與 Google 試算表即時同步（共 ${validRows.length} 則公告）。`;
-      } catch (err) {
-        if (statusEl) statusEl.textContent = "目前顯示內建公告（若已更新試算表，請確認共用權限設為「知道連結的任何人均可檢視」）。";
-      }
-    }
-
-    function renderCardBody(container, rawText) {
+    function renderFormattedBody(container, rawText) {
+      container.innerHTML = "";
       const lines = rawText.split(/\r?\n/).map((l) => l.trim()).filter(Boolean);
       const isNumbered = lines.length > 1 && lines.some((l) => /^\d+[\.、\)]/.test(l));
 
@@ -891,6 +953,311 @@
       container.appendChild(ol);
     }
 
+    function openReaderModal({ tag, isClassTag = false, date = "", title, content }) {
+      modalTagEl.className = isClassTag ? "b-tag class-tag" : "b-tag";
+      modalTagEl.textContent = tag;
+      modalDateEl.textContent = date;
+      modalDateEl.style.display = date ? "inline" : "none";
+      modalTitleEl.textContent = title || "詳細內容";
+      renderFormattedBody(modalBodyEl, content || title || "");
+      modalEl.classList.add("open");
+      document.body.style.overflow = "hidden";
+    }
+
+    function closeReaderModal() {
+      modalEl.classList.remove("open");
+      document.body.style.overflow = "";
+    }
+
+    document.getElementById("modalCloseBtn").addEventListener("click", closeReaderModal);
+    document.getElementById("modalDoneBtn").addEventListener("click", closeReaderModal);
+    modalEl.addEventListener("click", (e) => {
+      if (e.target === modalEl) closeReaderModal();
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && modalEl.classList.contains("open")) closeReaderModal();
+    });
+
+    function renderBulletinItems(items) {
+      const listEl = document.getElementById("bulletinList");
+      listEl.innerHTML = "";
+
+      items.forEach((item) => {
+        const isClass = item.type.includes("各班") || item.type.includes("班級");
+        const tagLabel = isClass ? "各班公告" : "最新消息";
+
+        const li = document.createElement("li");
+        li.className = "bulletin-item";
+        li.dataset.btype = isClass ? "class" : "news";
+        li.tabIndex = 0;
+        li.setAttribute("role", "button");
+        li.setAttribute("aria-label", `查看公告：${item.title}`);
+
+        const tagSpan = document.createElement("span");
+        tagSpan.className = isClass ? "b-tag class-tag" : "b-tag";
+        tagSpan.textContent = tagLabel;
+
+        const dateSpan = document.createElement("span");
+        dateSpan.className = "b-date";
+        dateSpan.textContent = item.date || "";
+
+        const textSpan = document.createElement("span");
+        textSpan.className = "b-text";
+        textSpan.textContent = item.title;
+
+        const arrowSpan = document.createElement("span");
+        arrowSpan.className = "b-arrow";
+        arrowSpan.textContent = "查看內容 ›";
+
+        li.appendChild(tagSpan);
+        li.appendChild(dateSpan);
+        li.appendChild(textSpan);
+        li.appendChild(arrowSpan);
+
+        const openAction = () => openReaderModal({
+          tag: tagLabel,
+          isClassTag: isClass,
+          date: item.date || "",
+          title: item.title,
+          content: item.detail || item.title
+        });
+
+        li.addEventListener("click", openAction);
+        li.addEventListener("keydown", (e) => {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            openAction();
+          }
+        });
+
+        listEl.appendChild(li);
+      });
+
+      applyBulletinFilter();
+    }
+
+    function applyBulletinFilter() {
+      const items = document.querySelectorAll("#bulletinList .bulletin-item");
+      items.forEach((item) => {
+        const match = currentBulletinFilter === "all" || item.dataset.btype === currentBulletinFilter;
+        item.style.display = match ? "flex" : "none";
+      });
+    }
+
+    const bTabs = document.querySelectorAll(".b-tab");
+    bTabs.forEach((tab) => {
+      tab.addEventListener("click", () => {
+        bTabs.forEach((t) => t.classList.remove("active"));
+        tab.classList.add("active");
+        currentBulletinFilter = tab.dataset.bfilter;
+        applyBulletinFilter();
+      });
+    });
+
+    function applyGuideFilter() {
+      const cards = document.querySelectorAll("#guideGrid .guide-card");
+      cards.forEach((card) => {
+        const match = currentGuideFilter === "all" || card.dataset.category === currentGuideFilter;
+        card.style.display = match ? "flex" : "none";
+      });
+    }
+
+    function bindGuideChips() {
+      const chips = document.querySelectorAll("#guideFilterBar .chip");
+      chips.forEach((chip) => {
+        chip.addEventListener("click", () => {
+          chips.forEach((c) => c.classList.remove("active"));
+          chip.classList.add("active");
+          currentGuideFilter = chip.dataset.filter;
+          applyGuideFilter();
+        });
+      });
+    }
+
+    function renderGuideItems(items) {
+      const categories = [];
+      items.forEach((item) => {
+        const cat = item.category || "一般衛教";
+        if (!categories.includes(cat)) categories.push(cat);
+      });
+
+      const filterBar = document.getElementById("guideFilterBar");
+      filterBar.innerHTML = "";
+
+      const allBtn = document.createElement("button");
+      allBtn.className = "chip active";
+      allBtn.dataset.filter = "all";
+      allBtn.textContent = "全部";
+      filterBar.appendChild(allBtn);
+
+      categories.forEach((cat) => {
+        const btn = document.createElement("button");
+        btn.className = "chip";
+        btn.dataset.filter = cat;
+        btn.textContent = cat;
+        filterBar.appendChild(btn);
+      });
+
+      currentGuideFilter = "all";
+      bindGuideChips();
+
+      const gridEl = document.getElementById("guideGrid");
+      gridEl.innerHTML = "";
+
+      items.forEach((item) => {
+        const cat = item.category || "一般衛教";
+        const title = item.title;
+        const content = item.content;
+
+        const article = document.createElement("article");
+        article.className = "card guide-card";
+        article.dataset.category = cat;
+        article.tabIndex = 0;
+        article.setAttribute("role", "button");
+        article.setAttribute("aria-label", `閱讀衛教文章：${title}`);
+
+        const topDiv = document.createElement("div");
+        topDiv.className = "guide-card-top";
+
+        const label = document.createElement("span");
+        label.className = "card-label";
+        label.textContent = cat;
+
+        const h3 = document.createElement("h3");
+        h3.className = "guide-card-title";
+        h3.textContent = title;
+
+        topDiv.appendChild(label);
+        topDiv.appendChild(h3);
+
+        const actionSpan = document.createElement("span");
+        actionSpan.className = "guide-card-action";
+        actionSpan.textContent = "點擊閱讀完整內容 ›";
+
+        article.appendChild(topDiv);
+        article.appendChild(actionSpan);
+
+        const openAction = () => openReaderModal({
+          tag: cat,
+          isClassTag: false,
+          date: "",
+          title: title,
+          content: content
+        });
+
+        article.addEventListener("click", openAction);
+        article.addEventListener("keydown", (e) => {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            openAction();
+          }
+        });
+
+        gridEl.appendChild(article);
+      });
+
+      applyGuideFilter();
+    }
+
+    // 先渲染預設可點擊內容
+    renderBulletinItems(DEFAULT_BULLETINS);
+    renderGuideItems(DEFAULT_GUIDES);
+
+    function parseGvizResponse(text) {
+      const start = text.indexOf("{");
+      const end = text.lastIndexOf("}");
+      if (start === -1 || end === -1) throw new Error("Invalid gviz response");
+      return JSON.parse(text.slice(start, end + 1));
+    }
+
+    function getCellValue(cell) {
+      if (!cell) return "";
+      if (cell.f !== undefined && cell.f !== null) return String(cell.f).trim();
+      if (cell.v !== undefined && cell.v !== null) return String(cell.v).trim();
+      return "";
+    }
+
+    async function fetchSheetRows(sheetName) {
+      const url = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:json&headers=1&sheet=${encodeURIComponent(sheetName)}&t=${Date.now()}`;
+      const res = await fetch(url);
+      if (!res.ok) throw new Error("HTTP " + res.status);
+      const raw = await res.text();
+      const json = parseGvizResponse(raw);
+      if (json.status === "error") throw new Error("Sheet error");
+      const cols = (json.table && json.table.cols) || [];
+      const rows = (json.table && json.table.rows) || [];
+      const parsedRows = rows.map((r) => (r.c || []).map(getCellValue));
+
+      const colLabels = cols.map((c) => (c && c.label ? String(c.label).trim() : ""));
+      const knownHeaders = ["分類", "標題", "內容", "類型", "日期", "公告內容", "公告標題", "詳細內容", "問題", "回答", "標籤", "項目", ""];
+      const hasDataInHeader = colLabels.some((lbl) => lbl && !knownHeaders.includes(lbl));
+      if (hasDataInHeader) {
+        parsedRows.unshift(colLabels);
+      }
+      return parsedRows;
+    }
+
+    async function loadSettings() {
+      try {
+        const rows = await fetchSheetRows(SHEETS.settings);
+        const validRows = rows.filter((r) => r.length >= 2 && r[0] && r[1] && r[0] !== "項目");
+        if (validRows.length === 0) return;
+
+        const map = {};
+        validRows.forEach((r) => {
+          map[r[0]] = r[1];
+        });
+
+        if (map["小標籤"]) document.getElementById("heroTag").textContent = map["小標籤"];
+        if (map["主標題"]) document.getElementById("heroTitle").textContent = map["主標題"];
+        if (map["副標說明"]) document.getElementById("heroSubtitle").textContent = map["副標說明"];
+        if (map["主按鈕文字"]) document.getElementById("heroPrimaryBtn").textContent = map["主按鈕文字"];
+        if (map["次按鈕文字"]) document.getElementById("heroSecondaryBtn").textContent = map["次按鈕文字"];
+        if (map["提問箱說明"]) document.getElementById("askDesc").textContent = map["提問箱說明"];
+        if (map["隱私提醒"]) document.getElementById("privacyText").textContent = map["隱私提醒"];
+        if (map["頁尾文字"]) document.getElementById("footerText").textContent = map["頁尾文字"];
+      } catch (err) {
+        // 沿用預設設定
+      }
+    }
+
+    async function loadBulletin() {
+      const statusEl = document.getElementById("bulletinStatus");
+      try {
+        const rows = await fetchSheetRows(SHEETS.bulletin);
+        const validRows = rows.filter((r) => r.length >= 3 && r[2] && r[2] !== "公告內容" && r[2] !== "公告標題");
+        if (validRows.length === 0) throw new Error("Empty bulletin");
+
+        const items = validRows.map((r) => {
+          const typeStr = r[0] || "最新消息";
+          const dateStr = r[1] || "";
+          const colC = r[2] || "";
+          const colD = r[3] || "";
+
+          let title = colC;
+          let detail = colD;
+
+          if (!detail) {
+            const lines = colC.split(/\r?\n/).map((l) => l.trim()).filter(Boolean);
+            title = lines[0] || colC;
+            detail = colC;
+          }
+
+          return {
+            type: typeStr,
+            date: dateStr,
+            title: title,
+            detail: detail
+          };
+        });
+
+        renderBulletinItems(items);
+        if (statusEl) statusEl.textContent = `已與 Google 試算表即時同步（共 ${items.length} 則公告，點擊標題可查看詳細內容）。`;
+      } catch (err) {
+        if (statusEl) statusEl.textContent = "目前顯示內建公告（點擊標題可查看詳細內容）。";
+      }
+    }
+
     async function loadGuides() {
       const statusEl = document.getElementById("guideStatus");
       try {
@@ -898,60 +1265,16 @@
         const validRows = rows.filter((r) => r.length >= 3 && r[1] && r[2] && r[1] !== "標題");
         if (validRows.length === 0) throw new Error("Empty guides");
 
-        const categories = [];
-        validRows.forEach((r) => {
-          const cat = r[0] || "一般衛教";
-          if (!categories.includes(cat)) categories.push(cat);
-        });
+        const items = validRows.map((r) => ({
+          category: r[0] || "一般衛教",
+          title: r[1],
+          content: r[2]
+        }));
 
-        const filterBar = document.getElementById("guideFilterBar");
-        filterBar.innerHTML = "";
-
-        const allBtn = document.createElement("button");
-        allBtn.className = "chip active";
-        allBtn.dataset.filter = "all";
-        allBtn.textContent = "全部";
-        filterBar.appendChild(allBtn);
-
-        categories.forEach((cat) => {
-          const btn = document.createElement("button");
-          btn.className = "chip";
-          btn.dataset.filter = cat;
-          btn.textContent = cat;
-          filterBar.appendChild(btn);
-        });
-
-        currentGuideFilter = "all";
-        bindGuideChips();
-
-        const gridEl = document.getElementById("guideGrid");
-        gridEl.innerHTML = "";
-
-        validRows.forEach((r) => {
-          const cat = r[0] || "一般衛教";
-          const title = r[1];
-          const content = r[2];
-
-          const article = document.createElement("article");
-          article.className = "card";
-          article.dataset.category = cat;
-
-          const label = document.createElement("span");
-          label.className = "card-label";
-          label.textContent = cat;
-
-          const h3 = document.createElement("h3");
-          h3.textContent = title;
-
-          article.appendChild(label);
-          article.appendChild(h3);
-          renderCardBody(article, content);
-          gridEl.appendChild(article);
-        });
-
-        if (statusEl) statusEl.textContent = `已與 Google 試算表即時同步（共 ${validRows.length} 筆衛教資料）。`;
+        renderGuideItems(items);
+        if (statusEl) statusEl.textContent = `已與 Google 試算表即時同步（共 ${items.length} 筆衛教資料，點擊卡片可閱讀完整內容）。`;
       } catch (err) {
-        if (statusEl) statusEl.textContent = "目前顯示內建衛教資料（若已更新試算表，請確認共用權限設為「知道連結的任何人均可檢視」）。";
+        if (statusEl) statusEl.textContent = "目前顯示內建衛教資料（點擊卡片可閱讀完整內容）。";
       }
     }
 
@@ -1012,9 +1335,12 @@
           const h3 = document.createElement("h3");
           h3.textContent = title;
 
+          const bodyBox = document.createElement("div");
+          renderFormattedBody(bodyBox, content);
+
           card.appendChild(label);
           card.appendChild(h3);
-          renderCardBody(card, content);
+          card.appendChild(bodyBox);
           gridEl.appendChild(card);
         });
 
