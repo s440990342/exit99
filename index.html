@@ -10,11 +10,11 @@
       --surface: #f8fafc;
       --surface-alt: #e1e8ee;
       --ink: #2f3a44;
-      --muted: #5c6b78;
+      --muted: #5f6d7a;
       --primary: #6b8499;
       --primary-dark: #526a7d;
-      --accent: #8fa6b8;
-      --slate-soft: #7f95a6;
+      --accent: #7f99ad;
+      --warm-accent: #8fa3b3;
       --border: #cfd9e2;
       --radius: 16px;
     }
@@ -96,7 +96,7 @@
     }
 
     .hero {
-      background: linear-gradient(135deg, #dfe7ee 0%, #eaf0f4 100%);
+      background: linear-gradient(135deg, #dfe7ed 0%, #e9eff4 100%);
       border: 1px solid var(--border);
       border-radius: 24px;
       padding: 40px 32px;
@@ -236,15 +236,6 @@
       color: var(--muted);
     }
 
-    .card ul {
-      list-style: none;
-      margin-top: 6px;
-      font-size: 0.92rem;
-      color: var(--muted);
-      display: grid;
-      gap: 4px;
-    }
-
     .faq-list {
       display: grid;
       gap: 10px;
@@ -283,14 +274,14 @@
       border-radius: 20px;
       padding: 26px;
       display: grid;
-      grid-template-columns: 1fr 1.25fr;
+      grid-template-columns: 1fr 1.2fr;
       gap: 24px;
       align-items: start;
     }
 
     .privacy-note {
       background: #e3ebf1;
-      border-left: 4px solid var(--slate-soft);
+      border-left: 4px solid var(--primary);
       padding: 14px 16px;
       border-radius: 10px;
       font-size: 0.9rem;
@@ -302,27 +293,23 @@
       border: 1px solid var(--border);
       border-radius: 14px;
       padding: 12px;
-      overflow: hidden;
     }
 
     .form-embed iframe {
       width: 100%;
-      min-height: 620px;
+      height: 540px;
       border: 0;
       border-radius: 10px;
+      background: #fff;
+    }
+
+    .fallback-link {
       display: block;
-    }
-
-    .form-fallback {
-      margin-top: 10px;
-      font-size: 0.85rem;
-      color: var(--muted);
       text-align: center;
-    }
-
-    .form-fallback a {
+      font-size: 0.86rem;
       color: var(--primary-dark);
       text-decoration: underline;
+      margin-top: 10px;
     }
 
     footer {
@@ -343,6 +330,9 @@
       .ask-box {
         grid-template-columns: 1fr;
         padding: 20px;
+      }
+      .form-embed iframe {
+        height: 600px;
       }
     }
   </style>
@@ -379,7 +369,6 @@
     <section id="guides">
       <div class="section-head">
         <h2>健康新知與衛教資料</h2>
-        <p>點選分類快速找到想看的內容，之後也能隨時在程式碼裡加新卡片。</p>
       </div>
 
       <div class="filter-bar" role="tablist" aria-label="衛教分類">
@@ -387,6 +376,7 @@
         <button class="chip" data-filter="checkup">健檢怎麼看</button>
         <button class="chip" data-filter="sleep">作息與護眼</button>
         <button class="chip" data-filter="diet">外食營養</button>
+        <button class="chip" data-filter="posture">姿勢與舒壓</button>
       </div>
 
       <div class="grid" id="guideGrid">
@@ -396,10 +386,22 @@
           <p>單次健檢數值偏高或偏低，可能受前晚熬夜、空腹時間或緊張影響。先保留通知單，依建議科別複檢並帶上原報告給醫師判讀。</p>
         </article>
 
+        <article class="card" data-category="checkup">
+          <span class="card-label">健檢怎麼看</span>
+          <h3>心臟病篩檢通知複檢怎麼準備</h3>
+          <p>收到心電圖或心音複檢通知不代表一定有嚴重疾病。就診前一天避免熬夜與含咖啡因飲料，穿著方便檢查的寬鬆衣物並攜帶原通知單。</p>
+        </article>
+
         <article class="card" data-category="sleep">
           <span class="card-label">作息與護眼</span>
           <h3>晚上十點放學後，怎麼比較快睡著</h3>
           <p>回家先洗溫水澡、把手機螢幕調成暖色並離床遠一點。固定起床時間比硬逼自己提早躺床更容易把生理時鐘拉回來。</p>
+        </article>
+
+        <article class="card" data-category="sleep">
+          <span class="card-label">作息與護眼</span>
+          <h3>整天盯電腦又看黑板：20-20-20 護眼法</h3>
+          <p>每近距離用眼 20 分鐘，抬頭看約 6 公尺（20 英尺）外的目標 20 秒，順便刻意眨眼幾次，舒緩乾澀與對焦疲勞。</p>
         </article>
 
         <article class="card" data-category="diet">
@@ -408,10 +410,22 @@
           <p>主食搭一份優質蛋白質（茶葉蛋、無糖豆漿、雞胸肉）和一份蔬菜盒或沙拉，減少含糖手搖飲，晚自習比較不會昏沉。</p>
         </article>
 
-        <article class="card" data-category="sleep">
-          <span class="card-label">作息與護眼</span>
-          <h3>整天盯電腦又看黑板：20-20-20 護眼法</h3>
-          <p>每近距離用眼 20 分鐘，抬頭看約 6 公尺（20 英尺）外的目標 20 秒，順便刻意眨眼幾次，舒緩乾澀與對焦疲勞。</p>
+        <article class="card" data-category="diet">
+          <span class="card-label">外食營養</span>
+          <h3>晚上靠咖啡提神？抓好最後一杯時間</h3>
+          <p>咖啡因在體內代謝常需 6 至 8 小時，下午三點後改喝無糖麥茶或白開水，比較不會影響十點放學後的入睡品質。</p>
+        </article>
+
+        <article class="card" data-category="posture">
+          <span class="card-label">姿勢與舒壓</span>
+          <h3>久坐上班又連上四節課：護背與肩頸伸展</h3>
+          <p>每節下課起身靠牆站立 1 分鐘，讓後腦勺、肩胛骨與臀部輕貼牆面，搭配緩慢轉動肩膀與深呼吸，減少腰背僵硬。</p>
+        </article>
+
+        <article class="card" data-category="posture">
+          <span class="card-label">姿勢與舒壓</span>
+          <h3>考前或工作緊繃時：兩分鐘放慢呼吸法</h3>
+          <p>用鼻子慢慢吸氣 4 秒、輕停 2 秒，再用嘴巴緩慢吐氣 6 秒，重複 6 到 8 次，有助於讓緊繃的心跳與肩頸逐步放鬆。</p>
         </article>
       </div>
     </section>
@@ -432,6 +446,10 @@
           <p>如果晚上看黑板開始吃力、常瞇眼或眉心痠痛，建議找眼科醫師檢查度數與眼睛疲勞狀況，再決定是否調整鏡片度數。</p>
         </details>
         <details>
+          <summary>Q：健檢發現左右肩膀高低不太一樣，需要看哪一科？</summary>
+          <p>長期單肩背重物或坐姿歪斜都可能造成外觀不對稱。若伴隨背痛或需確認脊椎角度，可至復健科或骨科由醫師評估。</p>
+        </details>
+        <details>
           <summary>Q：提問箱的問題會被公開貼出來嗎？</summary>
           <p>不會直接公開。個人健檢數值與聯絡方式只供管理者一對一回覆；若問題對其他同學也有幫助，會改寫成不含任何個人資訊的一般問答才放上這一區。</p>
         </details>
@@ -441,14 +459,14 @@
     <section id="ask">
       <div class="section-head">
         <h2>一對一私密提問箱</h2>
-        <p>把你看不懂的健檢項目或生活保健疑問留給我們，送出後只有管理者看得到。</p>
+        <p>把你看不懂的健檢項目或生活保健疑問留給我們。</p>
       </div>
 
       <div class="ask-box">
         <div>
           <h3>提問前小提醒</h3>
           <p style="font-size:0.93rem; color:var(--muted); margin-top:6px;">
-            直接在右側填寫並送出即可，資料會私密傳送到表單後台，不會公開顯示在網頁上。
+            右側表單填寫送出後，資料會直接傳送至管理者私密後台，不會公開顯示在網頁上。若想收到個別回覆，記得在表單中留下學校信箱或約定暱稱。
           </p>
           <div class="privacy-note">
             <strong>隱私保護：</strong>請勿填寫身分證字號或上傳含姓名條碼的完整病歷照片。本網站提供衛教資訊與就醫方向參考，無法取代醫師診斷。
@@ -456,10 +474,8 @@
         </div>
 
         <div class="form-embed">
-          <iframe src="https://docs.google.com/forms/d/e/1FAIpQLSfhCvb4vP88kijb_1qFNSZLsN5yFTp_qzCoxjGNNemfE6Vl_A/viewform?embedded=true" width="640" height="620" frameborder="0" marginheight="0" marginwidth="0">載入中…</iframe>
-          <p class="form-fallback">
-            如果表單沒有顯示，也可以<a href="https://docs.google.com/forms/d/e/1FAIpQLSfhCvb4vP88kijb_1qFNSZLsN5yFTp_qzCoxjGNNemfE6Vl_A/viewform" target="_blank" rel="noopener">點這裡另開新視窗填寫</a>。
-          </p>
+          <iframe src="https://docs.google.com/forms/d/e/1FAIpQLSfhCvb4vP88kijb_1qFNSZLsN5yFTp_qzCoxjGNNemfE6Vl_A/viewform?embedded=true" title="士商99號出口私密提問表單" loading="lazy">載入中…</iframe>
+          <a class="fallback-link" href="https://docs.google.com/forms/d/e/1FAIpQLSfhCvb4vP88kijb_1qFNSZLsN5yFTp_qzCoxjGNNemfE6Vl_A/viewform" target="_blank" rel="noopener noreferrer">若表單無法正常顯示，點這裡另開新視窗填寫</a>
         </div>
       </div>
     </section>
@@ -473,13 +489,7 @@
         <div class="card">
           <span class="card-label">校內窗口</span>
           <h3>士林高商健康中心（進修部）</h3>
-          <ul>
-            <li><strong>位置：</strong>行政大樓 4 樓</li>
-            <li><strong>開放時間：</strong>14:00–22:00</li>
-            <li><strong>總機：</strong>(02) 2831-3114</li>
-            <li><strong>進修部護理師：</strong>分機 815</li>
-            <li><strong>進修部學生事務組：</strong>分機 805</li>
-          </ul>
+          <p>位置：行政大樓 4 樓<br>開放時間：14:00–22:00<br>總機：(02) 2831-3114（進修部護理師分機 815、學生事務組分機 805）</p>
         </div>
         <div class="card">
           <span class="card-label">24 小時免費專線</span>
@@ -496,8 +506,7 @@
   </main>
 
   <footer>
-    士商99號出口｜進修部學生衛教整理平台・內容僅供健康教育參考，不取代醫療診斷<br />
-    This is for informational purposes only. For medical advice or diagnosis, consult a professional. AI responses may include mistakes.
+    士商99號出口｜進修部學生衛教整理平台・內容僅供健康教育參考，不取代醫療診斷
   </footer>
 
   <script>
