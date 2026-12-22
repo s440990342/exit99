@@ -697,10 +697,10 @@
         <!-- 右側：各班簽到亮燈牆 -->
         <div class="panel-box">
           <div class="checkin-header">
-            <h2>各班公告簽到亮燈牆</h2>
+            <h2 id="checkinTitle">各班公告簽到亮燈牆</h2>
             <span class="checkin-count" id="checkinCount">已完成 0 / 9 班</span>
           </div>
-          <p style="font-size:0.88rem; color:var(--muted); margin-bottom:12px;">
+          <p id="checkinDesc" style="font-size:0.88rem; color:var(--muted); margin-bottom:12px;">
             請各班幹部確認公告後，輸入老師公布的隨機驗證碼完成亮燈簽到。
           </p>
           <div class="class-grid" id="classGrid">
@@ -734,24 +734,15 @@
         <button type="button" class="chip">尿液檢查異常</button>
       </div>
       <div class="grid" id="guideGrid">
-        <article class="card guide-card" onclick="openDetailModal('健檢123', '健檢123', '1. 拿到健檢報告發現紅字先別緊張，可至行政大樓 4 樓健康中心進行一對一諮詢。
-2. 依醫師建議於 3 至 6 個月內前往醫療院所追蹤複檢，就診時請攜帶學校健檢報告供醫師比對。
-3. 調整作息、均衡飲食與規律運動，並把複檢回條交回健康中心登錄。')">
+        <article class="card guide-card" onclick="openDetailModal('健檢123', '健檢123', '1. 拿到健檢報告發現紅字先別緊張，可至行政大樓 4 樓健康中心進行一對一諮詢。\n2. 依醫師建議於 3 至 6 個月內前往醫療院所追蹤複檢，就診時請攜帶學校健檢報告供醫師比對。\n3. 調整作息、均衡飲食與規律運動，並把複檢回條交回健康中心登錄。')">
           <div><span class="card-label">健檢123</span><h3>健檢123</h3></div>
           <div class="card-readmore">點擊閱讀完整內容 ›</div>
         </article>
-        <article class="card guide-card" onclick="openDetailModal('膽固醇保健', '膽固醇過高怎麼辦？', '1. 常見原因：除了家族遺傳體質外，常吃油炸物、肥肉、動物內臟、精緻甜點與含糖手搖飲都容易讓低密度膽固醇偏高。
-2. 飲食調整：
-(1) 烹調多選清蒸、水煮、滷或烤，減少油炸與勾芡。
-(2) 每天攝取足夠蔬菜與全穀雜糧，用無糖豆漿、魚肉、雞胸肉取代加工肉品。
-3. 運動習慣：每週累積至少 150 分鐘快走、慢跑或騎腳踏車等有氧運動。')">
+        <article class="card guide-card" onclick="openDetailModal('膽固醇保健', '膽固醇過高怎麼辦？', '1. 常見原因：除了家族遺傳體質外，常吃油炸物、肥肉、動物內臟、精緻甜點與含糖手搖飲都容易讓低密度膽固醇偏高。\n2. 飲食調整：\n(1) 烹調多選清蒸、水煮、滷或烤，減少油炸與勾芡。\n(2) 每天攝取足夠蔬菜與全穀雜糧，用無糖豆漿、魚肉、雞胸肉取代加工肉品。\n3. 運動習慣：每週累積至少 150 分鐘快走、慢跑或騎腳踏車等有氧運動。')">
           <div><span class="card-label">膽固醇保健</span><h3>膽固醇過高怎麼辦？</h3></div>
           <div class="card-readmore">點擊閱讀完整內容 ›</div>
         </article>
-        <article class="card guide-card" onclick="openDetailModal('尿液檢查異常', '尿液檢查有尿蛋白，是怎麼回事呢？', '1. 姿勢性（直立性）蛋白尿：青少年常見現象，白天站立活動時出現微量尿蛋白，平躺休息後即消失，多屬良性但仍建議依醫囑追蹤。
-2. 暫時性／功能性蛋白尿：發燒、劇烈運動、情緒緊張或水分攝取不足時，可能讓單次尿蛋白呈陽性。
-3. 飲食與生活型態：長期高鹽重口味、熬夜或過度疲勞也會增加腎臟負擔。
-4. 腎臟相關疾病：若複檢仍持續出現尿蛋白，需由腎臟科醫師進一步抽血與驗尿評估。')">
+        <article class="card guide-card" onclick="openDetailModal('尿液檢查異常', '尿液檢查有尿蛋白，是怎麼回事呢？', '1. 姿勢性（直立性）蛋白尿：青少年常見現象，白天站立活動時出現微量尿蛋白，平躺休息後即消失，多屬良性但仍建議依醫囑追蹤。\n2. 暫時性／功能性蛋白尿：發燒、劇烈運動、情緒緊張或水分攝取不足時，可能讓單次尿蛋白呈陽性。\n3. 飲食與生活型態：長期高鹽重口味、熬夜或過度疲勞也會增加腎臟負擔。\n4. 腎臟相關疾病：若複檢仍持續出現尿蛋白，需由腎臟科醫師進一步抽血與驗尿評估。')">
           <div><span class="card-label">尿液檢查異常</span><h3>尿液檢查有尿蛋白，是怎麼回事呢？</h3></div>
           <div class="card-readmore">點擊閱讀完整內容 ›</div>
         </article>
@@ -854,8 +845,8 @@
     <div class="modal-box" style="max-width:460px;">
       <div class="modal-top">
         <div>
-          <span class="card-label" style="margin-bottom:6px;">班級確認簽到</span>
-          <h3 style="font-size:1.18rem;">輸入驗證碼點亮班級綠燈</h3>
+          <span class="card-label" id="checkinModalBadge" style="margin-bottom:6px;">班級確認簽到</span>
+          <h3 id="checkinModalTitle" style="font-size:1.18rem;">輸入驗證碼點亮班級綠燈</h3>
         </div>
         <button type="button" class="modal-close" id="closeCheckinModal" aria-label="關閉">✕</button>
       </div>
@@ -866,9 +857,9 @@
         </div>
         <div class="field">
           <label for="checkinCode">輸入老師公布的驗證碼</label>
-          <input id="checkinCode" type="text" placeholder="請輸入隨機驗證碼（預設測試碼：9901）" required />
+          <input id="checkinCode" type="text" placeholder="請輸入隨機驗證碼" required />
         </div>
-        <button type="submit" class="btn btn-primary" style="width:100%;">驗證並亮燈簽到</button>
+        <button type="submit" class="btn btn-primary" id="checkinSubmitBtn" style="width:100%;">驗證並亮燈簽到</button>
         <p class="checkin-msg" id="checkinMsg"></p>
       </form>
     </div>
@@ -1197,14 +1188,12 @@
           .filter(function(r) { return r[0] !== "類型" && r[2] !== "公告內容"; })
           .map(function(r) {
             const rawTitle = r[2] || "";
-            const lines = rawTitle.split(/?
-/);
+            const lines = rawTitle.split(/\r?\n/);
             return {
               type: r[0] || "最新消息",
               date: r[1] || "",
               title: lines[0],
-              detail: r[3] || (lines.length > 1 ? lines.slice(1).join("
-") : rawTitle)
+              detail: r[3] || (lines.length > 1 ? lines.slice(1).join("\n") : rawTitle)
             };
           });
         if (parsedNotices.length) {
@@ -1253,6 +1242,10 @@
         if (map["隱私提醒"]) document.getElementById("privacyNote").textContent = map["隱私提醒"];
         if (map["頁尾文字"]) document.getElementById("footerText").textContent = map["頁尾文字"];
         if (map["簽到驗證碼"]) activeVerifyCode = map["簽到驗證碼"];
+        if (map["簽到標題"]) document.getElementById("checkinTitle").textContent = map["簽到標題"];
+        if (map["簽到說明"]) document.getElementById("checkinDesc").textContent = map["簽到說明"];
+        if (map["簽到按鈕文字"]) document.getElementById("openCheckinBtn").textContent = map["簽到按鈕文字"];
+        if (map["簽到彈窗標題"]) document.getElementById("checkinModalTitle").textContent = map["簽到彈窗標題"];
       } catch (err) {}
 
       try {
