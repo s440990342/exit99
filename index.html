@@ -673,8 +673,25 @@
             <button class="chip" data-type="最新消息">最新消息</button>
             <button class="chip" data-type="各班公告">各班公告</button>
           </div>
-          <div class="notice-list" id="noticeList"></div>
-          <p class="sync-note" id="noticeSyncNote">正在同步公告資料...</p>
+          <div class="notice-list" id="noticeList">
+            <button type="button" class="notice-item" onclick="openDetailModal('最新消息・12/22', '士商99號出口健康諮詢站正式啟用', '歡迎進修部高一至高三同學多加利用！有健檢紅字疑問或作息保健問題，可透過下方一對一私密提問箱留言。')">
+              <div class="notice-left">
+                <span class="notice-tag">最新消息</span>
+                <span class="notice-date">12/22</span>
+                <span class="notice-title">士商99號出口健康諮詢站正式啟用</span>
+              </div>
+              <span class="notice-arrow">查看內容 ›</span>
+            </button>
+            <button type="button" class="notice-item" onclick="openDetailModal('各班公告・12/22', '【101–303班】健檢複檢通知單繳交提醒', '請收到健檢複檢通知的同學，依建議科別完成複檢後，於放學前（14:00–22:00）將回條交回行政大樓 4 樓健康中心。')">
+              <div class="notice-left">
+                <span class="notice-tag class-tag">各班公告</span>
+                <span class="notice-date">12/22</span>
+                <span class="notice-title">【101–303班】健檢複檢通知單繳交提醒</span>
+              </div>
+              <span class="notice-arrow">查看內容 ›</span>
+            </button>
+          </div>
+          <p class="sync-note" id="noticeSyncNote">已載入預設公告（同步中...）</p>
         </div>
 
         <!-- 右側：各班簽到亮燈牆 -->
@@ -686,7 +703,17 @@
           <p style="font-size:0.88rem; color:var(--muted); margin-bottom:12px;">
             請各班幹部確認公告後，輸入老師公布的隨機驗證碼完成亮燈簽到。
           </p>
-          <div class="class-grid" id="classGrid"></div>
+          <div class="class-grid" id="classGrid">
+            <div class="class-lamp"><div class="lamp-top"><span class="lamp-dot"></span><span>101 班</span></div><div class="lamp-status">尚未簽到</div></div>
+            <div class="class-lamp"><div class="lamp-top"><span class="lamp-dot"></span><span>102 班</span></div><div class="lamp-status">尚未簽到</div></div>
+            <div class="class-lamp"><div class="lamp-top"><span class="lamp-dot"></span><span>103 班</span></div><div class="lamp-status">尚未簽到</div></div>
+            <div class="class-lamp"><div class="lamp-top"><span class="lamp-dot"></span><span>201 班</span></div><div class="lamp-status">尚未簽到</div></div>
+            <div class="class-lamp"><div class="lamp-top"><span class="lamp-dot"></span><span>202 班</span></div><div class="lamp-status">尚未簽到</div></div>
+            <div class="class-lamp"><div class="lamp-top"><span class="lamp-dot"></span><span>203 班</span></div><div class="lamp-status">尚未簽到</div></div>
+            <div class="class-lamp"><div class="lamp-top"><span class="lamp-dot"></span><span>301 班</span></div><div class="lamp-status">尚未簽到</div></div>
+            <div class="class-lamp"><div class="lamp-top"><span class="lamp-dot"></span><span>302 班</span></div><div class="lamp-status">尚未簽到</div></div>
+            <div class="class-lamp"><div class="lamp-top"><span class="lamp-dot"></span><span>303 班</span></div><div class="lamp-status">尚未簽到</div></div>
+          </div>
           <div class="checkin-actions">
             <button type="button" class="btn btn-primary" id="openCheckinBtn">輸入驗證碼簽到</button>
             <button type="button" class="btn btn-secondary" id="resetLocalCheckinBtn" style="padding:8px 14px; font-size:0.82rem;">清除本機測試燈號</button>
@@ -700,9 +727,36 @@
       <div class="section-head">
         <h2>健康新知與衛教資料</h2>
       </div>
-      <div class="filter-bar" id="guideFilterBar"></div>
-      <div class="grid" id="guideGrid"></div>
-      <p class="sync-note" id="guideSyncNote">正在同步衛教資料...</p>
+      <div class="filter-bar" id="guideFilterBar">
+        <button type="button" class="chip active">全部</button>
+        <button type="button" class="chip">健檢123</button>
+        <button type="button" class="chip">膽固醇保健</button>
+        <button type="button" class="chip">尿液檢查異常</button>
+      </div>
+      <div class="grid" id="guideGrid">
+        <article class="card guide-card" onclick="openDetailModal('健檢123', '健檢123', '1. 拿到健檢報告發現紅字先別緊張，可至行政大樓 4 樓健康中心進行一對一諮詢。
+2. 依醫師建議於 3 至 6 個月內前往醫療院所追蹤複檢，就診時請攜帶學校健檢報告供醫師比對。
+3. 調整作息、均衡飲食與規律運動，並把複檢回條交回健康中心登錄。')">
+          <div><span class="card-label">健檢123</span><h3>健檢123</h3></div>
+          <div class="card-readmore">點擊閱讀完整內容 ›</div>
+        </article>
+        <article class="card guide-card" onclick="openDetailModal('膽固醇保健', '膽固醇過高怎麼辦？', '1. 常見原因：除了家族遺傳體質外，常吃油炸物、肥肉、動物內臟、精緻甜點與含糖手搖飲都容易讓低密度膽固醇偏高。
+2. 飲食調整：
+(1) 烹調多選清蒸、水煮、滷或烤，減少油炸與勾芡。
+(2) 每天攝取足夠蔬菜與全穀雜糧，用無糖豆漿、魚肉、雞胸肉取代加工肉品。
+3. 運動習慣：每週累積至少 150 分鐘快走、慢跑或騎腳踏車等有氧運動。')">
+          <div><span class="card-label">膽固醇保健</span><h3>膽固醇過高怎麼辦？</h3></div>
+          <div class="card-readmore">點擊閱讀完整內容 ›</div>
+        </article>
+        <article class="card guide-card" onclick="openDetailModal('尿液檢查異常', '尿液檢查有尿蛋白，是怎麼回事呢？', '1. 姿勢性（直立性）蛋白尿：青少年常見現象，白天站立活動時出現微量尿蛋白，平躺休息後即消失，多屬良性但仍建議依醫囑追蹤。
+2. 暫時性／功能性蛋白尿：發燒、劇烈運動、情緒緊張或水分攝取不足時，可能讓單次尿蛋白呈陽性。
+3. 飲食與生活型態：長期高鹽重口味、熬夜或過度疲勞也會增加腎臟負擔。
+4. 腎臟相關疾病：若複檢仍持續出現尿蛋白，需由腎臟科醫師進一步抽血與驗尿評估。')">
+          <div><span class="card-label">尿液檢查異常</span><h3>尿液檢查有尿蛋白，是怎麼回事呢？</h3></div>
+          <div class="card-readmore">點擊閱讀完整內容 ›</div>
+        </article>
+      </div>
+      <p class="sync-note" id="guideSyncNote">已載入預設衛教資料（同步中...）</p>
     </section>
 
     <section id="faq">
@@ -710,7 +764,11 @@
         <h2>匿名常見問答（去識別化精選）</h2>
         <p>同學問過的共通問題會拿掉姓名、班級與精確數值後整理在這裡，方便大家查詢。</p>
       </div>
-      <div class="faq-list" id="faqList"></div>
+      <div class="faq-list" id="faqList">
+        <details><summary>Q：尿液檢查出現異常記號，一定要馬上去大醫院嗎？</summary><p>不一定。水分攝取較少、劇烈運動或生理期前後都可能影響結果。建議先依健康中心發放的複檢通知說明安排診所或醫院複查，由醫師確認是否需要進一步檢查。</p></details>
+        <details><summary>Q：裸視視力退步很多，但平常戴眼鏡還算清楚，需要重配嗎？</summary><p>如果晚上看黑板開始吃力、常瞇眼或眉心痠痛，建議找眼科醫師檢查度數與眼睛疲勞狀況，再決定是否調整鏡片度數。</p></details>
+        <details><summary>Q：提問箱的問題會被公開貼出來嗎？</summary><p>不會直接公開。個人健檢數值與聯絡方式只供管理者一對一回覆；若問題對其他同學也有幫助，會改寫成不含任何個人資訊的一般問答才放上這一區。</p></details>
+      </div>
     </section>
 
     <section id="ask">
@@ -747,7 +805,26 @@
         <h2>校內外求助與諮詢資源</h2>
         <p>遇到急迫不適或情緒低落時，請直接聯繫專業人員。</p>
       </div>
-      <div class="grid" id="resourceGrid"></div>
+      <div class="grid" id="resourceGrid">
+        <div class="card">
+          <span class="card-label">校內窗口</span>
+          <h3>士林高商健康中心（進修部）</h3>
+          <p style="white-space:pre-line;">位置：行政大樓 4 樓
+開放時間：14:00–22:00
+總機：(02) 2831-3114
+進修部護理師分機：815｜進修部學生事務組分機：805</p>
+        </div>
+        <div class="card">
+          <span class="card-label">24 小時免費專線</span>
+          <h3>衛生福利部 1925 安心專線</h3>
+          <p>壓力大、睡不好或情緒卡住時，隨時可撥打 1925（依舊愛我）尋求免費心理支持。</p>
+        </div>
+        <div class="card">
+          <span class="card-label">緊急狀況</span>
+          <h3>立即就醫提醒</h3>
+          <p>若出現胸悶胸痛、呼吸困難、高燒不退或意識模糊等狀況，請立即撥打 119 或請家人師長陪同就醫。</p>
+        </div>
+      </div>
     </section>
   </main>
 
@@ -804,7 +881,10 @@
 
     let activeVerifyCode = "9901";
     let sheetDoneClasses = new Set();
-    let localDoneClasses = new Set(JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]"));
+    let localDoneClasses = new Set();
+    try {
+      localDoneClasses = new Set(JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]"));
+    } catch (e) {}
 
     const FALLBACK_NOTICES = [
       {
@@ -890,7 +970,7 @@
     let currentGuideCat = "all";
 
     function gvizUrl(sheetName) {
-      return `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:json&headers=1&sheet=${encodeURIComponent(sheetName)}`;
+      return "https://docs.google.com/spreadsheets/d/" + SHEET_ID + "/gviz/tq?tqx=out:json&headers=1&sheet=" + encodeURIComponent(sheetName);
     }
 
     async function fetchSheetRows(sheetName) {
@@ -899,7 +979,11 @@
       const jsonStr = text.substring(text.indexOf("{"), text.lastIndexOf("}") + 1);
       const data = JSON.parse(jsonStr);
       const rows = (data.table && data.table.rows) || [];
-      return rows.map((r) => (r.c || []).map((cell) => (cell && cell.v !== null && cell.v !== undefined ? String(cell.v).trim() : "")));
+      return rows.map(function(r) {
+        return (r.c || []).map(function(cell) {
+          return (cell && cell.v !== null && cell.v !== undefined) ? String(cell.v).trim() : "";
+        });
+      });
     }
 
     function openDetailModal(badge, title, body) {
@@ -915,7 +999,7 @@
 
     document.getElementById("closeDetailModal").addEventListener("click", closeDetailModal);
     document.getElementById("backDetailModal").addEventListener("click", closeDetailModal);
-    document.getElementById("detailModal").addEventListener("click", (e) => {
+    document.getElementById("detailModal").addEventListener("click", function(e) {
       if (e.target.id === "detailModal") closeDetailModal();
     });
 
@@ -923,37 +1007,36 @@
       const list = document.getElementById("noticeList");
       const filtered = currentNoticeType === "all"
         ? currentNotices
-        : currentNotices.filter((n) => n.type === currentNoticeType);
+        : currentNotices.filter(function(n) { return n.type === currentNoticeType; });
 
       if (!filtered.length) {
-        list.innerHTML = `<p style="font-size:0.9rem; color:var(--muted);">目前此分類尚無公告。</p>`;
+        list.innerHTML = '<p style="font-size:0.9rem; color:var(--muted);">目前此分類尚無公告。</p>';
         return;
       }
 
       list.innerHTML = "";
-      filtered.forEach((item) => {
+      filtered.forEach(function(item) {
         const btn = document.createElement("button");
         btn.type = "button";
         btn.className = "notice-item";
         const isClass = item.type === "各班公告";
-        btn.innerHTML = `
-          <div class="notice-left">
-            <span class="notice-tag ${isClass ? "class-tag" : ""}">${item.type || "最新消息"}</span>
-            ${item.date ? `<span class="notice-date">${item.date}</span>` : ""}
-            <span class="notice-title">${item.title}</span>
-          </div>
-          <span class="notice-arrow">查看內容 ›</span>
-        `;
-        btn.addEventListener("click", () => {
-          openDetailModal(`${item.type || "公告"}${item.date ? "・" + item.date : ""}`, item.title, item.detail || item.title);
+        btn.innerHTML =
+          '<div class="notice-left">' +
+            '<span class="notice-tag ' + (isClass ? "class-tag" : "") + '">' + (item.type || "最新消息") + '</span>' +
+            (item.date ? '<span class="notice-date">' + item.date + '</span>' : '') +
+            '<span class="notice-title">' + item.title + '</span>' +
+          '</div>' +
+          '<span class="notice-arrow">查看內容 ›</span>';
+        btn.addEventListener("click", function() {
+          openDetailModal((item.type || "公告") + (item.date ? "・" + item.date : ""), item.title, item.detail || item.title);
         });
         list.appendChild(btn);
       });
     }
 
-    document.getElementById("noticeFilterBar").addEventListener("click", (e) => {
+    document.getElementById("noticeFilterBar").addEventListener("click", function(e) {
       if (!e.target.classList.contains("chip")) return;
-      document.querySelectorAll("#noticeFilterBar .chip").forEach((c) => c.classList.remove("active"));
+      document.querySelectorAll("#noticeFilterBar .chip").forEach(function(c) { c.classList.remove("active"); });
       e.target.classList.add("active");
       currentNoticeType = e.target.dataset.type;
       renderNotices();
@@ -964,44 +1047,43 @@
       grid.innerHTML = "";
       let doneCount = 0;
 
-      CLASSES.forEach((cls) => {
+      CLASSES.forEach(function(cls) {
         const isDone = sheetDoneClasses.has(cls) || localDoneClasses.has(cls);
         if (isDone) doneCount++;
         const div = document.createElement("div");
-        div.className = `class-lamp ${isDone ? "done" : ""}`;
-        div.innerHTML = `
-          <div class="lamp-top">
-            <span class="lamp-dot"></span>
-            <span>${cls} 班</span>
-          </div>
-          <div class="lamp-status">${isDone ? "已亮燈完成" : "尚未簽到"}</div>
-        `;
+        div.className = "class-lamp " + (isDone ? "done" : "");
+        div.innerHTML =
+          '<div class="lamp-top">' +
+            '<span class="lamp-dot"></span>' +
+            '<span>' + cls + ' 班</span>' +
+          '</div>' +
+          '<div class="lamp-status">' + (isDone ? "已亮燈完成" : "尚未簽到") + '</div>';
         grid.appendChild(div);
       });
 
-      document.getElementById("checkinCount").textContent = `已完成 ${doneCount} / ${CLASSES.length} 班`;
+      document.getElementById("checkinCount").textContent = "已完成 " + doneCount + " / " + CLASSES.length + " 班";
     }
 
     const checkinSelect = document.getElementById("checkinClass");
-    CLASSES.forEach((cls) => {
+    CLASSES.forEach(function(cls) {
       const opt = document.createElement("option");
       opt.value = cls;
-      opt.textContent = `${cls} 班`;
+      opt.textContent = cls + " 班";
       checkinSelect.appendChild(opt);
     });
 
     const checkinModal = document.getElementById("checkinModal");
-    document.getElementById("openCheckinBtn").addEventListener("click", () => {
+    document.getElementById("openCheckinBtn").addEventListener("click", function() {
       document.getElementById("checkinMsg").textContent = "";
       document.getElementById("checkinCode").value = "";
       checkinModal.classList.add("open");
     });
-    document.getElementById("closeCheckinModal").addEventListener("click", () => checkinModal.classList.remove("open"));
-    checkinModal.addEventListener("click", (e) => {
+    document.getElementById("closeCheckinModal").addEventListener("click", function() { checkinModal.classList.remove("open"); });
+    checkinModal.addEventListener("click", function(e) {
       if (e.target.id === "checkinModal") checkinModal.classList.remove("open");
     });
 
-    document.getElementById("checkinForm").addEventListener("submit", (e) => {
+    document.getElementById("checkinForm").addEventListener("submit", function(e) {
       e.preventDefault();
       const cls = checkinSelect.value;
       const code = document.getElementById("checkinCode").value.trim();
@@ -1014,31 +1096,35 @@
       }
 
       localDoneClasses.add(cls);
-      localStorage.setItem(STORAGE_KEY, JSON.stringify([...localDoneClasses]));
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(Array.from(localDoneClasses)));
+      } catch (err) {}
       renderClassLamps();
       msg.style.color = "#356854";
-      msg.textContent = `驗證成功！${cls} 班已點亮綠燈。`;
-      setTimeout(() => checkinModal.classList.remove("open"), 900);
+      msg.textContent = "驗證成功！" + cls + " 班已點亮綠燈。";
+      setTimeout(function() { checkinModal.classList.remove("open"); }, 900);
     });
 
-    document.getElementById("resetLocalCheckinBtn").addEventListener("click", () => {
+    document.getElementById("resetLocalCheckinBtn").addEventListener("click", function() {
       localDoneClasses.clear();
-      localStorage.removeItem(STORAGE_KEY);
+      try {
+        localStorage.removeItem(STORAGE_KEY);
+      } catch (err) {}
       renderClassLamps();
     });
 
     function renderGuides() {
       const bar = document.getElementById("guideFilterBar");
       const grid = document.getElementById("guideGrid");
-      const cats = ["all", ...new Set(currentGuides.map((g) => g.category).filter(Boolean))];
+      const cats = ["all"].concat(Array.from(new Set(currentGuides.map(function(g) { return g.category; }).filter(Boolean))));
 
       bar.innerHTML = "";
-      cats.forEach((cat) => {
+      cats.forEach(function(cat) {
         const btn = document.createElement("button");
         btn.type = "button";
-        btn.className = `chip ${currentGuideCat === cat ? "active" : ""}`;
+        btn.className = "chip " + (currentGuideCat === cat ? "active" : "");
         btn.textContent = cat === "all" ? "全部" : cat;
-        btn.addEventListener("click", () => {
+        btn.addEventListener("click", function() {
           currentGuideCat = cat;
           renderGuides();
         });
@@ -1047,20 +1133,19 @@
 
       const list = currentGuideCat === "all"
         ? currentGuides
-        : currentGuides.filter((g) => g.category === currentGuideCat);
+        : currentGuides.filter(function(g) { return g.category === currentGuideCat; });
 
       grid.innerHTML = "";
-      list.forEach((item) => {
+      list.forEach(function(item) {
         const card = document.createElement("article");
         card.className = "card guide-card";
-        card.innerHTML = `
-          <div>
-            <span class="card-label">${item.category || "衛教新知"}</span>
-            <h3>${item.title}</h3>
-          </div>
-          <div class="card-readmore">點擊閱讀完整內容 ›</div>
-        `;
-        card.addEventListener("click", () => {
+        card.innerHTML =
+          '<div>' +
+            '<span class="card-label">' + (item.category || "衛教新知") + '</span>' +
+            '<h3>' + item.title + '</h3>' +
+          '</div>' +
+          '<div class="card-readmore">點擊閱讀完整內容 ›</div>';
+        card.addEventListener("click", function() {
           openDetailModal(item.category || "衛教新知", item.title, item.content);
         });
         grid.appendChild(card);
@@ -1070,9 +1155,9 @@
     function renderFaqs(faqs) {
       const list = document.getElementById("faqList");
       list.innerHTML = "";
-      faqs.forEach((item) => {
+      faqs.forEach(function(item) {
         const d = document.createElement("details");
-        d.innerHTML = `<summary>${item.q}</summary><p>${item.a}</p>`;
+        d.innerHTML = "<summary>" + item.q + "</summary><p>" + item.a + "</p>";
         list.appendChild(d);
       });
     }
@@ -1080,19 +1165,18 @@
     function renderResources(resources) {
       const grid = document.getElementById("resourceGrid");
       grid.innerHTML = "";
-      resources.forEach((item) => {
+      resources.forEach(function(item) {
         const div = document.createElement("div");
         div.className = "card";
-        div.innerHTML = `
-          <span class="card-label">${item.tag}</span>
-          <h3>${item.title}</h3>
-          <p style="white-space:pre-line;">${item.content}</p>
-        `;
+        div.innerHTML =
+          '<span class="card-label">' + item.tag + '</span>' +
+          '<h3>' + item.title + '</h3>' +
+          '<p style="white-space:pre-line;">' + item.content + '</p>';
         grid.appendChild(div);
       });
     }
 
-    document.addEventListener("keydown", (e) => {
+    document.addEventListener("keydown", function(e) {
       if (e.key === "Escape") {
         closeDetailModal();
         checkinModal.classList.remove("open");
@@ -1109,9 +1193,9 @@
       try {
         const noticeRows = await fetchSheetRows("即時布告欄");
         const parsedNotices = noticeRows
-          .filter((r) => r[2] || r[0])
-          .filter((r) => r[0] !== "類型" && r[2] !== "公告內容")
-          .map((r) => {
+          .filter(function(r) { return r[2] || r[0]; })
+          .filter(function(r) { return r[0] !== "類型" && r[2] !== "公告內容"; })
+          .map(function(r) {
             const rawTitle = r[2] || "";
             const lines = rawTitle.split(/?
 /);
@@ -1126,7 +1210,7 @@
         if (parsedNotices.length) {
           currentNotices = parsedNotices;
           renderNotices();
-          document.getElementById("noticeSyncNote").textContent = `已與 Google 試算表即時同步（共 ${parsedNotices.length} 則公告）`;
+          document.getElementById("noticeSyncNote").textContent = "已與 Google 試算表即時同步（共 " + parsedNotices.length + " 則公告）";
         } else {
           document.getElementById("noticeSyncNote").textContent = "目前顯示內建公告";
         }
@@ -1137,16 +1221,18 @@
       try {
         const guideRows = await fetchSheetRows("衛教資料");
         const parsedGuides = guideRows
-          .filter((r) => r[1] && r[1] !== "標題")
-          .map((r) => ({
-            category: r[0] || "衛教新知",
-            title: r[1],
-            content: r[2] || ""
-          }));
+          .filter(function(r) { return r[1] && r[1] !== "標題"; })
+          .map(function(r) {
+            return {
+              category: r[0] || "衛教新知",
+              title: r[1],
+              content: r[2] || ""
+            };
+          });
         if (parsedGuides.length) {
           currentGuides = parsedGuides;
           renderGuides();
-          document.getElementById("guideSyncNote").textContent = `已與 Google 試算表即時同步（共 ${parsedGuides.length} 筆衛教資料）`;
+          document.getElementById("guideSyncNote").textContent = "已與 Google 試算表即時同步（共 " + parsedGuides.length + " 筆衛教資料）";
         } else {
           document.getElementById("guideSyncNote").textContent = "目前顯示內建衛教資料";
         }
@@ -1157,7 +1243,7 @@
       try {
         const settingRows = await fetchSheetRows("網站設定");
         const map = {};
-        settingRows.forEach((r) => { if (r[0]) map[r[0]] = r[1] || ""; });
+        settingRows.forEach(function(r) { if (r[0]) map[r[0]] = r[1] || ""; });
         if (map["小標籤"]) document.getElementById("heroTag").textContent = map["小標籤"];
         if (map["主標題"]) document.getElementById("heroTitle").textContent = map["主標題"];
         if (map["副標說明"]) document.getElementById("heroDesc").textContent = map["副標說明"];
@@ -1171,7 +1257,7 @@
 
       try {
         const checkinRows = await fetchSheetRows("班級簽到");
-        checkinRows.forEach((r) => {
+        checkinRows.forEach(function(r) {
           const cls = (r[0] || "").replace("班", "").trim();
           const code = (r[1] || "").trim();
           if (CLASSES.includes(cls) && (!activeVerifyCode || code === activeVerifyCode)) {
@@ -1186,13 +1272,13 @@
 
       try {
         const faqRows = await fetchSheetRows("常見問答");
-        const parsedFaqs = faqRows.filter((r) => r[0] && r[0] !== "問題").map((r) => ({ q: r[0], a: r[1] || "" }));
+        const parsedFaqs = faqRows.filter(function(r) { return r[0] && r[0] !== "問題"; }).map(function(r) { return { q: r[0], a: r[1] || "" }; });
         if (parsedFaqs.length) renderFaqs(parsedFaqs);
       } catch (err) {}
 
       try {
         const resRows = await fetchSheetRows("求助資源");
-        const parsedRes = resRows.filter((r) => r[1] && r[1] !== "標題").map((r) => ({ tag: r[0] || "資源", title: r[1], content: r[2] || "" }));
+        const parsedRes = resRows.filter(function(r) { return r[1] && r[1] !== "標題"; }).map(function(r) { return { tag: r[0] || "資源", title: r[1], content: r[2] || "" }; });
         if (parsedRes.length) renderResources(parsedRes);
       } catch (err) {}
     }
