@@ -424,7 +424,7 @@
 
     .form-wrap iframe {
       width: 100%;
-      height: 520px;
+      height: 540px;
       border: 0;
       border-radius: 10px;
       background: #fff;
@@ -460,9 +460,9 @@
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 20px;
-      max-width: 620px;
+      max-width: 640px;
       width: 100%;
-      max-height: 86vh;
+      max-height: 88vh;
       overflow-y: auto;
       padding: 24px 26px;
       box-shadow: 0 18px 40px rgba(0, 0, 0, 0.16);
@@ -502,45 +502,12 @@
       text-align: right;
     }
 
-    .field-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 12px;
-    }
-
-    .field {
-      margin-bottom: 12px;
-    }
-
-    .field label {
-      display: block;
-      font-size: 0.88rem;
-      font-weight: 600;
-      margin-bottom: 4px;
-    }
-
-    .field select,
-    .field input,
-    .field textarea {
+    .modal-iframe {
       width: 100%;
-      padding: 10px 12px;
-      border: 1px solid var(--border);
-      border-radius: 10px;
+      height: 520px;
+      border: 0;
+      border-radius: 12px;
       background: #fff;
-      font: inherit;
-      font-size: 0.95rem;
-      color: var(--ink);
-    }
-
-    .field textarea {
-      min-height: 96px;
-      resize: vertical;
-    }
-
-    .reg-msg {
-      margin-top: 10px;
-      font-size: 0.9rem;
-      font-weight: 600;
     }
 
     footer {
@@ -564,9 +531,6 @@
       }
       .hero {
         padding: 26px 20px;
-      }
-      .field-grid {
-        grid-template-columns: 1fr;
       }
     }
   </style>
@@ -682,9 +646,9 @@
 
       <div class="ask-box">
         <div>
-          <h3>提問前小提醒</h3>
+          <h3>填寫前小提醒</h3>
           <p id="askDesc" style="font-size:0.93rem; color:var(--muted); margin-top:6px;">
-            透過右側私密表單送出後，資料會直接進到健康中心管理者後台，不會公開顯示在網頁上。
+            透過右側表單送出後，資料會直接進到健康中心管理者試算表後台，不會公開顯示在網頁上。
           </p>
           <div class="privacy-note" id="privacyNote">
             <strong>隱私保護：</strong>請勿填寫身分證字號或上傳含姓名條碼的完整病歷照片。本網站提供衛教資訊與就醫方向參考，無法取代醫師診斷。
@@ -692,15 +656,15 @@
 
           <div class="reg-card">
             <h4>健康中心線上掛號（進修部）</h4>
-            <p>身體不適或外傷需要前往行政大樓 4 樓健康中心時，可先點下方按鈕填寫掛號單，資料僅傳送至護理師後台，不會公開顯示在網頁上。</p>
-            <button type="button" class="btn btn-primary" id="openRegCardBtn">填寫健康中心掛號單</button>
+            <p>身體不適或外傷需要前往行政大樓 4 樓健康中心時，可點下方按鈕開啟掛號表單（填寫日期、班級、座號、姓名、到達時間與傷病情況），資料僅送至護理師後台，不會公開顯示於網頁。</p>
+            <button type="button" class="btn btn-primary" id="openRegCardBtn">開啟健康中心掛號表單</button>
           </div>
         </div>
 
         <div class="form-wrap">
           <iframe
             src="https://docs.google.com/forms/d/e/1FAIpQLSfhCvb4vP88kijb_1qFNSZLsN5yFTp_qzCoxjGNNemfE6Vl_A/viewform?embedded=true"
-            title="士商99號出口一對一私密提問箱"
+            title="士商99號出口私密提問與線上掛號表單"
             loading="lazy">載入中…</iframe>
           <div class="form-fallback">
             手機若無法顯示框內表單，請<a href="https://docs.google.com/forms/d/e/1FAIpQLSfhCvb4vP88kijb_1qFNSZLsN5yFTp_qzCoxjGNNemfE6Vl_A/viewform" target="_blank" rel="noopener">點這裡另開新視窗填寫</a>
@@ -758,62 +722,27 @@
   </div>
 
   <div class="modal-backdrop" id="regModal" role="dialog" aria-modal="true">
-    <div class="modal-box" style="max-width:520px;">
+    <div class="modal-box" style="max-width:680px;">
       <div class="modal-top">
         <div>
           <span class="card-label" style="margin-bottom:6px;">不公開・僅傳送至健康中心後台</span>
-          <h3 style="font-size:1.18rem;">健康中心線上掛號單</h3>
+          <h3 style="font-size:1.18rem;">健康中心線上掛號／諮詢表單</h3>
         </div>
         <button type="button" class="modal-close" id="closeRegModal" aria-label="關閉">✕</button>
       </div>
-      <form id="regForm">
-        <div class="field-grid">
-          <div class="field">
-            <label for="regRocDate">日期（民國年月日）</label>
-            <input id="regRocDate" type="text" placeholder="例如：115/12/22" required />
-          </div>
-          <div class="field">
-            <label for="regArrivalTime">到達時間（14:00–22:00）</label>
-            <select id="regArrivalTime" required></select>
-          </div>
-        </div>
-        <div class="field-grid">
-          <div class="field">
-            <label for="regClass">班級</label>
-            <select id="regClass" required>
-              <option value="101">101 班</option>
-              <option value="102">102 班</option>
-              <option value="103">103 班</option>
-              <option value="201">201 班</option>
-              <option value="202">202 班</option>
-              <option value="203">203 班</option>
-              <option value="301">301 班</option>
-              <option value="302">302 班</option>
-              <option value="303">303 班</option>
-            </select>
-          </div>
-          <div class="field">
-            <label for="regSeat">座號</label>
-            <input id="regSeat" type="text" inputmode="numeric" placeholder="請輸入座號" required />
-          </div>
-        </div>
-        <div class="field">
-          <label for="regName">姓名</label>
-          <input id="regName" type="text" placeholder="請輸入真實姓名" required />
-        </div>
-        <div class="field">
-          <label for="regSymptom">傷病情況（請詳填不適症狀或受傷部位）</label>
-          <textarea id="regSymptom" placeholder="例如：下班騎車不慎擦傷右膝、頭痛發燒約兩小時..." required></textarea>
-        </div>
-        <button type="submit" class="btn btn-primary" id="regSubmitBtn" style="width:100%;">送出掛號資料</button>
-        <p class="reg-msg" id="regMsg"></p>
-      </form>
+      <iframe
+        class="modal-iframe"
+        src="https://docs.google.com/forms/d/e/1FAIpQLSfhCvb4vP88kijb_1qFNSZLsN5yFTp_qzCoxjGNNemfE6Vl_A/viewform?embedded=true"
+        title="健康中心線上掛號單"
+        loading="lazy">載入中…</iframe>
+      <div class="form-fallback" style="margin-top:10px;">
+        若畫面空白，請<a href="https://docs.google.com/forms/d/e/1FAIpQLSfhCvb4vP88kijb_1qFNSZLsN5yFTp_qzCoxjGNNemfE6Vl_A/viewform" target="_blank" rel="noopener">點這裡另開新視窗填寫</a>
+      </div>
     </div>
   </div>
 
   <script>
     const SHEET_ID = "1KyYemQ1GDQHIKiFIaSubxH-O4e28N_OUYtFz8mSsdfA";
-    let REG_SCRIPT_URL = "";
 
     const FALLBACK_NOTICES = [
       {
@@ -940,6 +869,26 @@
       if (e.target.id === "detailModal") closeDetailModal();
     });
 
+    const regModal = document.getElementById("regModal");
+    function openRegModal() {
+      regModal.classList.add("open");
+    }
+    document.getElementById("openRegHeroBtn").addEventListener("click", openRegModal);
+    document.getElementById("openRegCardBtn").addEventListener("click", openRegModal);
+    document.getElementById("closeRegModal").addEventListener("click", function() {
+      regModal.classList.remove("open");
+    });
+    regModal.addEventListener("click", function(e) {
+      if (e.target.id === "regModal") regModal.classList.remove("open");
+    });
+
+    document.addEventListener("keydown", function(e) {
+      if (e.key === "Escape") {
+        closeDetailModal();
+        regModal.classList.remove("open");
+      }
+    });
+
     function renderNotices() {
       const list = document.getElementById("noticeList");
       const filtered = currentNoticeType === "all"
@@ -1042,109 +991,6 @@
       });
     }
 
-    // 掛號彈窗初始化
-    const regModal = document.getElementById("regModal");
-    const regTimeSelect = document.getElementById("regArrivalTime");
-    for (let h = 14; h <= 22; h++) {
-      const mins = (h === 22) ? ["00"] : ["00", "15", "30", "45"];
-      mins.forEach(function(m) {
-        const val = (h < 10 ? "0" + h : "" + h) + ":" + m;
-        const opt = document.createElement("option");
-        opt.value = val;
-        opt.textContent = val;
-        regTimeSelect.appendChild(opt);
-      });
-    }
-
-    function fillDefaultRegValues() {
-      const now = new Date();
-      const rocYear = now.getFullYear() - 1911;
-      const mm = String(now.getMonth() + 1).padStart(2, "0");
-      const dd = String(now.getDate()).padStart(2, "0");
-      document.getElementById("regRocDate").value = rocYear + "/" + mm + "/" + dd;
-
-      const curH = now.getHours();
-      const curM = Math.floor(now.getMinutes() / 15) * 15;
-      if (curH >= 14 && curH <= 21) {
-        regTimeSelect.value = String(curH).padStart(2, "0") + ":" + String(curM).padStart(2, "0");
-      } else if (curH === 22) {
-        regTimeSelect.value = "22:00";
-      } else {
-        regTimeSelect.value = "18:00";
-      }
-    }
-
-    function openRegModal() {
-      document.getElementById("regMsg").textContent = "";
-      fillDefaultRegValues();
-      regModal.classList.add("open");
-    }
-
-    document.getElementById("openRegHeroBtn").addEventListener("click", openRegModal);
-    document.getElementById("openRegCardBtn").addEventListener("click", openRegModal);
-    document.getElementById("closeRegModal").addEventListener("click", function() {
-      regModal.classList.remove("open");
-    });
-    regModal.addEventListener("click", function(e) {
-      if (e.target.id === "regModal") regModal.classList.remove("open");
-    });
-
-    document.getElementById("regForm").addEventListener("submit", async function(e) {
-      e.preventDefault();
-      const msg = document.getElementById("regMsg");
-      const submitBtn = document.getElementById("regSubmitBtn");
-
-      if (!REG_SCRIPT_URL) {
-        msg.style.color = "#b25045";
-        msg.textContent = "尚未設定掛號接收網址，請先在試算表「網站設定」填入「掛號接收網址」。";
-        return;
-      }
-
-      const payload = {
-        rocDate: document.getElementById("regRocDate").value.trim(),
-        className: document.getElementById("regClass").value,
-        seatNo: document.getElementById("regSeat").value.trim(),
-        studentName: document.getElementById("regName").value.trim(),
-        arrivalTime: regTimeSelect.value,
-        symptom: document.getElementById("regSymptom").value.trim()
-      };
-
-      submitBtn.disabled = true;
-      submitBtn.textContent = "傳送中...";
-      msg.style.color = "var(--muted)";
-      msg.textContent = "正在將掛號資料傳送至健康中心後台...";
-
-      try {
-        await fetch(REG_SCRIPT_URL, {
-          method: "POST",
-          mode: "no-cors",
-          headers: { "Content-Type": "text/plain;charset=utf-8" },
-          body: JSON.stringify(payload)
-        });
-        msg.style.color = "#356854";
-        msg.textContent = "掛號資料已成功送出！請前往行政大樓 4 樓健康中心。";
-        document.getElementById("regSeat").value = "";
-        document.getElementById("regName").value = "";
-        document.getElementById("regSymptom").value = "";
-        setTimeout(function() {
-          regModal.classList.remove("open");
-        }, 1400);
-      } catch (err) {
-        msg.style.color = "#b25045";
-        msg.textContent = "傳送失敗，請檢查網路連線或直接前往行政大樓 4 樓健康中心。";
-      } finally {
-        submitBtn.disabled = false;
-        submitBtn.textContent = "送出掛號資料";
-      }
-    });
-
-    document.addEventListener("keydown", function(e) {
-      if (e.key === "Escape") {
-        closeDetailModal();
-        regModal.classList.remove("open");
-      }
-    });
-
     async function initSync() {
       renderNotices();
       renderGuides();
@@ -1211,7 +1057,6 @@
         if (map["提問箱說明"]) document.getElementById("askDesc").textContent = map["提問箱說明"];
         if (map["隱私提醒"]) document.getElementById("privacyNote").textContent = map["隱私提醒"];
         if (map["頁尾文字"]) document.getElementById("footerText").textContent = map["頁尾文字"];
-        if (map["掛號接收網址"]) REG_SCRIPT_URL = String(map["掛號接收網址"]).trim();
       } catch (err) {}
 
       try {
