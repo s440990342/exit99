@@ -182,7 +182,6 @@
       font-size: 0.92rem;
     }
 
-    /* 布告欄與各班簽到亮燈牆並排 */
     .board-checkin-row {
       display: grid;
       grid-template-columns: 1.35fr 1fr;
@@ -236,6 +235,7 @@
       padding: 12px 14px;
       cursor: pointer;
       text-align: left;
+      width: 100%;
       transition: border-color 0.2s ease, background 0.2s ease;
     }
 
@@ -286,7 +286,6 @@
       font-weight: 600;
     }
 
-    /* 各班亮燈牆 */
     .checkin-header {
       display: flex;
       align-items: center;
@@ -377,7 +376,6 @@
       margin-top: 10px;
     }
 
-    /* 衛教卡片 */
     .grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
@@ -432,7 +430,6 @@
       color: var(--muted);
     }
 
-    /* FAQ */
     .faq-list {
       display: grid;
       gap: 10px;
@@ -465,7 +462,6 @@
       color: var(--muted);
     }
 
-    /* 私密提問箱 */
     .ask-box {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -512,7 +508,6 @@
       text-decoration: underline;
     }
 
-    /* 彈窗 Modal */
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -662,19 +657,18 @@
 
     <section id="board">
       <div class="board-checkin-row">
-        <!-- 左側：即時布告欄 -->
         <div class="panel-box">
           <div class="section-head">
             <h2>即時布告欄</h2>
             <p>點選任一則公告可查看完整詳細說明</p>
           </div>
           <div class="filter-bar" id="noticeFilterBar">
-            <button class="chip active" data-type="all">全部公告</button>
-            <button class="chip" data-type="最新消息">最新消息</button>
-            <button class="chip" data-type="各班公告">各班公告</button>
+            <button type="button" class="chip active" data-type="all">全部公告</button>
+            <button type="button" class="chip" data-type="最新消息">最新消息</button>
+            <button type="button" class="chip" data-type="各班公告">各班公告</button>
           </div>
           <div class="notice-list" id="noticeList">
-            <button type="button" class="notice-item" onclick="openDetailModal('最新消息・12/22', '士商99號出口健康諮詢站正式啟用', '歡迎進修部高一至高三同學多加利用！有健檢紅字疑問或作息保健問題，可透過下方一對一私密提問箱留言。')">
+            <button type="button" class="notice-item" data-idx="0">
               <div class="notice-left">
                 <span class="notice-tag">最新消息</span>
                 <span class="notice-date">12/22</span>
@@ -682,7 +676,7 @@
               </div>
               <span class="notice-arrow">查看內容 ›</span>
             </button>
-            <button type="button" class="notice-item" onclick="openDetailModal('各班公告・12/22', '【101–303班】健檢複檢通知單繳交提醒', '請收到健檢複檢通知的同學，依建議科別完成複檢後，於放學前（14:00–22:00）將回條交回行政大樓 4 樓健康中心。')">
+            <button type="button" class="notice-item" data-idx="1">
               <div class="notice-left">
                 <span class="notice-tag class-tag">各班公告</span>
                 <span class="notice-date">12/22</span>
@@ -694,7 +688,6 @@
           <p class="sync-note" id="noticeSyncNote">已載入預設公告（同步中...）</p>
         </div>
 
-        <!-- 右側：各班簽到亮燈牆 -->
         <div class="panel-box">
           <div class="checkin-header">
             <h2 id="checkinTitle">各班公告簽到亮燈牆</h2>
@@ -734,15 +727,15 @@
         <button type="button" class="chip">尿液檢查異常</button>
       </div>
       <div class="grid" id="guideGrid">
-        <article class="card guide-card" onclick="openDetailModal('健檢123', '健檢123', '1. 拿到健檢報告發現紅字先別緊張，可至行政大樓 4 樓健康中心進行一對一諮詢。\n2. 依醫師建議於 3 至 6 個月內前往醫療院所追蹤複檢，就診時請攜帶學校健檢報告供醫師比對。\n3. 調整作息、均衡飲食與規律運動，並把複檢回條交回健康中心登錄。')">
+        <article class="card guide-card" data-idx="0">
           <div><span class="card-label">健檢123</span><h3>健檢123</h3></div>
           <div class="card-readmore">點擊閱讀完整內容 ›</div>
         </article>
-        <article class="card guide-card" onclick="openDetailModal('膽固醇保健', '膽固醇過高怎麼辦？', '1. 常見原因：除了家族遺傳體質外，常吃油炸物、肥肉、動物內臟、精緻甜點與含糖手搖飲都容易讓低密度膽固醇偏高。\n2. 飲食調整：\n(1) 烹調多選清蒸、水煮、滷或烤，減少油炸與勾芡。\n(2) 每天攝取足夠蔬菜與全穀雜糧，用無糖豆漿、魚肉、雞胸肉取代加工肉品。\n3. 運動習慣：每週累積至少 150 分鐘快走、慢跑或騎腳踏車等有氧運動。')">
+        <article class="card guide-card" data-idx="1">
           <div><span class="card-label">膽固醇保健</span><h3>膽固醇過高怎麼辦？</h3></div>
           <div class="card-readmore">點擊閱讀完整內容 ›</div>
         </article>
-        <article class="card guide-card" onclick="openDetailModal('尿液檢查異常', '尿液檢查有尿蛋白，是怎麼回事呢？', '1. 姿勢性（直立性）蛋白尿：青少年常見現象，白天站立活動時出現微量尿蛋白，平躺休息後即消失，多屬良性但仍建議依醫囑追蹤。\n2. 暫時性／功能性蛋白尿：發燒、劇烈運動、情緒緊張或水分攝取不足時，可能讓單次尿蛋白呈陽性。\n3. 飲食與生活型態：長期高鹽重口味、熬夜或過度疲勞也會增加腎臟負擔。\n4. 腎臟相關疾病：若複檢仍持續出現尿蛋白，需由腎臟科醫師進一步抽血與驗尿評估。')">
+        <article class="card guide-card" data-idx="2">
           <div><span class="card-label">尿液檢查異常</span><h3>尿液檢查有尿蛋白，是怎麼回事呢？</h3></div>
           <div class="card-readmore">點擊閱讀完整內容 ›</div>
         </article>
@@ -823,7 +816,6 @@
     士商99號出口｜進修部學生衛教整理平台・內容僅供健康教育參考，不取代醫療診斷
   </footer>
 
-  <!-- 詳細內容閱讀彈窗 -->
   <div class="modal-backdrop" id="detailModal" role="dialog" aria-modal="true">
     <div class="modal-box">
       <div class="modal-top">
@@ -840,7 +832,6 @@
     </div>
   </div>
 
-  <!-- 各班驗證碼簽到彈窗 -->
   <div class="modal-backdrop" id="checkinModal" role="dialog" aria-modal="true">
     <div class="modal-box" style="max-width:460px;">
       <div class="modal-top">
@@ -896,26 +887,17 @@
       {
         category: "健檢123",
         title: "健檢123",
-        content: "1. 拿到健檢報告發現紅字先別緊張，可至行政大樓 4 樓健康中心進行一對一諮詢。
-2. 依醫師建議於 3 至 6 個月內前往醫療院所追蹤複檢，就診時請攜帶學校健檢報告供醫師比對。
-3. 調整作息、均衡飲食與規律運動，並把複檢回條交回健康中心登錄。"
+        content: "1. 拿到健檢報告發現紅字先別緊張，可至行政大樓 4 樓健康中心進行一對一諮詢。\n2. 依醫師建議於 3 至 6 個月內前往醫療院所追蹤複檢，就診時請攜帶學校健檢報告供醫師比對。\n3. 調整作息、均衡飲食與規律運動，並把複檢回條交回健康中心登錄。"
       },
       {
         category: "膽固醇保健",
         title: "膽固醇過高怎麼辦？",
-        content: "1. 常見原因：除了家族遺傳體質外，常吃油炸物、肥肉、動物內臟、精緻甜點與含糖手搖飲都容易讓低密度膽固醇偏高。
-2. 飲食調整：
-(1) 烹調多選清蒸、水煮、滷或烤，減少油炸與勾芡。
-(2) 每天攝取足夠蔬菜與全穀雜糧，用無糖豆漿、魚肉、雞胸肉取代加工肉品。
-3. 運動習慣：每週累積至少 150 分鐘快走、慢跑或騎腳踏車等有氧運動。"
+        content: "1. 常見原因：除了家族遺傳體質外，常吃油炸物、肥肉、動物內臟、精緻甜點與含糖手搖飲都容易讓低密度膽固醇偏高。\n2. 飲食調整：\n(1) 烹調多選清蒸、水煮、滷或烤，減少油炸與勾芡。\n(2) 每天攝取足夠蔬菜與全穀雜糧，用無糖豆漿、魚肉、雞胸肉取代加工肉品。\n3. 運動習慣：每週累積至少 150 分鐘快走、慢跑或騎腳踏車等有氧運動。"
       },
       {
         category: "尿液檢查異常",
         title: "尿液檢查有尿蛋白，是怎麼回事呢？",
-        content: "1. 姿勢性（直立性）蛋白尿：青少年常見現象，白天站立活動時出現微量尿蛋白，平躺休息後即消失，多屬良性但仍建議依醫囑追蹤。
-2. 暫時性／功能性蛋白尿：發燒、劇烈運動、情緒緊張或水分攝取不足時，可能讓單次尿蛋白呈陽性。
-3. 飲食與生活型態：長期高鹽重口味、熬夜或過度疲勞也會增加腎臟負擔。
-4. 腎臟相關疾病：若複檢仍持續出現尿蛋白，需由腎臟科醫師進一步抽血與驗尿評估。"
+        content: "1. 姿勢性（直立性）蛋白尿：青少年常見現象，白天站立活動時出現微量尿蛋白，平躺休息後即消失，多屬良性但仍建議依醫囑追蹤。\n2. 暫時性／功能性蛋白尿：發燒、劇烈運動、情緒緊張或水分攝取不足時，可能讓單次尿蛋白呈陽性。\n3. 飲食與生活型態：長期高鹽重口味、熬夜或過度疲勞也會增加腎臟負擔。\n4. 腎臟相關疾病：若複檢仍持續出現尿蛋白，需由腎臟科醫師進一步抽血與驗尿評估。"
       }
     ];
 
@@ -938,10 +920,7 @@
       {
         tag: "校內窗口",
         title: "士林高商健康中心（進修部）",
-        content: "位置：行政大樓 4 樓
-開放時間：14:00–22:00
-總機：(02) 2831-3114
-進修部護理師分機：815｜進修部學生事務組分機：805"
+        content: "位置：行政大樓 4 樓\n開放時間：14:00–22:00\n總機：(02) 2831-3114\n進修部護理師分機：815｜進修部學生事務組分機：805"
       },
       {
         tag: "24 小時免費專線",
