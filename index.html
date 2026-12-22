@@ -163,6 +163,10 @@
       color: var(--ink);
     }
 
+    .btn-secondary:hover {
+      border-color: var(--primary);
+    }
+
     section {
       margin-bottom: 44px;
       scroll-margin-top: 76px;
@@ -182,18 +186,11 @@
       font-size: 0.92rem;
     }
 
-    .board-checkin-row {
-      display: grid;
-      grid-template-columns: 1.35fr 1fr;
-      gap: 20px;
-      align-items: start;
-    }
-
     .panel-box {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 20px;
-      padding: 22px;
+      padding: 24px;
     }
 
     .filter-bar {
@@ -232,7 +229,7 @@
       background: var(--bg);
       border: 1px solid var(--border);
       border-radius: 12px;
-      padding: 12px 14px;
+      padding: 13px 16px;
       cursor: pointer;
       text-align: left;
       width: 100%;
@@ -274,7 +271,7 @@
     }
 
     .notice-title {
-      font-size: 0.95rem;
+      font-size: 0.96rem;
       font-weight: 600;
       color: var(--ink);
     }
@@ -284,90 +281,6 @@
       color: var(--primary-dark);
       white-space: nowrap;
       font-weight: 600;
-    }
-
-    .checkin-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      margin-bottom: 12px;
-    }
-
-    .checkin-header h2 {
-      font-size: 1.2rem;
-    }
-
-    .checkin-count {
-      font-size: 0.83rem;
-      font-weight: 600;
-      background: var(--green-bg);
-      color: var(--green);
-      padding: 3px 10px;
-      border-radius: 999px;
-    }
-
-    .class-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 10px;
-      margin-bottom: 14px;
-    }
-
-    .class-lamp {
-      background: var(--bg);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 10px 8px;
-      text-align: center;
-      transition: all 0.2s ease;
-    }
-
-    .class-lamp .lamp-top {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      font-weight: 700;
-      font-size: 0.98rem;
-    }
-
-    .lamp-dot {
-      width: 11px;
-      height: 11px;
-      border-radius: 50%;
-      background: #b8c4ce;
-      display: inline-block;
-      transition: background 0.25s ease, box-shadow 0.25s ease;
-    }
-
-    .class-lamp .lamp-status {
-      font-size: 0.76rem;
-      color: var(--muted);
-      margin-top: 2px;
-    }
-
-    .class-lamp.done {
-      background: var(--green-bg);
-      border-color: #a8c7b9;
-    }
-
-    .class-lamp.done .lamp-dot {
-      background: #3d9970;
-      box-shadow: 0 0 8px rgba(61, 153, 112, 0.65);
-    }
-
-    .class-lamp.done .lamp-status {
-      color: #356854;
-      font-weight: 600;
-    }
-
-    .checkin-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      align-items: center;
-      justify-content: space-between;
     }
 
     .sync-note {
@@ -482,6 +395,26 @@
       margin-top: 14px;
     }
 
+    .reg-card {
+      margin-top: 16px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+    }
+
+    .reg-card h4 {
+      font-size: 0.98rem;
+      margin-bottom: 4px;
+      color: var(--ink);
+    }
+
+    .reg-card p {
+      font-size: 0.86rem;
+      color: var(--muted);
+      margin-bottom: 12px;
+    }
+
     .form-wrap {
       background: var(--bg);
       border: 1px solid var(--border);
@@ -529,7 +462,7 @@
       border-radius: 20px;
       max-width: 620px;
       width: 100%;
-      max-height: 84vh;
+      max-height: 86vh;
       overflow-y: auto;
       padding: 24px 26px;
       box-shadow: 0 18px 40px rgba(0, 0, 0, 0.16);
@@ -569,6 +502,12 @@
       text-align: right;
     }
 
+    .field-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
     .field {
       margin-bottom: 12px;
     }
@@ -581,7 +520,8 @@
     }
 
     .field select,
-    .field input {
+    .field input,
+    .field textarea {
       width: 100%;
       padding: 10px 12px;
       border: 1px solid var(--border);
@@ -589,9 +529,15 @@
       background: #fff;
       font: inherit;
       font-size: 0.95rem;
+      color: var(--ink);
     }
 
-    .checkin-msg {
+    .field textarea {
+      min-height: 96px;
+      resize: vertical;
+    }
+
+    .reg-msg {
       margin-top: 10px;
       font-size: 0.9rem;
       font-weight: 600;
@@ -606,9 +552,6 @@
     }
 
     @media (max-width: 860px) {
-      .board-checkin-row {
-        grid-template-columns: 1fr;
-      }
       .ask-box {
         grid-template-columns: 1fr;
         padding: 20px;
@@ -622,6 +565,9 @@
       .hero {
         padding: 26px 20px;
       }
+      .field-grid {
+        grid-template-columns: 1fr;
+      }
     }
   </style>
 </head>
@@ -633,10 +579,10 @@
         <span>士商99號出口</span>
       </a>
       <nav class="nav-links">
-        <a href="#board">即時布告與簽到</a>
+        <a href="#board">即時布告欄</a>
         <a href="#guides">衛教新知</a>
         <a href="#faq">匿名問答</a>
-        <a href="#ask">私密提問箱</a>
+        <a href="#ask">私密提問與掛號</a>
         <a href="#resources">校內外資源</a>
       </nav>
     </div>
@@ -647,72 +593,45 @@
       <span class="hero-tag" id="heroTag">進修部高一至高三專屬健康補給站</span>
       <h1 id="heroTitle">放學前的健康出口，健檢疑問不用自己猜</h1>
       <p id="heroDesc">
-        白天上班、實習或準備檢定，晚上接著上課，身體很容易累。這裡整理了進修部同學最常遇到的健檢紅字、作息飲食與視力保健重點，也提供一對一私密提問管道。
+        白天上班、實習或準備檢定，晚上接著上課，身體很容易累。這裡整理了進修部同學最常遇到的健檢紅字、作息飲食與視力保健重點，也提供一對一私密提問與健康中心線上掛號管道。
       </p>
       <div class="hero-actions">
         <a class="btn btn-primary" href="#ask" id="heroPrimaryBtn">私密問健檢問題</a>
+        <button type="button" class="btn btn-secondary" id="openRegHeroBtn">健康中心線上掛號</button>
         <a class="btn btn-secondary" href="#guides" id="heroSecondaryBtn">先看衛教新知</a>
       </div>
     </section>
 
     <section id="board">
-      <div class="board-checkin-row">
-        <div class="panel-box">
-          <div class="section-head">
-            <h2>即時布告欄</h2>
-            <p>點選任一則公告可查看完整詳細說明</p>
-          </div>
-          <div class="filter-bar" id="noticeFilterBar">
-            <button type="button" class="chip active" data-type="all">全部公告</button>
-            <button type="button" class="chip" data-type="最新消息">最新消息</button>
-            <button type="button" class="chip" data-type="各班公告">各班公告</button>
-          </div>
-          <div class="notice-list" id="noticeList">
-            <button type="button" class="notice-item" data-idx="0">
-              <div class="notice-left">
-                <span class="notice-tag">最新消息</span>
-                <span class="notice-date">12/22</span>
-                <span class="notice-title">士商99號出口健康諮詢站正式啟用</span>
-              </div>
-              <span class="notice-arrow">查看內容 ›</span>
-            </button>
-            <button type="button" class="notice-item" data-idx="1">
-              <div class="notice-left">
-                <span class="notice-tag class-tag">各班公告</span>
-                <span class="notice-date">12/22</span>
-                <span class="notice-title">【101–303班】健檢複檢通知單繳交提醒</span>
-              </div>
-              <span class="notice-arrow">查看內容 ›</span>
-            </button>
-          </div>
-          <p class="sync-note" id="noticeSyncNote">已載入預設公告（同步中...）</p>
+      <div class="panel-box">
+        <div class="section-head">
+          <h2>即時布告欄</h2>
+          <p>點選任一則公告可查看完整詳細說明</p>
         </div>
-
-        <div class="panel-box">
-          <div class="checkin-header">
-            <h2 id="checkinTitle">各班公告簽到亮燈牆</h2>
-            <span class="checkin-count" id="checkinCount">已完成 0 / 9 班</span>
-          </div>
-          <p id="checkinDesc" style="font-size:0.88rem; color:var(--muted); margin-bottom:12px;">
-            請各班幹部確認公告後，輸入老師公布的隨機驗證碼完成亮燈簽到。
-          </p>
-          <div class="class-grid" id="classGrid">
-            <div class="class-lamp"><div class="lamp-top"><span class="lamp-dot"></span><span>101 班</span></div><div class="lamp-status">尚未簽到</div></div>
-            <div class="class-lamp"><div class="lamp-top"><span class="lamp-dot"></span><span>102 班</span></div><div class="lamp-status">尚未簽到</div></div>
-            <div class="class-lamp"><div class="lamp-top"><span class="lamp-dot"></span><span>103 班</span></div><div class="lamp-status">尚未簽到</div></div>
-            <div class="class-lamp"><div class="lamp-top"><span class="lamp-dot"></span><span>201 班</span></div><div class="lamp-status">尚未簽到</div></div>
-            <div class="class-lamp"><div class="lamp-top"><span class="lamp-dot"></span><span>202 班</span></div><div class="lamp-status">尚未簽到</div></div>
-            <div class="class-lamp"><div class="lamp-top"><span class="lamp-dot"></span><span>203 班</span></div><div class="lamp-status">尚未簽到</div></div>
-            <div class="class-lamp"><div class="lamp-top"><span class="lamp-dot"></span><span>301 班</span></div><div class="lamp-status">尚未簽到</div></div>
-            <div class="class-lamp"><div class="lamp-top"><span class="lamp-dot"></span><span>302 班</span></div><div class="lamp-status">尚未簽到</div></div>
-            <div class="class-lamp"><div class="lamp-top"><span class="lamp-dot"></span><span>303 班</span></div><div class="lamp-status">尚未簽到</div></div>
-          </div>
-          <div class="checkin-actions">
-            <button type="button" class="btn btn-primary" id="openCheckinBtn">輸入驗證碼簽到</button>
-            <button type="button" class="btn btn-secondary" id="resetLocalCheckinBtn" style="padding:8px 14px; font-size:0.82rem;">清除本機測試燈號</button>
-          </div>
-          <p class="sync-note" id="checkinSyncNote">支援試算表同步與即時驗證碼亮燈</p>
+        <div class="filter-bar" id="noticeFilterBar">
+          <button type="button" class="chip active" data-type="all">全部公告</button>
+          <button type="button" class="chip" data-type="最新消息">最新消息</button>
+          <button type="button" class="chip" data-type="各班公告">各班公告</button>
         </div>
+        <div class="notice-list" id="noticeList">
+          <button type="button" class="notice-item" data-idx="0">
+            <div class="notice-left">
+              <span class="notice-tag">最新消息</span>
+              <span class="notice-date">12/22</span>
+              <span class="notice-title">士商99號出口健康諮詢站正式啟用</span>
+            </div>
+            <span class="notice-arrow">查看內容 ›</span>
+          </button>
+          <button type="button" class="notice-item" data-idx="1">
+            <div class="notice-left">
+              <span class="notice-tag class-tag">各班公告</span>
+              <span class="notice-date">12/22</span>
+              <span class="notice-title">【101–303班】健檢複檢通知單繳交提醒</span>
+            </div>
+            <span class="notice-arrow">查看內容 ›</span>
+          </button>
+        </div>
+        <p class="sync-note" id="noticeSyncNote">已載入預設公告（同步中...）</p>
       </div>
     </section>
 
@@ -757,8 +676,8 @@
 
     <section id="ask">
       <div class="section-head">
-        <h2>一對一私密提問箱</h2>
-        <p>把你看不懂的健檢項目或生活保健疑問留給我們。</p>
+        <h2>一對一私密提問與線上掛號</h2>
+        <p>把你看不懂的健檢項目留給我們，或於到健康中心前先填寫傷病掛號。</p>
       </div>
 
       <div class="ask-box">
@@ -769,6 +688,12 @@
           </p>
           <div class="privacy-note" id="privacyNote">
             <strong>隱私保護：</strong>請勿填寫身分證字號或上傳含姓名條碼的完整病歷照片。本網站提供衛教資訊與就醫方向參考，無法取代醫師診斷。
+          </div>
+
+          <div class="reg-card">
+            <h4>健康中心線上掛號（進修部）</h4>
+            <p>身體不適或外傷需要前往行政大樓 4 樓健康中心時，可先點下方按鈕填寫掛號單，資料僅傳送至護理師後台，不會公開顯示在網頁上。</p>
+            <button type="button" class="btn btn-primary" id="openRegCardBtn">填寫健康中心掛號單</button>
           </div>
         </div>
 
@@ -832,50 +757,63 @@
     </div>
   </div>
 
-  <div class="modal-backdrop" id="checkinModal" role="dialog" aria-modal="true">
-    <div class="modal-box" style="max-width:460px;">
+  <div class="modal-backdrop" id="regModal" role="dialog" aria-modal="true">
+    <div class="modal-box" style="max-width:520px;">
       <div class="modal-top">
         <div>
-          <span class="card-label" id="checkinModalBadge" style="margin-bottom:6px;">班級確認簽到</span>
-          <h3 id="checkinModalTitle" style="font-size:1.18rem;">輸入驗證碼點亮班級綠燈</h3>
+          <span class="card-label" style="margin-bottom:6px;">不公開・僅傳送至健康中心後台</span>
+          <h3 style="font-size:1.18rem;">健康中心線上掛號單</h3>
         </div>
-        <button type="button" class="modal-close" id="closeCheckinModal" aria-label="關閉">✕</button>
+        <button type="button" class="modal-close" id="closeRegModal" aria-label="關閉">✕</button>
       </div>
-      <form id="checkinForm">
-        <div class="field">
-          <label for="checkinClass">選擇班級</label>
-          <select id="checkinClass" required></select>
+      <form id="regForm">
+        <div class="field-grid">
+          <div class="field">
+            <label for="regRocDate">日期（民國年月日）</label>
+            <input id="regRocDate" type="text" placeholder="例如：115/12/22" required />
+          </div>
+          <div class="field">
+            <label for="regArrivalTime">到達時間（14:00–22:00）</label>
+            <select id="regArrivalTime" required></select>
+          </div>
+        </div>
+        <div class="field-grid">
+          <div class="field">
+            <label for="regClass">班級</label>
+            <select id="regClass" required>
+              <option value="101">101 班</option>
+              <option value="102">102 班</option>
+              <option value="103">103 班</option>
+              <option value="201">201 班</option>
+              <option value="202">202 班</option>
+              <option value="203">203 班</option>
+              <option value="301">301 班</option>
+              <option value="302">302 班</option>
+              <option value="303">303 班</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="regSeat">座號</label>
+            <input id="regSeat" type="text" inputmode="numeric" placeholder="請輸入座號" required />
+          </div>
         </div>
         <div class="field">
-          <label for="checkinCode">輸入老師公布的驗證碼</label>
-          <input id="checkinCode" type="text" placeholder="請輸入隨機驗證碼" required />
+          <label for="regName">姓名</label>
+          <input id="regName" type="text" placeholder="請輸入真實姓名" required />
         </div>
-        <button type="submit" class="btn btn-primary" id="checkinSubmitBtn" style="width:100%;">驗證並亮燈簽到</button>
-        <p class="checkin-msg" id="checkinMsg"></p>
+        <div class="field">
+          <label for="regSymptom">傷病情況（請詳填不適症狀或受傷部位）</label>
+          <textarea id="regSymptom" placeholder="例如：下班騎車不慎擦傷右膝、頭痛發燒約兩小時..." required></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary" id="regSubmitBtn" style="width:100%;">送出掛號資料</button>
+        <p class="reg-msg" id="regMsg"></p>
       </form>
     </div>
   </div>
 
   <script>
     const SHEET_ID = "1KyYemQ1GDQHIKiFIaSubxH-O4e28N_OUYtFz8mSsdfA";
-    const CLASSES = ["101", "102", "103", "201", "202", "203", "301", "302", "303"];
-    const STORAGE_KEY = "exit99_class_checkin_v2";
-
-    let activeVerifyCode = "9901";
-    let sheetDoneClasses = new Set();
-    let localDoneMap = {};
-    try {
-      const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
-      if (saved && typeof saved === "object" && !Array.isArray(saved)) {
-        localDoneMap = saved;
-      }
-    } catch (e) {}
-
-    function saveLocalDoneMap() {
-      try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(localDoneMap));
-      } catch (err) {}
-    }
+    let REG_SCRIPT_URL = "";
 
     const FALLBACK_NOTICES = [
       {
@@ -1041,77 +979,6 @@
       renderNotices();
     });
 
-    function renderClassLamps() {
-      const grid = document.getElementById("classGrid");
-      grid.innerHTML = "";
-      let doneCount = 0;
-
-      CLASSES.forEach(function(cls) {
-        const isLocalMatch = localDoneMap[cls] && String(localDoneMap[cls]) === String(activeVerifyCode);
-        const isDone = sheetDoneClasses.has(cls) || isLocalMatch;
-        if (isDone) doneCount++;
-        const div = document.createElement("div");
-        div.className = "class-lamp " + (isDone ? "done" : "");
-        div.innerHTML =
-          '<div class="lamp-top">' +
-            '<span class="lamp-dot"></span>' +
-            '<span>' + cls + ' 班</span>' +
-          '</div>' +
-          '<div class="lamp-status">' + (isDone ? "已亮燈完成" : "尚未簽到") + '</div>';
-        grid.appendChild(div);
-      });
-
-      document.getElementById("checkinCount").textContent = "已完成 " + doneCount + " / " + CLASSES.length + " 班";
-    }
-
-    const checkinSelect = document.getElementById("checkinClass");
-    CLASSES.forEach(function(cls) {
-      const opt = document.createElement("option");
-      opt.value = cls;
-      opt.textContent = cls + " 班";
-      checkinSelect.appendChild(opt);
-    });
-
-    const checkinModal = document.getElementById("checkinModal");
-    document.getElementById("openCheckinBtn").addEventListener("click", function() {
-      document.getElementById("checkinMsg").textContent = "";
-      document.getElementById("checkinCode").value = "";
-      checkinModal.classList.add("open");
-    });
-    document.getElementById("closeCheckinModal").addEventListener("click", function() { checkinModal.classList.remove("open"); });
-    checkinModal.addEventListener("click", function(e) {
-      if (e.target.id === "checkinModal") checkinModal.classList.remove("open");
-    });
-
-    document.getElementById("checkinForm").addEventListener("submit", function(e) {
-      e.preventDefault();
-      const cls = checkinSelect.value;
-      const code = document.getElementById("checkinCode").value.trim();
-      const msg = document.getElementById("checkinMsg");
-
-      if (code !== activeVerifyCode) {
-        msg.style.color = "#b25045";
-        msg.textContent = "驗證碼不正確，請再確認老師公布的號碼。";
-        return;
-      }
-
-      localDoneMap[cls] = activeVerifyCode;
-      saveLocalDoneMap();
-      renderClassLamps();
-      msg.style.color = "#356854";
-      msg.textContent = "驗證成功！" + cls + " 班已點亮綠燈。";
-      setTimeout(function() { checkinModal.classList.remove("open"); }, 900);
-    });
-
-    document.getElementById("resetLocalCheckinBtn").addEventListener("click", function() {
-      localDoneMap = {};
-      try {
-        localStorage.removeItem(STORAGE_KEY);
-        localStorage.removeItem("exit99_class_checkin_v1");
-      } catch (err) {}
-      renderClassLamps();
-    });
-
     function renderGuides() {
       const bar = document.getElementById("guideFilterBar");
       const grid = document.getElementById("guideGrid");
@@ -1175,16 +1042,111 @@
       });
     }
 
+    // 掛號彈窗初始化
+    const regModal = document.getElementById("regModal");
+    const regTimeSelect = document.getElementById("regArrivalTime");
+    for (let h = 14; h <= 22; h++) {
+      const mins = (h === 22) ? ["00"] : ["00", "15", "30", "45"];
+      mins.forEach(function(m) {
+        const val = (h < 10 ? "0" + h : "" + h) + ":" + m;
+        const opt = document.createElement("option");
+        opt.value = val;
+        opt.textContent = val;
+        regTimeSelect.appendChild(opt);
+      });
+    }
+
+    function fillDefaultRegValues() {
+      const now = new Date();
+      const rocYear = now.getFullYear() - 1911;
+      const mm = String(now.getMonth() + 1).padStart(2, "0");
+      const dd = String(now.getDate()).padStart(2, "0");
+      document.getElementById("regRocDate").value = rocYear + "/" + mm + "/" + dd;
+
+      const curH = now.getHours();
+      const curM = Math.floor(now.getMinutes() / 15) * 15;
+      if (curH >= 14 && curH <= 21) {
+        regTimeSelect.value = String(curH).padStart(2, "0") + ":" + String(curM).padStart(2, "0");
+      } else if (curH === 22) {
+        regTimeSelect.value = "22:00";
+      } else {
+        regTimeSelect.value = "18:00";
+      }
+    }
+
+    function openRegModal() {
+      document.getElementById("regMsg").textContent = "";
+      fillDefaultRegValues();
+      regModal.classList.add("open");
+    }
+
+    document.getElementById("openRegHeroBtn").addEventListener("click", openRegModal);
+    document.getElementById("openRegCardBtn").addEventListener("click", openRegModal);
+    document.getElementById("closeRegModal").addEventListener("click", function() {
+      regModal.classList.remove("open");
+    });
+    regModal.addEventListener("click", function(e) {
+      if (e.target.id === "regModal") regModal.classList.remove("open");
+    });
+
+    document.getElementById("regForm").addEventListener("submit", async function(e) {
+      e.preventDefault();
+      const msg = document.getElementById("regMsg");
+      const submitBtn = document.getElementById("regSubmitBtn");
+
+      if (!REG_SCRIPT_URL) {
+        msg.style.color = "#b25045";
+        msg.textContent = "尚未設定掛號接收網址，請先在試算表「網站設定」填入「掛號接收網址」。";
+        return;
+      }
+
+      const payload = {
+        rocDate: document.getElementById("regRocDate").value.trim(),
+        className: document.getElementById("regClass").value,
+        seatNo: document.getElementById("regSeat").value.trim(),
+        studentName: document.getElementById("regName").value.trim(),
+        arrivalTime: regTimeSelect.value,
+        symptom: document.getElementById("regSymptom").value.trim()
+      };
+
+      submitBtn.disabled = true;
+      submitBtn.textContent = "傳送中...";
+      msg.style.color = "var(--muted)";
+      msg.textContent = "正在將掛號資料傳送至健康中心後台...";
+
+      try {
+        await fetch(REG_SCRIPT_URL, {
+          method: "POST",
+          mode: "no-cors",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify(payload)
+        });
+        msg.style.color = "#356854";
+        msg.textContent = "掛號資料已成功送出！請前往行政大樓 4 樓健康中心。";
+        document.getElementById("regSeat").value = "";
+        document.getElementById("regName").value = "";
+        document.getElementById("regSymptom").value = "";
+        setTimeout(function() {
+          regModal.classList.remove("open");
+        }, 1400);
+      } catch (err) {
+        msg.style.color = "#b25045";
+        msg.textContent = "傳送失敗，請檢查網路連線或直接前往行政大樓 4 樓健康中心。";
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = "送出掛號資料";
+      }
+    });
+
     document.addEventListener("keydown", function(e) {
       if (e.key === "Escape") {
         closeDetailModal();
-        checkinModal.classList.remove("open");
+        regModal.classList.remove("open");
       }
     });
 
     async function initSync() {
       renderNotices();
-      renderClassLamps();
       renderGuides();
       renderFaqs(FALLBACK_FAQS);
       renderResources(FALLBACK_RESOURCES);
@@ -1249,38 +1211,7 @@
         if (map["提問箱說明"]) document.getElementById("askDesc").textContent = map["提問箱說明"];
         if (map["隱私提醒"]) document.getElementById("privacyNote").textContent = map["隱私提醒"];
         if (map["頁尾文字"]) document.getElementById("footerText").textContent = map["頁尾文字"];
-        if (map["簽到驗證碼"]) activeVerifyCode = String(map["簽到驗證碼"]).trim();
-        if (map["簽到標題"]) document.getElementById("checkinTitle").textContent = map["簽到標題"];
-        if (map["簽到說明"]) document.getElementById("checkinDesc").textContent = map["簽到說明"];
-        if (map["簽到按鈕文字"]) document.getElementById("openCheckinBtn").textContent = map["簽到按鈕文字"];
-        if (map["簽到彈窗標題"]) document.getElementById("checkinModalTitle").textContent = map["簽到彈窗標題"];
-
-        let cleaned = false;
-        Object.keys(localDoneMap).forEach(function(cls) {
-          if (String(localDoneMap[cls]) !== String(activeVerifyCode)) {
-            delete localDoneMap[cls];
-            cleaned = true;
-          }
-        });
-        if (cleaned) saveLocalDoneMap();
-        renderClassLamps();
-      } catch (err) {}
-
-      try {
-        const checkinRows = await fetchSheetRows("班級簽到");
-        sheetDoneClasses.clear();
-        checkinRows.forEach(function(r) {
-          const cls = (r[0] || "").replace("班", "").trim();
-          const code = (r[1] || "").trim();
-          if (CLASSES.includes(cls) && code !== "" && code === String(activeVerifyCode)) {
-            sheetDoneClasses.add(cls);
-          }
-        });
-        renderClassLamps();
-        document.getElementById("checkinSyncNote").textContent =
-          sheetDoneClasses.size > 0
-            ? "已與試算表「班級簽到」同步亮燈（目前驗證碼已更新）"
-            : "已與試算表同步（目前尚無班級完成本期驗證碼簽到）";
+        if (map["掛號接收網址"]) REG_SCRIPT_URL = String(map["掛號接收網址"]).trim();
       } catch (err) {}
 
       try {
