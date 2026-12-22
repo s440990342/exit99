@@ -859,14 +859,23 @@
   <script>
     const SHEET_ID = "1KyYemQ1GDQHIKiFIaSubxH-O4e28N_OUYtFz8mSsdfA";
     const CLASSES = ["101", "102", "103", "201", "202", "203", "301", "302", "303"];
-    const STORAGE_KEY = "exit99_class_checkin_v1";
+    const STORAGE_KEY = "exit99_class_checkin_v2";
 
     let activeVerifyCode = "9901";
     let sheetDoneClasses = new Set();
-    let localDoneClasses = new Set();
+    let localDoneMap = {};
     try {
-      localDoneClasses = new Set(JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]"));
+      const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
+      if (saved && typeof saved === "object" && !Array.isArray(saved)) {
+        localDoneMap = saved;
+      }
     } catch (e) {}
+
+    function saveLocalDoneMap() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(localDoneMap));
+      } catch (err) {}
+    }
 
     const FALLBACK_NOTICES = [
       {
@@ -940,19 +949,39 @@
     let currentGuideCat = "all";
 
     function gvizUrl(sheetName) {
-      return "https://docs.google.com/spreadsheets/d/" + SHEET_ID + "/gviz/tq?tqx=out:json&headers=1&sheet=" + encodeURIComponent(sheetName);
+      return "https://docs.google.com/spreadsheets/d/" + SHEET_ID + "/gviz/tq?tqx=out:json&headers=1&sheet=" + encodeURIComponent(sheetName) + "&_ts=" + Date.now();
+    }
+
+    function formatCell(cell) {
+      if (!cell) return "";
+      const v = cell.v;
+      const f = cell.f;
+      if (typeof v === "string") {
+        const m = v.match(/^Date\((\d+),(\d+),(\d+)(?:,(\d+),(\d+),(\d+))?\)$/);
+        if (m) {
+          const month = parseInt(m[2], 10) + 1;
+          const day = parseInt(m[3], 10);
+          return (month < 10 ? "0" + month : "" + month) + "/" + (day < 10 ? "0" + day : "" + day);
+        }
+        return v.trim();
+      }
+      if (f !== null && f !== undefined && String(f).trim() !== "") {
+        return String(f).trim();
+      }
+      if (v !== null && v !== undefined) {
+        return String(v).trim();
+      }
+      return "";
     }
 
     async function fetchSheetRows(sheetName) {
-      const res = await fetch(gvizUrl(sheetName));
+      const res = await fetch(gvizUrl(sheetName), { cache: "no-store" });
       const text = await res.text();
       const jsonStr = text.substring(text.indexOf("{"), text.lastIndexOf("}") + 1);
       const data = JSON.parse(jsonStr);
       const rows = (data.table && data.table.rows) || [];
       return rows.map(function(r) {
-        return (r.c || []).map(function(cell) {
-          return (cell && cell.v !== null && cell.v !== undefined) ? String(cell.v).trim() : "";
-        });
+        return (r.c || []).map(formatCell);
       });
     }
 
@@ -1018,7 +1047,8 @@
       let doneCount = 0;
 
       CLASSES.forEach(function(cls) {
-        const isDone = sheetDoneClasses.has(cls) || localDoneClasses.has(cls);
+        const isLocalMatch = localDoneMap[cls] && String(localDoneMap[cls]) === String(activeVerifyCode);
+        const isDone = sheetDoneClasses.has(cls) || isLocalMatch;
         if (isDone) doneCount++;
         const div = document.createElement("div");
         div.className = "class-lamp " + (isDone ? "done" : "");
@@ -1065,10 +1095,8 @@
         return;
       }
 
-      localDoneClasses.add(cls);
-      try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(Array.from(localDoneClasses)));
-      } catch (err) {}
+      localDoneMap[cls] = activeVerifyCode;
+      saveLocalDoneMap();
       renderClassLamps();
       msg.style.color = "#356854";
       msg.textContent = "驗證成功！" + cls + " 班已點亮綠燈。";
@@ -1076,9 +1104,10 @@
     });
 
     document.getElementById("resetLocalCheckinBtn").addEventListener("click", function() {
-      localDoneClasses.clear();
+      localDoneMap = {};
       try {
         localStorage.removeItem(STORAGE_KEY);
+        localStorage.removeItem("exit99_class_checkin_v1");
       } catch (err) {}
       renderClassLamps();
     });
@@ -1164,7 +1193,7 @@
         const noticeRows = await fetchSheetRows("即時布告欄");
         const parsedNotices = noticeRows
           .filter(function(r) { return r[2] || r[0]; })
-          .filter(function(r) { return r[0] !== "類型" && r[2] !== "公告內容"; })
+          .filter(function(r) { return r[0] !== "類型" && r[2] !== "公告內容" && r[2] !== "標題"; })
           .map(function(r) {
             const rawTitle = r[2] || "";
             const lines = rawTitle.split(/\r?\n/);
@@ -1220,26 +1249,38 @@
         if (map["提問箱說明"]) document.getElementById("askDesc").textContent = map["提問箱說明"];
         if (map["隱私提醒"]) document.getElementById("privacyNote").textContent = map["隱私提醒"];
         if (map["頁尾文字"]) document.getElementById("footerText").textContent = map["頁尾文字"];
-        if (map["簽到驗證碼"]) activeVerifyCode = map["簽到驗證碼"];
+        if (map["簽到驗證碼"]) activeVerifyCode = String(map["簽到驗證碼"]).trim();
         if (map["簽到標題"]) document.getElementById("checkinTitle").textContent = map["簽到標題"];
         if (map["簽到說明"]) document.getElementById("checkinDesc").textContent = map["簽到說明"];
         if (map["簽到按鈕文字"]) document.getElementById("openCheckinBtn").textContent = map["簽到按鈕文字"];
         if (map["簽到彈窗標題"]) document.getElementById("checkinModalTitle").textContent = map["簽到彈窗標題"];
+
+        let cleaned = false;
+        Object.keys(localDoneMap).forEach(function(cls) {
+          if (String(localDoneMap[cls]) !== String(activeVerifyCode)) {
+            delete localDoneMap[cls];
+            cleaned = true;
+          }
+        });
+        if (cleaned) saveLocalDoneMap();
+        renderClassLamps();
       } catch (err) {}
 
       try {
         const checkinRows = await fetchSheetRows("班級簽到");
+        sheetDoneClasses.clear();
         checkinRows.forEach(function(r) {
           const cls = (r[0] || "").replace("班", "").trim();
           const code = (r[1] || "").trim();
-          if (CLASSES.includes(cls) && (!activeVerifyCode || code === activeVerifyCode)) {
+          if (CLASSES.includes(cls) && code !== "" && code === String(activeVerifyCode)) {
             sheetDoneClasses.add(cls);
           }
         });
-        if (sheetDoneClasses.size > 0) {
-          renderClassLamps();
-          document.getElementById("checkinSyncNote").textContent = "已與試算表「班級簽到」分頁同步亮燈狀態";
-        }
+        renderClassLamps();
+        document.getElementById("checkinSyncNote").textContent =
+          sheetDoneClasses.size > 0
+            ? "已與試算表「班級簽到」同步亮燈（目前驗證碼已更新）"
+            : "已與試算表同步（目前尚無班級完成本期驗證碼簽到）";
       } catch (err) {}
 
       try {
