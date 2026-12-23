@@ -362,78 +362,80 @@
       color: var(--muted);
     }
 
-    /* 雙表單切換容器 */
     .ask-box {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 20px;
       padding: 26px;
-      display: grid;
-      grid-template-columns: 0.95fr 1.25fr;
-      gap: 24px;
-      align-items: start;
     }
 
-    .mode-switch {
+    .form-cards-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+      margin-bottom: 18px;
+    }
+
+    .service-card {
+      border-radius: 16px;
+      padding: 22px;
       display: flex;
       flex-direction: column;
-      gap: 10px;
-      margin-bottom: 16px;
-    }
-
-    .mode-card {
-      border: 2px solid var(--border);
-      background: var(--bg);
-      border-radius: 14px;
-      padding: 15px 16px;
-      cursor: pointer;
-      text-align: left;
-      transition: all 0.2s ease;
-    }
-
-    .mode-card:hover {
-      border-color: var(--primary);
-    }
-
-    .mode-card.active-reg {
-      border-color: var(--warm);
-      background: #f5efec;
-    }
-
-    .mode-card.active-ask {
-      border-color: var(--primary);
-      background: #e9eff4;
-    }
-
-    .mode-card-title {
-      font-size: 1.02rem;
-      font-weight: 700;
-      margin-bottom: 4px;
-      display: flex;
-      align-items: center;
       justify-content: space-between;
+      gap: 16px;
     }
 
-    .mode-card.active-reg .mode-card-title {
+    .service-card.reg-style {
+      background: #f5efec;
+      border: 1px solid #dfd3cd;
+    }
+
+    .service-card.ask-style {
+      background: #e9eff4;
+      border: 1px solid #cad6e0;
+    }
+
+    .service-badge {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+
+    .reg-style .service-badge {
+      background: rgba(181, 137, 122, 0.18);
       color: #7c5446;
     }
 
-    .mode-card.active-ask .mode-card-title {
+    .ask-style .service-badge {
+      background: rgba(107, 132, 153, 0.18);
       color: var(--primary-dark);
     }
 
-    .mode-badge {
-      font-size: 0.74rem;
-      padding: 2px 8px;
-      border-radius: 999px;
-      background: rgba(0, 0, 0, 0.06);
-      font-weight: 600;
+    .service-card h3 {
+      font-size: 1.14rem;
+      margin-bottom: 8px;
     }
 
-    .mode-card p {
-      font-size: 0.88rem;
-      color: var(--muted);
-      line-height: 1.6;
+    .reg-style h3 {
+      color: #7c5446;
+    }
+
+    .ask-style h3 {
+      color: var(--primary-dark);
+    }
+
+    .service-card p {
+      font-size: 0.92rem;
+      color: var(--ink);
+      line-height: 1.7;
+    }
+
+    .service-card .btn {
+      text-align: center;
+      width: 100%;
     }
 
     .privacy-note {
@@ -441,46 +443,8 @@
       border-left: 4px solid var(--primary);
       padding: 14px 16px;
       border-radius: 10px;
-      font-size: 0.88rem;
-      color: var(--ink);
-    }
-
-    .form-wrap {
-      background: var(--bg);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 12px;
-    }
-
-    .form-header-bar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 4px 6px 10px;
       font-size: 0.9rem;
-      font-weight: 700;
-      color: var(--primary-dark);
-    }
-
-    .form-wrap iframe {
-      width: 100%;
-      min-height: 620px;
-      border: 0;
-      border-radius: 10px;
-      background: #fff;
-      display: block;
-    }
-
-    .form-fallback {
-      margin-top: 8px;
-      text-align: center;
-      font-size: 0.85rem;
-      color: var(--muted);
-    }
-
-    .form-fallback a {
-      color: var(--primary-dark);
-      text-decoration: underline;
+      color: var(--ink);
     }
 
     footer {
@@ -553,11 +517,10 @@
         padding: 28px 20px;
       }
       .ask-box {
-        grid-template-columns: 1fr;
         padding: 20px;
       }
-      .form-wrap iframe {
-        min-height: 660px;
+      .form-cards-grid {
+        grid-template-columns: 1fr;
       }
     }
   </style>
@@ -587,8 +550,8 @@
         白天上班、實習或準備檢定，晚上接著上課，身體很容易累。這裡整理了進修部同學最常遇到的健檢紅字、作息飲食與視力保健重點，也提供健康中心線上掛號與一對一私密提問管道。
       </p>
       <div class="hero-actions">
-        <a class="btn btn-warm" href="#ask" id="heroRegBtn">健康中心線上掛號</a>
-        <a class="btn btn-primary" href="#ask" id="heroAskBtn">私密問健檢問題</a>
+        <a class="btn btn-warm" href="https://docs.google.com/forms/d/18BsmP1x23uTOWdgbzp5qnWGU3iuKcU0jmy03f_2O4t8/viewform" target="_blank" rel="noopener">健康中心線上掛號 ↗</a>
+        <a class="btn btn-primary" href="https://docs.google.com/forms/d/e/1FAIpQLSfhCvb4vP88kijb_1qFNSZLsN5yFTp_qzCoxjGNNemfE6Vl_A/viewform" target="_blank" rel="noopener">私密問健檢問題 ↗</a>
         <a class="btn btn-secondary" href="#guides">先看衛教新知</a>
       </div>
     </section>
@@ -629,46 +592,35 @@
     <section id="ask">
       <div class="section-head">
         <h2>健康中心線上掛號與私密提問箱</h2>
-        <p>點選左側服務項目，即可直接在右側表單填寫送出，網頁上不會公開任何紀錄。</p>
+        <p>請依需求點選下方按鈕，系統將另開新分頁開啟 Google 表單填寫，網頁上不會公開任何紀錄。</p>
       </div>
       <div class="ask-box">
-        <div>
-          <div class="mode-switch">
-            <button type="button" class="mode-card active-reg" id="tabRegBtn">
-              <div class="mode-card-title">
-                <span>🩺 進修部健康中心掛號表單</span>
-                <span class="mode-badge">傷病登記</span>
-              </div>
-              <p>身體不適或受傷需前往行政大樓 4 樓健康中心處理時，填寫日期、班級（101–303）、座號、姓名、到達時間與傷病情形。</p>
-            </button>
-
-            <button type="button" class="mode-card" id="tabAskBtn">
-              <div class="mode-card-title">
-                <span>💬 一對一私密健康提問箱</span>
-                <span class="mode-badge">健檢諮詢</span>
-              </div>
-              <p>想詢問健檢報告紅字、複檢疑問或保健問題時使用，可選擇匿名或留下聯絡方式由護理師一對一回覆。</p>
-            </button>
+        <div class="form-cards-grid">
+          <div class="service-card reg-style">
+            <div>
+              <span class="service-badge">傷病登記・另開分頁</span>
+              <h3>🩺 進修部健康中心掛號表單</h3>
+              <p>
+                身體不適或受傷需前往行政大樓 4 樓健康中心處理時使用。請填寫<strong>日期（民國年月日）、班級（101–303）、座號、姓名、到達時間與傷病情形</strong>，方便護理師提前準備。
+              </p>
+            </div>
+            <a class="btn btn-warm" href="https://docs.google.com/forms/d/18BsmP1x23uTOWdgbzp5qnWGU3iuKcU0jmy03f_2O4t8/viewform" target="_blank" rel="noopener">開啟健康中心掛號表單 ↗</a>
           </div>
 
-          <div class="privacy-note">
-            <strong>隱私與安全提醒：</strong>所有掛號與提問內容僅供健康中心護理師查看與回覆，<strong>絕不會公開顯示於網頁上</strong>。請勿填寫身分證字號；本網站提供衛教參考，不取代醫師診斷。
+          <div class="service-card ask-style">
+            <div>
+              <span class="service-badge">健檢諮詢・另開分頁</span>
+              <h3>💬 一對一私密健康提問箱</h3>
+              <p>
+                想詢問健檢報告紅字、複檢注意事項或日常保健疑問時使用。可選擇完全匿名或留下聯絡方式，由健康中心護理師一對一私密回覆。
+              </p>
+            </div>
+            <a class="btn btn-primary" href="https://docs.google.com/forms/d/e/1FAIpQLSfhCvb4vP88kijb_1qFNSZLsN5yFTp_qzCoxjGNNemfE6Vl_A/viewform" target="_blank" rel="noopener">開啟私密健康提問表單 ↗</a>
           </div>
         </div>
 
-        <div class="form-wrap">
-          <div class="form-header-bar">
-            <span id="currentFormLabel">目前顯示：進修部健康中心掛號表單</span>
-          </div>
-          <iframe
-            id="embeddedFormFrame"
-            src="https://docs.google.com/forms/d/18BsmP1x23uTOWdgbzp5qnWGU3iuKcU0jmy03f_2O4t8/viewform?embedded=true"
-            title="進修部健康中心掛號表單"
-            loading="lazy"
-          >載入中…</iframe>
-          <p class="form-fallback">
-            若手機無法顯示上方表單，請<a id="fallbackFormLink" href="https://docs.google.com/forms/d/18BsmP1x23uTOWdgbzp5qnWGU3iuKcU0jmy03f_2O4t8/viewform" target="_blank" rel="noopener">點這裡另開新視窗填寫</a>
-          </p>
+        <div class="privacy-note">
+          <strong>隱私與安全提醒：</strong>兩個表單送出後僅傳送至健康中心後台試算表，供護理師查看與處理，<strong>絕不會公開顯示於網頁上</strong>。請勿填寫身分證字號；本網站提供衛教參考，不取代醫師診斷。
         </div>
       </div>
     </section>
@@ -702,52 +654,6 @@
 
   <script>
     const SHEET_ID = "1KyYemQ1GDQHIKiFIaSubxH-O4e28N_OUYtFz8mSsdfA";
-    const REG_EMBED_URL = "https://docs.google.com/forms/d/18BsmP1x23uTOWdgbzp5qnWGU3iuKcU0jmy03f_2O4t8/viewform?embedded=true";
-    const REG_DIRECT_URL = "https://docs.google.com/forms/d/18BsmP1x23uTOWdgbzp5qnWGU3iuKcU0jmy03f_2O4t8/viewform";
-    const ASK_EMBED_URL = "https://docs.google.com/forms/d/e/1FAIpQLSfhCvb4vP88kijb_1qFNSZLsN5yFTp_qzCoxjGNNemfE6Vl_A/viewform?embedded=true";
-    const ASK_DIRECT_URL = "https://docs.google.com/forms/d/e/1FAIpQLSfhCvb4vP88kijb_1qFNSZLsN5yFTp_qzCoxjGNNemfE6Vl_A/viewform";
-
-    function switchFormMode(mode) {
-      const tabReg = document.getElementById("tabRegBtn");
-      const tabAsk = document.getElementById("tabAskBtn");
-      const frame = document.getElementById("embeddedFormFrame");
-      const label = document.getElementById("currentFormLabel");
-      const fallback = document.getElementById("fallbackFormLink");
-
-      if (mode === "reg") {
-        tabReg.className = "mode-card active-reg";
-        tabAsk.className = "mode-card";
-        frame.src = REG_EMBED_URL;
-        frame.title = "進修部健康中心掛號表單";
-        label.textContent = "目前顯示：進修部健康中心掛號表單";
-        label.style.color = "#7c5446";
-        fallback.href = REG_DIRECT_URL;
-      } else {
-        tabReg.className = "mode-card";
-        tabAsk.className = "mode-card active-ask";
-        frame.src = ASK_EMBED_URL;
-        frame.title = "一對一私密健康提問箱";
-        label.textContent = "目前顯示：一對一私密健康提問箱";
-        label.style.color = "#526a7d";
-        fallback.href = ASK_DIRECT_URL;
-      }
-    }
-
-    document.getElementById("tabRegBtn").addEventListener("click", function () {
-      switchFormMode("reg");
-    });
-
-    document.getElementById("tabAskBtn").addEventListener("click", function () {
-      switchFormMode("ask");
-    });
-
-    document.getElementById("heroRegBtn").addEventListener("click", function () {
-      switchFormMode("reg");
-    });
-
-    document.getElementById("heroAskBtn").addEventListener("click", function () {
-      switchFormMode("ask");
-    });
 
     const DEFAULT_NOTICES = [
       {
