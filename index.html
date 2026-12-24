@@ -16,6 +16,9 @@
       --accent: #7f96a8;
       --warm: #b5897a;
       --warm-dark: #9c7264;
+      --new-alert: #c85a48;
+      --new-bg: #fdf6f4;
+      --new-border: #e5b8b0;
       --border: #cfd9e2;
       --radius: 16px;
     }
@@ -88,6 +91,18 @@
 
     .nav-links a:hover {
       color: var(--ink);
+    }
+
+    .nav-new-dot {
+      display: inline-block;
+      background: var(--new-alert);
+      color: #fff;
+      font-size: 0.68rem;
+      font-weight: 700;
+      padding: 1px 6px;
+      border-radius: 999px;
+      margin-left: 4px;
+      vertical-align: middle;
     }
 
     main {
@@ -183,6 +198,10 @@
     .section-head h2 {
       font-size: 1.4rem;
       margin-bottom: 4px;
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
     }
 
     .section-head p {
@@ -195,6 +214,50 @@
       border: 1px solid var(--border);
       border-radius: 20px;
       padding: 24px;
+    }
+
+    /* 最新更新醒目提示橫幅 */
+    .new-update-banner {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      background: var(--new-bg);
+      border: 1.5px solid var(--new-border);
+      border-left: 5px solid var(--new-alert);
+      border-radius: 14px;
+      padding: 12px 16px;
+      margin-bottom: 16px;
+    }
+
+    .new-update-banner.show {
+      display: flex;
+    }
+
+    .banner-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      font-size: 0.93rem;
+      color: #6b2f26;
+    }
+
+    .banner-link {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--new-alert);
+      background: #fff;
+      border: 1px solid var(--new-border);
+      padding: 4px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+
+    .banner-link:hover {
+      background: var(--new-alert);
+      color: #fff;
     }
 
     .filter-bar {
@@ -233,9 +296,9 @@
       background: var(--bg);
       border: 1px solid var(--border);
       border-radius: 12px;
-      padding: 12px 16px;
+      padding: 13px 16px;
       cursor: pointer;
-      transition: border-color 0.2s ease, background 0.2s ease;
+      transition: border-color 0.2s ease, background 0.2s ease, transform 0.15s ease;
     }
 
     .notice-item:hover {
@@ -243,11 +306,49 @@
       background: #f3f6f9;
     }
 
+    /* 最新公告醒目樣式 */
+    .notice-item.is-new {
+      background: var(--new-bg);
+      border: 1.5px solid var(--new-border);
+      border-left: 5px solid var(--new-alert);
+      box-shadow: 0 4px 14px rgba(200, 90, 72, 0.08);
+    }
+
+    .notice-item.is-new:hover {
+      background: #fbeee9;
+      border-color: var(--new-alert);
+    }
+
     .notice-left {
       display: flex;
       align-items: center;
       gap: 10px;
       flex-wrap: wrap;
+    }
+
+    .new-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: var(--new-alert);
+      color: #fff;
+      font-size: 0.74rem;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      padding: 2px 9px;
+      border-radius: 999px;
+      animation: newPulse 2.2s infinite ease-in-out;
+    }
+
+    @keyframes newPulse {
+      0%, 100% {
+        transform: scale(1);
+        box-shadow: 0 0 0 0 rgba(200, 90, 72, 0.45);
+      }
+      50% {
+        transform: scale(1.04);
+        box-shadow: 0 0 0 5px rgba(200, 90, 72, 0);
+      }
     }
 
     .notice-tag {
@@ -275,10 +376,20 @@
       font-size: 0.96rem;
     }
 
+    .notice-item.is-new .notice-title {
+      font-weight: 700;
+      color: #3d1d18;
+    }
+
     .notice-arrow {
       font-size: 0.85rem;
       color: var(--primary-dark);
       white-space: nowrap;
+      font-weight: 600;
+    }
+
+    .notice-item.is-new .notice-arrow {
+      color: var(--new-alert);
     }
 
     .sync-hint {
@@ -533,7 +644,7 @@
         <span>士商99號出口</span>
       </a>
       <nav class="nav-links">
-        <a href="#notices">即時布告欄</a>
+        <a href="#notices">即時布告欄<span class="nav-new-dot" id="navNewBadge" style="display:none;">NEW</span></a>
         <a href="#guides">衛教新知</a>
         <a href="#faq">匿名問答</a>
         <a href="#ask">線上掛號與提問</a>
@@ -558,10 +669,21 @@
 
     <section id="notices">
       <div class="section-head">
-        <h2>即時布告欄（最新消息 / 最新各班公告）</h2>
-        <p>點擊任一則公告可查看完整詳細說明。</p>
+        <h2>
+          <span>即時布告欄（最新消息 / 最新各班公告）</span>
+          <span class="new-badge" id="headingNewBadge" style="display:none;">NEW 最新更新</span>
+        </h2>
+        <p>點擊任一則公告可查看完整詳細說明（最新發布與近 7 天更新的公告會標示 NEW 醒目提醒）。</p>
       </div>
       <div class="board-box">
+        <div class="new-update-banner" id="newUpdateBanner">
+          <div class="banner-left">
+            <span class="new-badge">NEW</span>
+            <span id="newBannerText"><strong>最新公告更新：</strong>點擊查看最新通知內容</span>
+          </div>
+          <button type="button" class="banner-link" id="openLatestNoticeBtn">立即查看 ›</button>
+        </div>
+
         <div class="filter-bar" id="noticeFilters">
           <button class="chip active" data-type="all">全部公告</button>
           <button class="chip" data-type="最新消息">最新消息</button>
@@ -654,19 +776,22 @@
 
   <script>
     const SHEET_ID = "1KyYemQ1GDQHIKiFIaSubxH-O4e28N_OUYtFz8mSsdfA";
+    const NEW_DAYS_WINDOW = 7; // 公告日期在 7 天內自動顯示 NEW
 
     const DEFAULT_NOTICES = [
       {
         type: "最新消息",
-        date: "12/23",
+        date: "12/24",
         title: "士商99號出口健康諮詢與線上掛號站正式啟用",
-        detail: "歡迎進修部高一至高三同學多加利用！若有健檢報告紅字疑問，或身體不適需至行政大樓 4 樓健康中心處理，皆可透過本網站線上掛號與私密諮詢。"
+        detail: "歡迎進修部高一至高三同學多加利用！若有健檢報告紅字疑問，或身體不適需至行政大樓 4 樓健康中心處理，皆可透過本網站線上掛號與私密諮詢。",
+        isNew: true
       },
       {
         type: "各班公告",
-        date: "12/23",
+        date: "12/24",
         title: "【101–303班】健康檢查複檢通知單繳交提醒",
-        detail: "收到健檢複檢通知單的同學，請於期限內至合格醫療院所完成複檢，並將醫師蓋章後的複檢回條交回行政大樓 4 樓健康中心（開放時間 14:00–22:00）。"
+        detail: "收到健檢複檢通知單的同學，請於期限內至合格醫療院所完成複檢，並將醫師蓋章後的複檢回條交回行政大樓 4 樓健康中心（開放時間 14:00–22:00）。",
+        isNew: true
       }
     ];
 
@@ -749,6 +874,52 @@
       return str;
     }
 
+    // 判斷公告是否為新公告：
+    // 1. 標題含 [NEW] 或 【NEW】 或試算表第 5 欄標記 NEW
+    // 2. 公告日期在近 7 天內
+    // 3. 若日期無法解析，預設第一則最新公告顯示 NEW
+    function checkIsNewNotice(dateStr, titleStr, flagStr, index) {
+      const combined = (titleStr + " " + flagStr).toUpperCase();
+      if (combined.indexOf("NEW") !== -1 || flagStr === "是" || flagStr === "Y") {
+        return true;
+      }
+      if (dateStr) {
+        const now = new Date();
+        const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+        let parsedDate = null;
+
+        // 支援 2026/12/24 或 2026-12-24
+        const fullMatch = dateStr.match(/^(\d{4})[\/\-](\d{1,2})[\/\-](\d{1,2})/);
+        // 支援 115/12/24 民國年
+        const rocMatch = dateStr.match(/^(1\d{2})[\/\-](\d{1,2})[\/\-](\d{1,2})/);
+        // 支援 12/24 或 12-24
+        const mdMatch = dateStr.match(/^(\d{1,2})[\/\-](\d{1,2})$/);
+
+        if (fullMatch) {
+          parsedDate = new Date(Number(fullMatch[1]), Number(fullMatch[2]) - 1, Number(fullMatch[3]));
+        } else if (rocMatch) {
+          parsedDate = new Date(Number(rocMatch[1]) + 1911, Number(rocMatch[2]) - 1, Number(rocMatch[3]));
+        } else if (mdMatch) {
+          const m = Number(mdMatch[1]) - 1;
+          const d = Number(mdMatch[2]);
+          let y = now.getFullYear();
+          // 處理跨年（例如 1 月看 12 月公告）
+          if (now.getMonth() <= 1 && m >= 10) {
+            y -= 1;
+          }
+          parsedDate = new Date(y, m, d);
+        }
+
+        if (parsedDate && !isNaN(parsedDate.getTime())) {
+          const diffDays = Math.floor((today - parsedDate) / (1000 * 60 * 60 * 24));
+          if (diffDays >= -1 && diffDays <= NEW_DAYS_WINDOW) {
+            return true;
+          }
+        }
+      }
+      return index === 0;
+    }
+
     function openModal(tag, title, body) {
       document.getElementById("modalTag").textContent = tag || "詳細內容";
       document.getElementById("modalTitle").textContent = title || "";
@@ -769,7 +940,38 @@
       if (e.key === "Escape") closeModal();
     });
 
+    function updateNewIndicators() {
+      const newItems = noticesData.filter(function (item) { return item.isNew; });
+      const navDot = document.getElementById("navNewBadge");
+      const headBadge = document.getElementById("headingNewBadge");
+      const banner = document.getElementById("newUpdateBanner");
+      const bannerText = document.getElementById("newBannerText");
+      const openBtn = document.getElementById("openLatestNoticeBtn");
+
+      if (newItems.length > 0) {
+        const latest = newItems[0];
+        navDot.style.display = "inline-block";
+        headBadge.style.display = "inline-flex";
+        banner.classList.add("show");
+        bannerText.innerHTML =
+          "<strong>最新公告提醒（" + escapeHtml(latest.date || "最新") + "）：</strong>" +
+          escapeHtml(latest.title);
+        openBtn.onclick = function () {
+          openModal(
+            latest.type + (latest.date ? "・" + latest.date : ""),
+            latest.title,
+            latest.detail || latest.title
+          );
+        };
+      } else {
+        navDot.style.display = "none";
+        headBadge.style.display = "none";
+        banner.classList.remove("show");
+      }
+    }
+
     function renderNotices() {
+      updateNewIndicators();
       const list = document.getElementById("noticeList");
       list.innerHTML = "";
       const filtered = noticesData.filter(function (item) {
@@ -781,10 +983,12 @@
       }
       filtered.forEach(function (item) {
         const row = document.createElement("div");
-        row.className = "notice-item";
+        row.className = "notice-item" + (item.isNew ? " is-new" : "");
         const isClass = item.type === "各班公告";
+        const newTagHtml = item.isNew ? '<span class="new-badge">NEW</span>' : "";
         row.innerHTML =
           '<div class="notice-left">' +
+            newTagHtml +
             '<span class="notice-tag' + (isClass ? " class-tag" : "") + '">' + escapeHtml(item.type) + '</span>' +
             '<span class="notice-date">' + escapeHtml(item.date) + '</span>' +
             '<span class="notice-title">' + escapeHtml(item.title) + '</span>' +
@@ -903,16 +1107,20 @@
       if (results[0].status === "fulfilled" && results[0].value.length > 0) {
         const rows = results[0].value.filter(function (r) { return r[2] || r[3]; });
         if (rows.length > 0) {
-          noticesData = rows.map(function (r) {
+          noticesData = rows.map(function (r, idx) {
             const rawText = r[2] || "";
             const lines = rawText.split("\n");
-            const title = lines[0] || "公告事項";
+            const rawTitle = lines[0] || "公告事項";
+            const flagCol = r[4] || "";
+            const isNew = checkIsNewNotice(r[1] || "", rawTitle, flagCol, idx);
+            const cleanTitle = rawTitle.replace(/^\[NEW\]\s*/i, "").replace(/^【NEW】\s*/i, "");
             const detail = r[3] ? r[3] : (lines.length > 1 ? lines.slice(1).join("\n") : rawText);
             return {
               type: r[0] || "最新消息",
               date: r[1] || "",
-              title: title,
-              detail: detail
+              title: cleanTitle,
+              detail: detail,
+              isNew: isNew
             };
           });
           renderNotices();
