@@ -348,7 +348,7 @@
 
     .guide-card {
       cursor: pointer;
-      transition: transform 0.15s ease, border-color 0.2s ease;
+      transition: transform 0.15s ease, border-color 0.2s ease, background 0.2s ease;
     }
 
     .guide-card:hover {
@@ -363,26 +363,20 @@
     }
 
     .guide-card.is-new:hover {
+      background: #fbe8e8;
       border-color: var(--new-red);
     }
 
-    .guide-card-top {
+    .card-top-row {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 8px;
       margin-bottom: 10px;
-      flex-wrap: wrap;
     }
 
-    .guide-card-top .card-label {
+    .card-top-row .card-label {
       margin-bottom: 0;
-    }
-
-    .guide-card-meta {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
     }
 
     .card-label {
@@ -608,7 +602,7 @@
       <div class="section-head">
         <h2>
           健康新知與衛教資料
-          <span class="new-pill hidden" id="sectionGuideNewBadge">NEW 最新更新</span>
+          <span class="new-pill hidden" id="sectionGuideNewBadge">NEW 今日更新</span>
         </h2>
       </div>
       <div class="filter-bar" id="guideFilters"></div>
@@ -691,7 +685,7 @@
   <script>
     const SHEET_ID = "1KyYemQ1GDQHIKiFIaSubxH-O4e28N_OUYtFz8mSsdfA";
     const NEW_DAYS_LIMIT = 7;
-    const GUIDE_NEW_DAYS_LIMIT = 0; // 0 = 僅限當日更新自動顯示 NEW（隔日自動消失）
+    const GUIDE_NEW_DAYS_LIMIT = 0;
 
     const DEFAULT_NOTICES = [
       {
@@ -713,30 +707,30 @@
     const DEFAULT_GUIDES = [
       {
         category: "健檢123",
-        date: "",
         title: "健檢123",
         content: "1. 拿到健檢通知單先別慌張：單次數值偏高或偏低，可能受前晚熬夜、空腹時間或緊張影響。
 2. 一對一諮詢：可先至行政大樓 4 樓健康中心由護理師協助說明報告重點。
 3. 依建議科別複檢：請於 3 至 6 個月內（或依通知單期限）帶原報告至門診追蹤，並建立規律作息與均衡飲食習慣。",
+        date: "",
         isNew: false
       },
       {
         category: "膽固醇保健",
-        date: "",
         title: "膽固醇過高怎麼辦？",
         content: "1. 常見原因：除了家族遺傳體質外，進修部同學常因外食油炸物、含糖飲料與宵夜攝取較多導致血脂偏高。
 2. 飲食調整：減少油炸、肥肉、動物內臟與奶油製品，外食優先選擇清蒸、水煮或滷製主菜，多補充燕麥、豆類與深色蔬菜。
 3. 規律運動：每週累積至少 150 分鐘快走、慢跑或騎腳踏車等有氧運動，並依建議定期抽血追蹤。",
+        date: "",
         isNew: false
       },
       {
         category: "尿液檢查異常",
-        date: "",
         title: "尿液檢查有尿蛋白，是怎麼回事呢？",
         content: "1. 姿勢性（直立性）蛋白尿：青少年與年輕族群常見，白天站立活動時出現微量蛋白尿，平躺休息後即消失，多屬良性。
 2. 暫時性／功能性因素：發燒、劇烈運動、水分喝太少、過度疲勞或情緒緊張時，都可能讓單次尿蛋白呈現陽性。
 3. 飲食與生活型態：近期攝取過多高蛋白或重鹹食物也可能影響結果。
 4. 腎臟相關問題：若複檢仍持續陽性，或合併泡泡尿久不散、下肢水腫，請務必至腎臟科進一步檢查。",
+        date: "",
         isNew: false
       }
     ];
@@ -846,7 +840,7 @@
         const today = new Date();
         today.setHours(0, 0, 0, 0);
         parsed.setHours(0, 0, 0, 0);
-        const diffDays = Math.floor((today - parsed) / 86400000);
+        const diffDays = (today - parsed) / 86400000;
         return diffDays >= 0 && diffDays <= GUIDE_NEW_DAYS_LIMIT;
       }
       return false;
@@ -919,20 +913,24 @@
       }
 
       list.innerHTML = "";
-      const filtered = noticesData
-        .filter(function (item) {
-          return currentNoticeFilter === "all" || item.type === currentNoticeFilter;
-        })
+      const filtered = noticesData.filter(function (item) {
+        return currentNoticeFilter === "all" || item.type === currentNoticeFilter;
+      });
+      const sortedNotices = filtered
+        .map(function (item, idx) { return { item: item, idx: idx }; })
         .sort(function (a, b) {
-          if (a.isNew === b.isNew) return 0;
-          return a.isNew ? -1 : 1;
-        });
+          if (a.item.isNew !== b.item.isNew) {
+            return a.item.isNew ? -1 : 1;
+          }
+          return a.idx - b.idx;
+        })
+        .map(function (entry) { return entry.item; });
 
-      if (filtered.length === 0) {
+      if (sortedNotices.length === 0) {
         list.innerHTML = '<div style="color:var(--muted); font-size:0.92rem; padding:8px;">目前此分類尚無公告。</div>';
         return;
       }
-      filtered.forEach(function (item) {
+      sortedNotices.forEach(function (item) {
         const row = document.createElement("div");
         row.className = "notice-item" + (item.isNew ? " is-new" : "");
         const isClass = item.type.indexOf("班") !== -1;
@@ -964,6 +962,15 @@
         }
       });
 
+      const hasAnyNewGuide = guidesData.some(function (g) { return g.isNew; });
+      if (hasAnyNewGuide) {
+        navGuideBadge.classList.remove("hidden");
+        secGuideBadge.classList.remove("hidden");
+      } else {
+        navGuideBadge.classList.add("hidden");
+        secGuideBadge.classList.add("hidden");
+      }
+
       filterBar.innerHTML = "";
       categories.forEach(function (cat) {
         const btn = document.createElement("button");
@@ -976,41 +983,32 @@
         filterBar.appendChild(btn);
       });
 
-      const hasAnyNewGuide = guidesData.some(function (g) { return g.isNew; });
-      if (hasAnyNewGuide) {
-        if (navGuideBadge) navGuideBadge.classList.remove("hidden");
-        if (secGuideBadge) secGuideBadge.classList.remove("hidden");
-      } else {
-        if (navGuideBadge) navGuideBadge.classList.add("hidden");
-        if (secGuideBadge) secGuideBadge.classList.add("hidden");
-      }
-
       grid.innerHTML = "";
-      const filtered = guidesData
-        .filter(function (g) {
-          return currentGuideFilter === "all" || g.category === currentGuideFilter;
-        })
+      const filtered = guidesData.filter(function (g) {
+        return currentGuideFilter === "all" || g.category === currentGuideFilter;
+      });
+      const sortedGuides = filtered
+        .map(function (g, idx) { return { g: g, idx: idx }; })
         .sort(function (a, b) {
-          if (a.isNew === b.isNew) return 0;
-          return a.isNew ? -1 : 1;
-        });
+          if (a.g.isNew !== b.g.isNew) {
+            return a.g.isNew ? -1 : 1;
+          }
+          return a.idx - b.idx;
+        })
+        .map(function (entry) { return entry.g; });
 
-      filtered.forEach(function (g) {
+      sortedGuides.forEach(function (g) {
         const card = document.createElement("article");
         card.className = "card guide-card" + (g.isNew ? " is-new" : "");
         card.innerHTML =
-          '<div class="guide-card-top">' +
+          '<div class="card-top-row">' +
             '<span class="card-label">' + escapeHtml(g.category) + '</span>' +
-            '<span class="guide-card-meta">' +
-              (g.date ? '<span class="notice-date">' + escapeHtml(g.date) + '</span>' : '') +
-              (g.isNew ? '<span class="new-pill">NEW</span>' : '') +
-            '</span>' +
+            (g.isNew ? '<span class="new-pill">NEW</span>' : '') +
           '</div>' +
           '<h3>' + escapeHtml(g.title) + '</h3>' +
-          '<p>點擊閱讀完整內容 ›</p>';
+          '<p>' + (g.date ? escapeHtml(g.date) + ' 更新・' : '') + '點擊閱讀完整內容 ›</p>';
         card.addEventListener("click", function () {
-          const modalCategory = g.category + (g.date ? "・" + g.date + " 更新" : "");
-          openModal(modalCategory, g.title, g.content);
+          openModal(g.category + (g.date ? "・" + g.date : ""), g.title, g.content);
         });
         grid.appendChild(card);
       });
@@ -1098,14 +1096,14 @@
         if (rows.length > 0) {
           guidesData = rows.map(function (r) {
             const rawTitle = r[1] || "";
-            const dateStr = r[3] || "";
+            const guideDate = r[3] || "";
             const manualFlag = r[4] || "";
-            const isNew = checkIsNewGuide(dateStr, rawTitle, manualFlag);
+            const isNew = checkIsNewGuide(guideDate, rawTitle, manualFlag);
             return {
               category: r[0] || "衛教新知",
               title: cleanNewPrefix(rawTitle),
               content: r[2] || "",
-              date: dateStr,
+              date: guideDate,
               isNew: isNew
             };
           });
