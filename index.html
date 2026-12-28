@@ -17,7 +17,7 @@
       --warm: #b5897a;
       --new-red: #c95b53;
       --new-bg: #fdf2f1;
-      --new-border: #eabcb8;
+      --new-border: #eabbb7;
       --border: #cfd9e2;
       --radius: 16px;
     }
@@ -99,34 +99,28 @@
       color: var(--ink);
     }
 
-    @keyframes pulseNew {
-      0%, 100% {
-        transform: scale(1);
-        box-shadow: 0 0 0 0 rgba(201, 91, 83, 0.45);
-      }
-      50% {
-        transform: scale(1.05);
-        box-shadow: 0 0 0 6px rgba(201, 91, 83, 0);
-      }
-    }
-
     .new-pill {
       display: inline-flex;
       align-items: center;
       justify-content: center;
       background: var(--new-red);
       color: #fff;
-      font-size: 0.72rem;
+      font-size: 0.7rem;
       font-weight: 700;
-      padding: 2px 8px;
+      padding: 1px 7px;
       border-radius: 999px;
-      letter-spacing: 0.05em;
-      line-height: 1.3;
+      letter-spacing: 0.04em;
+      line-height: 1.4;
       animation: pulseNew 2s infinite;
     }
 
     .new-pill.hidden {
       display: none;
+    }
+
+    @keyframes pulseNew {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.06); opacity: 0.88; }
     }
 
     main {
@@ -219,16 +213,13 @@
       margin-bottom: 18px;
     }
 
-    .section-title-row {
-      display: flex;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-bottom: 4px;
-    }
-
     .section-head h2 {
       font-size: 1.4rem;
+      margin-bottom: 4px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
     }
 
     .section-head p {
@@ -279,9 +270,9 @@
       background: var(--bg);
       border: 1px solid var(--border);
       border-radius: 12px;
-      padding: 13px 16px;
+      padding: 12px 16px;
       cursor: pointer;
-      transition: border-color 0.2s ease, background 0.2s ease, transform 0.15s ease;
+      transition: border-color 0.2s ease, background 0.2s ease;
     }
 
     .notice-item:hover {
@@ -291,12 +282,12 @@
 
     .notice-item.is-new {
       background: var(--new-bg);
-      border: 1.5px solid var(--new-border);
-      border-left: 5px solid var(--new-red);
+      border-color: var(--new-border);
+      border-left: 4px solid var(--new-red);
     }
 
     .notice-item.is-new:hover {
-      background: #fbe7e5;
+      background: #fbe8e6;
       border-color: var(--new-red);
     }
 
@@ -332,20 +323,15 @@
       font-size: 0.96rem;
     }
 
-    .notice-item.is-new .notice-title {
-      color: #7d2c26;
-      font-weight: 700;
-    }
-
     .notice-arrow {
       font-size: 0.85rem;
       color: var(--primary-dark);
       white-space: nowrap;
-      font-weight: 600;
     }
 
     .notice-item.is-new .notice-arrow {
       color: var(--new-red);
+      font-weight: 600;
     }
 
     .sync-hint {
@@ -429,14 +415,14 @@
       color: var(--muted);
     }
 
-    .service-grid {
+    .dual-forms {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      grid-template-columns: 1fr 1fr;
       gap: 18px;
       margin-bottom: 16px;
     }
 
-    .service-card {
+    .action-card {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 20px;
@@ -447,21 +433,21 @@
       gap: 16px;
     }
 
-    .service-card.reg-highlight {
-      background: #f5efec;
-      border-color: #dfd3cd;
+    .action-card.warm-card {
+      background: #f4eeeb;
+      border-color: #dfd2cc;
     }
 
-    .service-card h3 {
+    .action-card h3 {
       font-size: 1.12rem;
       margin-bottom: 8px;
     }
 
-    .service-card.reg-highlight h3 {
+    .action-card.warm-card h3 {
       color: #7c5446;
     }
 
-    .service-card p {
+    .action-card p {
       font-size: 0.93rem;
       color: var(--muted);
     }
@@ -545,6 +531,9 @@
       .hero {
         padding: 28px 20px;
       }
+      .dual-forms {
+        grid-template-columns: 1fr;
+      }
     }
   </style>
 </head>
@@ -553,7 +542,7 @@
     <div class="nav">
       <a class="brand" href="#top">
         <span class="exit-badge">EXIT 99</span>
-        <span>士商99號出口</span>
+        <span id="brandTitle">士商99號出口</span>
       </a>
       <nav class="nav-links">
         <a href="#board">即時布告欄 <span class="new-pill" id="navNewBadge">NEW</span></a>
@@ -573,19 +562,19 @@
         白天上班、實習或準備檢定，晚上接著上課，身體很容易累。這裡整理了進修部同學最常遇到的健檢紅字、作息飲食與視力保健重點，也提供健康中心線上掛號與一對一私密提問管道。
       </p>
       <div class="hero-actions">
-        <a class="btn btn-warm" href="https://docs.google.com/forms/d/18BsmP1x23uTOWdgbzp5qnWGU3iuKcU0jmy03f_2O4t8/viewform" target="_blank" rel="noopener">健康中心線上掛號 ↗</a>
-        <a class="btn btn-primary" href="https://docs.google.com/forms/d/e/1FAIpQLSfhCvb4vP88kijb_1qFNSZLsN5yFTp_qzCoxjGNNemfE6Vl_A/viewform" target="_blank" rel="noopener">私密問健檢問題 ↗</a>
-        <a class="btn btn-secondary" href="#guides">先看衛教新知</a>
+        <a class="btn btn-warm" id="heroBtnReg" href="https://docs.google.com/forms/d/18BsmP1x23uTOWdgbzp5qnWGU3iuKcU0jmy03f_2O4t8/viewform" target="_blank" rel="noopener">健康中心線上掛號 ↗</a>
+        <a class="btn btn-primary" id="heroBtnAsk" href="https://docs.google.com/forms/d/e/1FAIpQLSfhCvb4vP88kijb_1qFNSZLsN5yFTp_qzCoxjGNNemfE6Vl_A/viewform" target="_blank" rel="noopener">私密問健檢問題 ↗</a>
+        <a class="btn btn-secondary" id="heroBtnGuide" href="#guides">先看衛教新知</a>
       </div>
     </section>
 
     <section id="board">
       <div class="section-head">
-        <div class="section-title-row">
-          <h2>即時布告欄（最新消息 / 最新各班公告）</h2>
-          <span class="new-pill" id="sectionNewBadge">NEW 最新更新</span>
-        </div>
-        <p>點擊任一則公告可查看完整詳細說明（最新發布與近 7 天更新的公告會顯示 NEW 醒目提醒）。</p>
+        <h2>
+          <span>即時布告欄（最新消息 / 最新各班公告）</span>
+          <span class="new-pill" id="boardTitleNewBadge">NEW 最新更新</span>
+        </h2>
+        <p>點擊任一則公告可查看完整詳細說明（最新发布與近 7 天更新的公告會顯示 NEW 醒目提醒）。</p>
       </div>
       <div class="board-box">
         <div class="filter-bar" id="noticeFilters"></div>
@@ -614,37 +603,38 @@
     <section id="ask">
       <div class="section-head">
         <h2>健康中心線上掛號與私密提問箱</h2>
-        <p>點擊下方按鈕將另開新分頁填寫表單，資料直接傳送至健康中心後台，網頁上不會公開任何紀錄。</p>
+        <p id="askSectionDesc">點擊下方按鈕將另開新分頁填寫表單，資料直接傳送至健康中心後台，網頁上不會公開任何紀錄。</p>
       </div>
-
-      <div class="service-grid">
-        <div class="service-card reg-highlight">
+      <div class="dual-forms">
+        <div class="action-card warm-card">
           <div>
-            <h3>🩺 進修部健康中心掛號表單</h3>
-            <p>
-              身體不適或受傷需前往行政大樓 4 樓健康中心處理時，請先填寫掛號表單（包含<strong>日期民國年月日、班級 101–303、座號、姓名、到達時間 14:00–22:00 與傷病情形</strong>），方便護理師提前準備。
+            <span class="card-label" style="background:#e7d5ce; color:#7c5446;">傷病處理專用</span>
+            <h3 id="regCardTitle">🩺 進修部健康中心掛號表單</h3>
+            <p id="regCardDesc">
+              身體不適或受傷需前往行政大樓 4 樓健康中心處理時，請點下方按鈕另開新分頁填寫（包含日期民國年月日、班級 101–303、座號、姓名、到達時間與傷病情形）。
             </p>
           </div>
           <div>
-            <a class="btn btn-warm" href="https://docs.google.com/forms/d/18BsmP1x23uTOWdgbzp5qnWGU3iuKcU0jmy03f_2O4t8/viewform" target="_blank" rel="noopener">開啟健康中心掛號表單 ↗</a>
+            <a class="btn btn-warm" id="regCardBtn" href="https://docs.google.com/forms/d/18BsmP1x23uTOWdgbzp5qnWGU3iuKcU0jmy03f_2O4t8/viewform" target="_blank" rel="noopener">開啟健康中心掛號表單 ↗</a>
           </div>
         </div>
 
-        <div class="service-card">
+        <div class="action-card">
           <div>
-            <h3>💬 一對一私密健康提問箱</h3>
-            <p>
-              健檢報告出現紅字、不確定該看哪一科，或有作息、視力、飲食保健疑問想問護理師，可透過私密提問表單留言（可完全匿名或留下聯絡方式）。
+            <span class="card-label">匿名健檢諮詢</span>
+            <h3 id="askCardTitle">💬 一對一私密健康提問箱</h3>
+            <p id="askCardDesc">
+              健檢報告出現紅字、想問視力、睡眠或飲食保健問題，可點下方按鈕另開新分頁匿名留言，由健康中心護理師一對一為你解答。
             </p>
           </div>
           <div>
-            <a class="btn btn-primary" href="https://docs.google.com/forms/d/e/1FAIpQLSfhCvb4vP88kijb_1qFNSZLsN5yFTp_qzCoxjGNNemfE6Vl_A/viewform" target="_blank" rel="noopener">開啟私密健康提問表單 ↗</a>
+            <a class="btn btn-primary" id="askCardBtn" href="https://docs.google.com/forms/d/e/1FAIpQLSfhCvb4vP88kijb_1qFNSZLsN5yFTp_qzCoxjGNNemfE6Vl_A/viewform" target="_blank" rel="noopener">開啟私密健康提問表單 ↗</a>
           </div>
         </div>
       </div>
 
-      <div class="privacy-note">
-        <strong>隱私與安全提醒：</strong>兩份表單送出的資料僅供健康中心護理師查看與回覆，<strong>絕不會公開顯示於網頁上</strong>。請勿填寫身分證字號；本網站提供衛教參考，不取代醫師診斷。
+      <div class="privacy-note" id="privacyNoteText">
+        <strong>隱私與安全提醒：</strong>兩份表單皆另開新視窗填寫，送出內容僅供健康中心護理師查看與回覆，<strong>絕不會公開顯示於網頁上</strong>。請勿填寫身分證字號；本網站提供衛教參考，不取代醫師診斷。
       </div>
     </section>
 
@@ -677,22 +667,24 @@
 
   <script>
     const SHEET_ID = "1KyYemQ1GDQHIKiFIaSubxH-O4e28N_OUYtFz8mSsdfA";
-    const NEW_DAYS_WINDOW = 7;
+    const NEW_DAYS_LIMIT = 7;
 
     const DEFAULT_NOTICES = [
       {
         type: "最新消息",
         date: "12/28",
+        rawDate: null,
+        forceNew: true,
         title: "士商99號出口健康諮詢與線上掛號站正式啟用",
-        detail: "歡迎進修部高一至高三同學多加利用！若有健檢報告紅字疑問，或身體不適需至行政大樓 4 樓健康中心處理，皆可透過本網站線上掛號與私密諮詢。",
-        isNew: true
+        detail: "歡迎進修部高一至高三同學多加利用！若有健檢報告紅字疑問，或身體不適需至行政大樓 4 樓健康中心處理，皆可點擊按鈕另開表單線上掛號與私密諮詢。"
       },
       {
         type: "各班公告",
         date: "12/28",
+        rawDate: null,
+        forceNew: false,
         title: "【101–303班】健康檢查複檢通知單繳交提醒",
-        detail: "收到健檢複檢通知單的同學，請於期限內至合格醫療院所完成複檢，並將醫師蓋章後的複檢回條交回行政大樓 4 樓健康中心（開放時間 14:00–22:00）。",
-        isNew: true
+        detail: "收到健檢複檢通知單的同學，請於期限內至合格醫療院所完成複檢，並將醫師蓋章後的複檢回條交回行政大樓 4 樓健康中心（開放時間 14:00–22:00）。"
       }
     ];
 
@@ -767,60 +759,44 @@
       return str;
     }
 
-    function parseNoticeDate(dateStr) {
-      if (!dateStr) return null;
-      const now = new Date();
-      let y = now.getFullYear();
-      let m = null;
-      let d = null;
-
-      const ymdMatch = dateStr.match(/(\d{3,4})[\/\-年](\d{1,2})[\/\-月](\d{1,2})/);
-      if (ymdMatch) {
-        let rawY = Number(ymdMatch[1]);
-        y = rawY < 1911 ? rawY + 1911 : rawY;
-        m = Number(ymdMatch[2]);
-        d = Number(ymdMatch[3]);
-      } else {
-        const mdMatch = dateStr.match(/(\d{1,2})[\/\-月](\d{1,2})/);
-        if (mdMatch) {
-          m = Number(mdMatch[1]);
-          d = Number(mdMatch[2]);
-          if (now.getMonth() === 0 && m === 12) {
-            y = y - 1;
-          }
+    function parseNoticeDate(cell, formattedStr) {
+      if (cell && typeof cell.v === "string") {
+        const dm = cell.v.match(/^Date\((\d+),(\d+),(\d+)/);
+        if (dm) {
+          return new Date(Number(dm[1]), Number(dm[2]), Number(dm[3]));
         }
       }
-      if (!m || !d) return null;
-      const parsed = new Date(y, m - 1, d);
-      return isNaN(parsed.getTime()) ? null : parsed;
+      if (!formattedStr) return null;
+      const now = new Date();
+      let y = now.getFullYear();
+      const fullMatch = formattedStr.match(/(\d{3,4})[\/\-.年](\d{1,2})[\/\-.月](\d{1,2})/);
+      if (fullMatch) {
+        let yr = Number(fullMatch[1]);
+        if (yr < 1911) yr += 1911;
+        return new Date(yr, Number(fullMatch[2]) - 1, Number(fullMatch[3]));
+      }
+      const mdMatch = formattedStr.match(/(\d{1,2})[\/\-.月](\d{1,2})/);
+      if (mdMatch) {
+        const m = Number(mdMatch[1]) - 1;
+        const d = Number(mdMatch[2]);
+        const candidate = new Date(y, m, d);
+        if (candidate - now > 180 * 86400000) {
+          candidate.setFullYear(y - 1);
+        }
+        return candidate;
+      }
+      return null;
     }
 
-    function checkIsNewNotice(rawTitle, dateStr, flagCol, index) {
-      const flag = String(flagCol || "").trim().toUpperCase();
-      if (flag === "NEW" || flag === "是" || flag === "TRUE" || flag === "1") return true;
-      if (flag === "否" || flag === "FALSE" || flag === "0") return false;
-      if (/^(\[NEW\]|【NEW】)/i.test(rawTitle.trim())) return true;
-
-      const parsedDate = parseNoticeDate(dateStr);
-      if (parsedDate) {
-        const today = new Date();
-        today.setHours(0, 0, 0, 0);
-        const diffDays = (today.getTime() - parsedDate.getTime()) / (1000 * 60 * 60 * 24);
-        return diffDays >= -3 && diffDays <= NEW_DAYS_WINDOW;
+    function isNoticeNew(item, index) {
+      if (item.forceNew) return true;
+      if (item.rawDate instanceof Date && !isNaN(item.rawDate)) {
+        const now = new Date();
+        const todayStart = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+        const diffDays = (todayStart - item.rawDate) / 86400000;
+        return diffDays >= -1 && diffDays <= NEW_DAYS_LIMIT;
       }
       return index === 0;
-    }
-
-    function cleanNewPrefix(title) {
-      return String(title || "").replace(/^(\[NEW\]|【NEW】)\s*/i, "");
-    }
-
-    function escapeHtml(str) {
-      return String(str || "")
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;");
     }
 
     function openModal(tag, title, body) {
@@ -848,51 +824,57 @@
       const list = document.getElementById("noticeList");
 
       const types = ["all"];
-      noticesData.forEach(function (item) {
-        if (item.type && types.indexOf(item.type) === -1) {
-          types.push(item.type);
+      noticesData.forEach(function (n) {
+        if (n.type && types.indexOf(n.type) === -1) {
+          types.push(n.type);
         }
       });
 
       filterBar.innerHTML = "";
-      types.forEach(function (t) {
+      types.forEach(function (tp) {
         const btn = document.createElement("button");
-        btn.className = "chip" + (currentNoticeFilter === t ? " active" : "");
-        btn.textContent = t === "all" ? "全部公告" : t;
+        btn.className = "chip" + (currentNoticeFilter === tp ? " active" : "");
+        btn.textContent = tp === "all" ? "全部公告" : tp;
         btn.addEventListener("click", function () {
-          currentNoticeFilter = t;
+          currentNoticeFilter = tp;
           renderNotices();
         });
         filterBar.appendChild(btn);
       });
 
-      const newItems = noticesData.filter(function (n) { return n.isNew; });
-      const navBadge = document.getElementById("navNewBadge");
-      const secBadge = document.getElementById("sectionNewBadge");
+      list.innerHTML = "";
+      const enriched = noticesData.map(function (item, idx) {
+        return Object.assign({}, item, { _isNew: isNoticeNew(item, idx) });
+      });
 
-      if (newItems.length > 0) {
-        navBadge.classList.remove("hidden");
-        secBadge.classList.remove("hidden");
+      const hasAnyNew = enriched.some(function (x) { return x._isNew; });
+      const navBadge = document.getElementById("navNewBadge");
+      const titleBadge = document.getElementById("boardTitleNewBadge");
+      if (hasAnyNew) {
+        if (navBadge) navBadge.classList.remove("hidden");
+        if (titleBadge) titleBadge.classList.remove("hidden");
       } else {
-        navBadge.classList.add("hidden");
-        secBadge.classList.add("hidden");
+        if (navBadge) navBadge.classList.add("hidden");
+        if (titleBadge) titleBadge.classList.add("hidden");
       }
 
-      list.innerHTML = "";
-      const filtered = noticesData.filter(function (item) {
+      const filtered = enriched.filter(function (item) {
         return currentNoticeFilter === "all" || item.type === currentNoticeFilter;
       });
+
       if (filtered.length === 0) {
         list.innerHTML = '<div style="color:var(--muted); font-size:0.92rem; padding:8px;">目前此分類尚無公告。</div>';
         return;
       }
+
       filtered.forEach(function (item) {
         const row = document.createElement("div");
-        row.className = "notice-item" + (item.isNew ? " is-new" : "");
-        const isClass = item.type.indexOf("班") !== -1 || item.type.indexOf("高") !== -1;
+        row.className = "notice-item" + (item._isNew ? " is-new" : "");
+        const isClass = item.type && item.type.indexOf("班") !== -1;
+        const newBadgeHtml = item._isNew ? '<span class="new-pill">NEW</span>' : '';
         row.innerHTML =
           '<div class="notice-left">' +
-            (item.isNew ? '<span class="new-pill">NEW</span>' : '') +
+            newBadgeHtml +
             '<span class="notice-tag' + (isClass ? ' class-tag' : '') + '">' + escapeHtml(item.type) + '</span>' +
             '<span class="notice-date">' + escapeHtml(item.date) + '</span>' +
             '<span class="notice-title">' + escapeHtml(item.title) + '</span>' +
@@ -969,6 +951,14 @@
       });
     }
 
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
     function fetchSheetTab(sheetName) {
       const url = "https://docs.google.com/spreadsheets/d/" + SHEET_ID +
         "/gviz/tq?tqx=out:json&headers=1&sheet=" + encodeURIComponent(sheetName) +
@@ -981,7 +971,9 @@
           const json = JSON.parse(match[1]);
           if (!json.table || !json.table.rows) return [];
           return json.table.rows.map(function (r) {
-            return (r.c || []).map(formatSheetCell);
+            const rawCells = r.c || [];
+            const formatted = rawCells.map(formatSheetCell);
+            return { formatted: formatted, rawCells: rawCells };
           });
         });
     }
@@ -999,21 +991,33 @@
       fetchSheetTab("網站設定")
     ]).then(function (results) {
       if (results[0].status === "fulfilled" && results[0].value.length > 0) {
-        const rows = results[0].value.filter(function (r) { return r[0] || r[2]; });
+        const rows = results[0].value.filter(function (row) {
+          const r = row.formatted;
+          return r[0] || r[2];
+        });
         if (rows.length > 0) {
-          noticesData = rows.map(function (r, idx) {
+          noticesData = rows.map(function (row) {
+            const r = row.formatted;
             const rawText = r[2] || "";
             const lines = rawText.split("\n");
-            const rawTitle = lines[0] || "公告事項";
-            const isNew = checkIsNewNotice(rawTitle, r[1] || "", r[4] || "", idx);
-            const title = cleanNewPrefix(rawTitle);
-            const detail = r[3] ? r[3] : (lines.length > 1 ? lines.slice(1).join("\n") : title);
+            let title = lines[0] || "公告事項";
+            let forceNew = false;
+            if (/^(\[NEW\]|【NEW】|NEW[:：\s])/i.test(title)) {
+              forceNew = true;
+              title = title.replace(/^(\[NEW\]|【NEW】|NEW[:：\s])\s*/i, "");
+            }
+            if (r[4] && /^(new|是|true|1|y)$/i.test(r[4].trim())) {
+              forceNew = true;
+            }
+            const detail = r[3] ? r[3] : (lines.length > 1 ? lines.slice(1).join("\n") : rawText);
+            const rawDate = parseNoticeDate(row.rawCells[1], r[1]);
             return {
               type: r[0] || "最新消息",
               date: r[1] || "",
+              rawDate: rawDate,
+              forceNew: forceNew,
               title: title,
-              detail: detail,
-              isNew: isNew
+              detail: detail
             };
           });
           renderNotices();
@@ -1022,9 +1026,10 @@
       }
 
       if (results[1].status === "fulfilled" && results[1].value.length > 0) {
-        const rows = results[1].value.filter(function (r) { return r[1]; });
+        const rows = results[1].value.filter(function (row) { return row.formatted[1]; });
         if (rows.length > 0) {
-          guidesData = rows.map(function (r) {
+          guidesData = rows.map(function (row) {
+            const r = row.formatted;
             return {
               category: r[0] || "衛教新知",
               title: r[1],
@@ -1037,29 +1042,52 @@
       }
 
       if (results[2].status === "fulfilled" && results[2].value.length > 0) {
-        const rows = results[2].value.filter(function (r) { return r[0] && r[1]; });
+        const rows = results[2].value.filter(function (row) { return row.formatted[0] && row.formatted[1]; });
         if (rows.length > 0) {
-          renderFaqs(rows.map(function (r) { return { q: r[0], a: r[1] }; }));
+          renderFaqs(rows.map(function (row) {
+            return { q: row.formatted[0], a: row.formatted[1] };
+          }));
         }
       }
 
       if (results[3].status === "fulfilled" && results[3].value.length > 0) {
-        const rows = results[3].value.filter(function (r) { return r[1]; });
+        const rows = results[3].value.filter(function (row) { return row.formatted[1]; });
         if (rows.length > 0) {
-          renderResources(rows.map(function (r) {
+          renderResources(rows.map(function (row) {
+            const r = row.formatted;
             return { tag: r[0] || "資源資訊", title: r[1], content: r[2] || "" };
           }));
         }
       }
 
       if (results[4].status === "fulfilled" && results[4].value.length > 0) {
-        results[4].value.forEach(function (r) {
-          const key = r[0];
-          const val = r[1];
+        results[4].value.forEach(function (row) {
+          const key = (row.formatted[0] || "").trim();
+          const val = (row.formatted[1] || "").trim();
           if (!key || !val) return;
+          if (key === "網站名稱" || key === "品牌標題") document.getElementById("brandTitle").textContent = val;
           if (key === "小標籤") document.getElementById("heroTag").textContent = val;
           if (key === "主標題") document.getElementById("heroTitle").textContent = val;
           if (key === "副標說明") document.getElementById("heroDesc").textContent = val;
+          if (key === "掛號按鈕文字" || key === "第一按鈕文字" || key === "第一個按鈕") {
+            document.getElementById("heroBtnReg").textContent = val;
+          }
+          if (key === "主按鈕文字" || key === "第二按鈕文字" || key === "提問按鈕文字") {
+            document.getElementById("heroBtnAsk").textContent = val;
+          }
+          if (key === "次按鈕文字" || key === "第三按鈕文字" || key === "衛教按鈕文字") {
+            document.getElementById("heroBtnGuide").textContent = val;
+          }
+          if (key === "掛號表單網址") {
+            document.getElementById("heroBtnReg").href = val;
+            document.getElementById("regCardBtn").href = val;
+          }
+          if (key === "提問表單網址") {
+            document.getElementById("heroBtnAsk").href = val;
+            document.getElementById("askCardBtn").href = val;
+          }
+          if (key === "提問箱說明") document.getElementById("askSectionDesc").textContent = val;
+          if (key === "隱私提醒") document.getElementById("privacyNoteText").innerHTML = val;
           if (key === "頁尾文字") document.getElementById("footerText").textContent = val;
         });
       }
