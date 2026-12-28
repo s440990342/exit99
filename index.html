@@ -356,6 +356,35 @@
       border-color: var(--primary);
     }
 
+    .guide-card.is-new {
+      background: var(--new-bg);
+      border-color: #e7b8b8;
+      border-top: 4px solid var(--new-red);
+    }
+
+    .guide-card.is-new:hover {
+      border-color: var(--new-red);
+    }
+
+    .guide-card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+
+    .guide-card-top .card-label {
+      margin-bottom: 0;
+    }
+
+    .guide-card-meta {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
     .card-label {
       display: inline-block;
       font-size: 0.78rem;
@@ -536,7 +565,7 @@
       </a>
       <nav class="nav-links">
         <a href="#board">即時布告欄 <span class="new-pill" id="navNewBadge">NEW</span></a>
-        <a href="#guides">衛教新知</a>
+        <a href="#guides">衛教新知 <span class="new-pill hidden" id="navGuideNewBadge">NEW</span></a>
         <a href="#faq">匿名問答</a>
         <a href="#ask">線上掛號與提問</a>
         <a href="#resources">校內外資源</a>
@@ -577,7 +606,10 @@
 
     <section id="guides">
       <div class="section-head">
-        <h2>健康新知與衛教資料</h2>
+        <h2>
+          健康新知與衛教資料
+          <span class="new-pill hidden" id="sectionGuideNewBadge">NEW 最新更新</span>
+        </h2>
       </div>
       <div class="filter-bar" id="guideFilters"></div>
       <div class="grid" id="guideGrid"></div>
@@ -659,6 +691,7 @@
   <script>
     const SHEET_ID = "1KyYemQ1GDQHIKiFIaSubxH-O4e28N_OUYtFz8mSsdfA";
     const NEW_DAYS_LIMIT = 7;
+    const GUIDE_NEW_DAYS_LIMIT = 0; // 0 = 僅限當日更新自動顯示 NEW（隔日自動消失）
 
     const DEFAULT_NOTICES = [
       {
@@ -680,18 +713,31 @@
     const DEFAULT_GUIDES = [
       {
         category: "健檢123",
+        date: "",
         title: "健檢123",
-        content: "1. 拿到健檢通知單先別慌張：單次數值偏高或偏低，可能受前晚熬夜、空腹時間或緊張影響。\n2. 一對一諮詢：可先至行政大樓 4 樓健康中心由護理師協助說明報告重點。\n3. 依建議科別複檢：請於 3 至 6 個月內（或依通知單期限）帶原報告至門診追蹤，並建立規律作息與均衡飲食習慣。"
+        content: "1. 拿到健檢通知單先別慌張：單次數值偏高或偏低，可能受前晚熬夜、空腹時間或緊張影響。
+2. 一對一諮詢：可先至行政大樓 4 樓健康中心由護理師協助說明報告重點。
+3. 依建議科別複檢：請於 3 至 6 個月內（或依通知單期限）帶原報告至門診追蹤，並建立規律作息與均衡飲食習慣。",
+        isNew: false
       },
       {
         category: "膽固醇保健",
+        date: "",
         title: "膽固醇過高怎麼辦？",
-        content: "1. 常見原因：除了家族遺傳體質外，進修部同學常因外食油炸物、含糖飲料與宵夜攝取較多導致血脂偏高。\n2. 飲食調整：減少油炸、肥肉、動物內臟與奶油製品，外食優先選擇清蒸、水煮或滷製主菜，多補充燕麥、豆類與深色蔬菜。\n3. 規律運動：每週累積至少 150 分鐘快走、慢跑或騎腳踏車等有氧運動，並依建議定期抽血追蹤。"
+        content: "1. 常見原因：除了家族遺傳體質外，進修部同學常因外食油炸物、含糖飲料與宵夜攝取較多導致血脂偏高。
+2. 飲食調整：減少油炸、肥肉、動物內臟與奶油製品，外食優先選擇清蒸、水煮或滷製主菜，多補充燕麥、豆類與深色蔬菜。
+3. 規律運動：每週累積至少 150 分鐘快走、慢跑或騎腳踏車等有氧運動，並依建議定期抽血追蹤。",
+        isNew: false
       },
       {
         category: "尿液檢查異常",
+        date: "",
         title: "尿液檢查有尿蛋白，是怎麼回事呢？",
-        content: "1. 姿勢性（直立性）蛋白尿：青少年與年輕族群常見，白天站立活動時出現微量蛋白尿，平躺休息後即消失，多屬良性。\n2. 暫時性／功能性因素：發燒、劇烈運動、水分喝太少、過度疲勞或情緒緊張時，都可能讓單次尿蛋白呈現陽性。\n3. 飲食與生活型態：近期攝取過多高蛋白或重鹹食物也可能影響結果。\n4. 腎臟相關問題：若複檢仍持續陽性，或合併泡泡尿久不散、下肢水腫，請務必至腎臟科進一步檢查。"
+        content: "1. 姿勢性（直立性）蛋白尿：青少年與年輕族群常見，白天站立活動時出現微量蛋白尿，平躺休息後即消失，多屬良性。
+2. 暫時性／功能性因素：發燒、劇烈運動、水分喝太少、過度疲勞或情緒緊張時，都可能讓單次尿蛋白呈現陽性。
+3. 飲食與生活型態：近期攝取過多高蛋白或重鹹食物也可能影響結果。
+4. 腎臟相關問題：若複檢仍持續陽性，或合併泡泡尿久不散、下肢水腫，請務必至腎臟科進一步檢查。",
+        isNew: false
       }
     ];
 
@@ -714,7 +760,10 @@
       {
         tag: "校內窗口",
         title: "士林高商健康中心（進修部）",
-        content: "位置：行政大樓 4 樓\n開放時間：14:00–22:00\n學校總機：(02) 2831-3114\n進修部護理師分機：815｜進修部學生事務組分機：805"
+        content: "位置：行政大樓 4 樓
+開放時間：14:00–22:00
+學校總機：(02) 2831-3114
+進修部護理師分機：815｜進修部學生事務組分機：805"
       },
       {
         tag: "24 小時免費專線",
@@ -787,6 +836,22 @@
       return index === 0;
     }
 
+    function checkIsNewGuide(dateStr, rawTitle, manualFlag) {
+      const flag = String(manualFlag || "").trim().toUpperCase();
+      if (flag === "NEW" || flag === "是" || flag === "TRUE" || flag === "Y") return true;
+      if (flag === "否" || flag === "FALSE" || flag === "N") return false;
+      if (/^(\[NEW\]|【NEW】|\(NEW\))/i.test(String(rawTitle || "").trim())) return true;
+      const parsed = parseNoticeDate(dateStr);
+      if (parsed) {
+        const today = new Date();
+        today.setHours(0, 0, 0, 0);
+        parsed.setHours(0, 0, 0, 0);
+        const diffDays = Math.floor((today - parsed) / 86400000);
+        return diffDays >= 0 && diffDays <= GUIDE_NEW_DAYS_LIMIT;
+      }
+      return false;
+    }
+
     function cleanNewPrefix(title) {
       return String(title || "").replace(/^(\[NEW\]|【NEW】|\(NEW\))\s*/i, "").trim();
     }
@@ -854,9 +919,15 @@
       }
 
       list.innerHTML = "";
-      const filtered = noticesData.filter(function (item) {
-        return currentNoticeFilter === "all" || item.type === currentNoticeFilter;
-      });
+      const filtered = noticesData
+        .filter(function (item) {
+          return currentNoticeFilter === "all" || item.type === currentNoticeFilter;
+        })
+        .sort(function (a, b) {
+          if (a.isNew === b.isNew) return 0;
+          return a.isNew ? -1 : 1;
+        });
+
       if (filtered.length === 0) {
         list.innerHTML = '<div style="color:var(--muted); font-size:0.92rem; padding:8px;">目前此分類尚無公告。</div>';
         return;
@@ -883,6 +954,9 @@
     function renderGuides() {
       const filterBar = document.getElementById("guideFilters");
       const grid = document.getElementById("guideGrid");
+      const navGuideBadge = document.getElementById("navGuideNewBadge");
+      const secGuideBadge = document.getElementById("sectionGuideNewBadge");
+
       const categories = ["all"];
       guidesData.forEach(function (g) {
         if (g.category && categories.indexOf(g.category) === -1) {
@@ -902,19 +976,41 @@
         filterBar.appendChild(btn);
       });
 
+      const hasAnyNewGuide = guidesData.some(function (g) { return g.isNew; });
+      if (hasAnyNewGuide) {
+        if (navGuideBadge) navGuideBadge.classList.remove("hidden");
+        if (secGuideBadge) secGuideBadge.classList.remove("hidden");
+      } else {
+        if (navGuideBadge) navGuideBadge.classList.add("hidden");
+        if (secGuideBadge) secGuideBadge.classList.add("hidden");
+      }
+
       grid.innerHTML = "";
-      const filtered = guidesData.filter(function (g) {
-        return currentGuideFilter === "all" || g.category === currentGuideFilter;
-      });
+      const filtered = guidesData
+        .filter(function (g) {
+          return currentGuideFilter === "all" || g.category === currentGuideFilter;
+        })
+        .sort(function (a, b) {
+          if (a.isNew === b.isNew) return 0;
+          return a.isNew ? -1 : 1;
+        });
+
       filtered.forEach(function (g) {
         const card = document.createElement("article");
-        card.className = "card guide-card";
+        card.className = "card guide-card" + (g.isNew ? " is-new" : "");
         card.innerHTML =
-          '<span class="card-label">' + escapeHtml(g.category) + '</span>' +
+          '<div class="guide-card-top">' +
+            '<span class="card-label">' + escapeHtml(g.category) + '</span>' +
+            '<span class="guide-card-meta">' +
+              (g.date ? '<span class="notice-date">' + escapeHtml(g.date) + '</span>' : '') +
+              (g.isNew ? '<span class="new-pill">NEW</span>' : '') +
+            '</span>' +
+          '</div>' +
           '<h3>' + escapeHtml(g.title) + '</h3>' +
           '<p>點擊閱讀完整內容 ›</p>';
         card.addEventListener("click", function () {
-          openModal(g.category, g.title, g.content);
+          const modalCategory = g.category + (g.date ? "・" + g.date + " 更新" : "");
+          openModal(modalCategory, g.title, g.content);
         });
         grid.appendChild(card);
       });
@@ -978,11 +1074,13 @@
         if (rows.length > 0) {
           noticesData = rows.map(function (r, idx) {
             const rawText = r[2] || "";
-            const lines = rawText.split("\n");
+            const lines = rawText.split("
+");
             const rawTitle = lines[0] || "公告事項";
             const isNew = checkIsNewNotice(r[1], rawTitle, r[4], idx);
             const title = cleanNewPrefix(rawTitle);
-            const detail = r[3] ? r[3] : (lines.length > 1 ? lines.slice(1).join("\n") : title);
+            const detail = r[3] ? r[3] : (lines.length > 1 ? lines.slice(1).join("
+") : title);
             return {
               type: r[0] || "最新消息",
               date: r[1] || "",
@@ -999,10 +1097,16 @@
         const rows = results[1].value.filter(function (r) { return r[1]; });
         if (rows.length > 0) {
           guidesData = rows.map(function (r) {
+            const rawTitle = r[1] || "";
+            const dateStr = r[3] || "";
+            const manualFlag = r[4] || "";
+            const isNew = checkIsNewGuide(dateStr, rawTitle, manualFlag);
             return {
               category: r[0] || "衛教新知",
-              title: r[1],
-              content: r[2] || ""
+              title: cleanNewPrefix(rawTitle),
+              content: r[2] || "",
+              date: dateStr,
+              isNew: isNew
             };
           });
           renderGuides();
